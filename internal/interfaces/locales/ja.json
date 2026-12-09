@@ -88,5 +88,11 @@
     "subtitleColor":  "色",
     "equalizer":  "イコライザー",
     "equalizerPreset":  "プリセット",
-    "equalizerApply":  "適用"
+    "equalizerApply":  "適用",
+    "streamInvalid":  "URL が無効です",
+    "streamUrl":  "ストリームURL",
+    "streamBuffering":  "バッファリング中",
+    "streamOpen":  "ストリームを開く",
+    "streamPlaying":  "再生中",
+    "streamRetry":  "再試行"
 }

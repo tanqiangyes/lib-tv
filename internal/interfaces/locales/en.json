@@ -187,5 +187,11 @@
     "subtitleColor":  "Color",
     "equalizer":  "Equalizer",
     "equalizerPreset":  "Preset",
-    "equalizerApply":  "Apply"
+    "equalizerApply":  "Apply",
+    "streamInvalid":  "Invalid URL",
+    "streamUrl":  "Stream URL",
+    "streamBuffering":  "Buffering",
+    "streamOpen":  "Open Stream",
+    "streamPlaying":  "Playing",
+    "streamRetry":  "Retry"
 }

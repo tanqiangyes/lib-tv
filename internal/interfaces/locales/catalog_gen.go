@@ -1057,3 +1057,63 @@ func EqualizerApply() string { return In(i18n.Locale()).EqualizerApply() }
 func (msgs Messages) EqualizerApply() string {
 	return Catalog.Format(msgs.locale, "equalizerApply", nil)
 }
+
+// StreamInvalid says "Invalid URL"
+// in the language the app shows.
+func StreamInvalid() string { return In(i18n.Locale()).StreamInvalid() }
+
+// StreamInvalid says "Invalid URL"
+// in the language of msgs.
+func (msgs Messages) StreamInvalid() string {
+	return Catalog.Format(msgs.locale, "streamInvalid", nil)
+}
+
+// StreamUrl says "Stream URL"
+// in the language the app shows.
+func StreamUrl() string { return In(i18n.Locale()).StreamUrl() }
+
+// StreamUrl says "Stream URL"
+// in the language of msgs.
+func (msgs Messages) StreamUrl() string {
+	return Catalog.Format(msgs.locale, "streamUrl", nil)
+}
+
+// StreamBuffering says "Buffering"
+// in the language the app shows.
+func StreamBuffering() string { return In(i18n.Locale()).StreamBuffering() }
+
+// StreamBuffering says "Buffering"
+// in the language of msgs.
+func (msgs Messages) StreamBuffering() string {
+	return Catalog.Format(msgs.locale, "streamBuffering", nil)
+}
+
+// StreamOpen says "Open Stream"
+// in the language the app shows.
+func StreamOpen() string { return In(i18n.Locale()).StreamOpen() }
+
+// StreamOpen says "Open Stream"
+// in the language of msgs.
+func (msgs Messages) StreamOpen() string {
+	return Catalog.Format(msgs.locale, "streamOpen", nil)
+}
+
+// StreamPlaying says "Playing"
+// in the language the app shows.
+func StreamPlaying() string { return In(i18n.Locale()).StreamPlaying() }
+
+// StreamPlaying says "Playing"
+// in the language of msgs.
+func (msgs Messages) StreamPlaying() string {
+	return Catalog.Format(msgs.locale, "streamPlaying", nil)
+}
+
+// StreamRetry says "Retry"
+// in the language the app shows.
+func StreamRetry() string { return In(i18n.Locale()).StreamRetry() }
+
+// StreamRetry says "Retry"
+// in the language of msgs.
+func (msgs Messages) StreamRetry() string {
+	return Catalog.Format(msgs.locale, "streamRetry", nil)
+}

@@ -88,5 +88,11 @@
     "subtitleColor":  "색상",
     "equalizer":  "이퀄라이저",
     "equalizerPreset":  "프리셋",
-    "equalizerApply":  "적용"
+    "equalizerApply":  "적용",
+    "streamInvalid":  "URL 이 유효하지 않습니다",
+    "streamUrl":  "스트림 URL",
+    "streamBuffering":  "버퍼링 중",
+    "streamOpen":  "스트림 열기",
+    "streamPlaying":  "재생 중",
+    "streamRetry":  "재시도"
 }

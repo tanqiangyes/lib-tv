@@ -88,5 +88,11 @@
     "subtitleColor":  "颜色",
     "equalizer":  "均衡器",
     "equalizerPreset":  "预设",
-    "equalizerApply":  "应用"
+    "equalizerApply":  "应用",
+    "streamInvalid":  "URL 无效",
+    "streamUrl":  "流地址",
+    "streamBuffering":  "缓冲中",
+    "streamOpen":  "打开网络流",
+    "streamPlaying":  "播放中",
+    "streamRetry":  "重试"
 }

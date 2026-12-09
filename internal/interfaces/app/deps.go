@@ -4,6 +4,7 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/history"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/iptv"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/library"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playeraudio"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playervideo"
@@ -24,6 +25,7 @@ var (
 	libraryPage  *library.Page
 	historyPage  *history.Page
 	audioPage    *playeraudio.Page
+	iptvPage     *iptv.Page
 )
 
 // Init 由组合根在窗口创建前调用：保存依赖并构造依赖型页面。
@@ -36,6 +38,8 @@ func Init(d Deps) {
 	libraryPage = library.NewPage(d.Library, d.Playback)
 	historyPage = history.NewPage(d.Library, d.Playback)
 	audioPage = playeraudio.NewPage(d.Playback, d.Settings)
+	netSvc := service.NewNetworkService(d.Playback)
+	iptvPage = iptv.NewPage(netSvc)
 }
 
 // SetWindow 注入主窗口（WhenReady 创建窗口后由组合根调用）。
