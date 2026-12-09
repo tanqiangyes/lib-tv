@@ -34,7 +34,7 @@
 | Go | ≥ 1.27.3（mygo 要求） |
 | mygo | `github.com/egoist/mygo`，版本随 lobe-mygo go.mod 锁定 |
 | lobe-mygo | `github.com/lobehub/lobe-mygo`（layout/feedback/overlay/choice/action/field/display/nav/lucide/theme/motion 包） |
-| go-mpv | `github.com/gen2brain/go-mpv`，构建标签 `nocgo`（首选）/ cgo（兜底）；libmpv ≥ v0.35（libmpv2 API） |
+| go-mpv | `github.com/gen2brain/go-mpv` v0.4.0，构建标签 `nocgo`（首选）/ cgo（兜底）；libmpv ≥ v0.35（libmpv2 API）｜ ✅ spike 实证：purego 模式可用（SPEC §11.1） |
 | SQLite | `modernc.org/sqlite`，WAL |
 | tag 解析 | `github.com/dhowden/tag` |
 | 全局快捷键/托盘/文件监听 | mygo 桌面 API（global shortcuts、tray、file watch） |
@@ -461,7 +461,7 @@ Playing ──EndFile(eof)──▶ [application 队列决策] ──▶ Load �
 
 | 风险 | 影响 | 缓解 |
 |------|------|------|
-| **MyGo 原生窗口句柄/视频表面嵌入能力未知**（高） | P2 阻塞 | P0 专项 spike：① MyGo `ffi`/`native` 包获取窗口句柄 ② mpv `wid` 子窗口嵌入 ③ 兜底：独立无边框视频窗口分层叠放 ④ 再兜底：go-mpv render API + 自绘。spike 结论回写本 SPEC 2.2 |
+| ~~MyGo 原生窗口句柄/视频表面嵌入能力未知~~（✅ 已消除，2026-12-09 spike 通过） | — | 结论：`NativeHandle()` + mpv `wid` 子窗口方案可行且 purego 动态加载可用，详见 §11.1；#010/#029 据此实现 |
 | go-mpv purego 模式缺口（render/事件） | 中 | 构建脚本双模式可切；缺则回 cgo 模式（Windows 本地有 MSVC/MinGW 工具链即可） |
 | libmpv/ffprobe 分发合规与体积 | 低 | 动态链接 LGPL + LICENSE 随附 + 关于页声明；ffprobe 为可选降级组件 |
 | lobe-mygo/mygo 版本演进快（141 open issues） | 中 | go.mod 精确锁版本；UI 层组件薄封装（components 包）隔离上游变更 |
@@ -475,6 +475,6 @@ Playing ──EndFile(eof)──▶ [application 队列决策] ──▶ Load �
 
 ## 11. 遗留开放点
 
-1. P0 spike 后确定视频表面最终实现路径（wid / 分层窗口 / render API），并回填本 SPEC。
+1. ~~视频表面嵌入实现路径~~（✅ P0 spike 已决，2026-12-09）：`mygo.Window.NativeHandle()` 返回 HWND（SPIKE 证据：0x1b1180）；mpv `wid` option 于 `Initialize` 前设置即可将画面渲染为 MyGo 窗口内子窗口；**purego 路线验证通过**（`CGO_ENABLED=0` + `-tags nocgo` 动态加载 libmpv-2.dll，事件管线 start-file→file-loaded→video-reconfig→playback-restart 正常，无 cgo）。结论：采用 **NativeHandle + wid 子窗口** 方案（#010/#029 据此实现）；注意 go-mpv v0.4.0 nocgo 模式下 dll 缺失会在包 init panic，分发必须附带 libmpv-2.dll（`third_party/mpv/`，gitignore）。go-mpv 事件 EventID 为字符串，适配器需映射到 domain 事件。
 2. mpv `af` 均衡器链在 purego 模式下的属性写入验证（P2 顺带确认）。
 3. CI（macOS/Linux）安装 libmpv 的具体方式（brew/mpv 官方构建），P0 期间搭建 workflow 骨架验证。
