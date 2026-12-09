@@ -352,3 +352,83 @@ func (r *LibraryRepository) Search(ctx context.Context, query media.SearchQuery)
 
 	return items, total, rows.Err()
 }
+
+// AddHistory 添加播放历史记录。
+func (r *LibraryRepository) AddHistory(ctx context.Context, mediaID int64) error {
+	_, err := r.db.ExecContext(ctx,
+		`INSERT INTO play_history (media_id, played_at) VALUES (?, ?)`,
+		mediaID, nowRFC())
+	if err != nil {
+		return fmt.Errorf("add history: %w", err)
+	}
+	return nil
+}
+
+// History 查询播放历史（按时间倒序）。
+func (r *LibraryRepository) History(ctx context.Context, limit int) ([]media.MediaItem, error) {
+	if limit <= 0 {
+		limit = 100
+	}
+
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT m.id, m.folder_id, m.kind, m.path, m.title, m.artist, m.album,
+		       m.duration_ms, m.size_bytes, m.video_codec, m.audio_codec,
+		       m.width, m.height, m.bitrate_kbps, m.sample_rate_hz,
+		       m.cover_path, m.added_at, m.updated_at
+		FROM play_history h
+		INNER JOIN media_items m ON h.media_id = m.id
+		ORDER BY h.played_at DESC
+		LIMIT ?
+	`, limit)
+	if err != nil {
+		return nil, fmt.Errorf("query history: %w", err)
+	}
+	defer rows.Close()
+
+	items := []media.MediaItem{}
+	for rows.Next() {
+		var item media.MediaItem
+		var artist, album, videoCodec, audioCodec, coverPath sql.NullString
+		var addedAtStr, updatedAtStr string
+
+		if err := rows.Scan(
+			&item.ID, &item.FolderID, &item.Kind, &item.Path, &item.Title,
+			&artist, &album, &item.Duration, &item.Size,
+			&videoCodec, &audioCodec, &item.Width, &item.Height,
+			&item.BitrateKbps, &item.SampleRateHz,
+			&coverPath, &addedAtStr, &updatedAtStr,
+		); err != nil {
+			return nil, fmt.Errorf("scan history: %w", err)
+		}
+
+		if artist.Valid {
+			item.Artist = &artist.String
+		}
+		if album.Valid {
+			item.Album = &album.String
+		}
+		if videoCodec.Valid {
+			item.VideoCodec = videoCodec.String
+		}
+		if audioCodec.Valid {
+			item.AudioCodec = audioCodec.String
+		}
+		if coverPath.Valid {
+			item.CoverPath = coverPath.String
+		}
+		item.AddedAt, _ = time.Parse(time.RFC3339, addedAtStr)
+		item.UpdatedAt, _ = time.Parse(time.RFC3339, updatedAtStr)
+
+		items = append(items, item)
+	}
+	return items, rows.Err()
+}
+
+// ClearHistory 清空播放历史。
+func (r *LibraryRepository) ClearHistory(ctx context.Context) error {
+	_, err := r.db.ExecContext(ctx, `DELETE FROM play_history`)
+	if err != nil {
+		return fmt.Errorf("clear history: %w", err)
+	}
+	return nil
+}

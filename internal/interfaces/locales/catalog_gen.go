@@ -867,3 +867,43 @@ func DetailPlay() string { return In(i18n.Locale()).DetailPlay() }
 func (msgs Messages) DetailPlay() string {
 	return Catalog.Format(msgs.locale, "detailPlay", nil)
 }
+
+// HistoryEmpty says "No play history"
+// in the language the app shows.
+func HistoryEmpty() string { return In(i18n.Locale()).HistoryEmpty() }
+
+// HistoryEmpty says "No play history"
+// in the language of msgs.
+func (msgs Messages) HistoryEmpty() string {
+	return Catalog.Format(msgs.locale, "historyEmpty", nil)
+}
+
+// HistoryClear says "Clear History"
+// in the language the app shows.
+func HistoryClear() string { return In(i18n.Locale()).HistoryClear() }
+
+// HistoryClear says "Clear History"
+// in the language of msgs.
+func (msgs Messages) HistoryClear() string {
+	return Catalog.Format(msgs.locale, "historyClear", nil)
+}
+
+// HistoryPlay says "Play"
+// in the language the app shows.
+func HistoryPlay() string { return In(i18n.Locale()).HistoryPlay() }
+
+// HistoryPlay says "Play"
+// in the language of msgs.
+func (msgs Messages) HistoryPlay() string {
+	return Catalog.Format(msgs.locale, "historyPlay", nil)
+}
+
+// HistoryConfirm says "Are you sure you want to clear all play history?"
+// in the language the app shows.
+func HistoryConfirm() string { return In(i18n.Locale()).HistoryConfirm() }
+
+// HistoryConfirm says "Are you sure you want to clear all play history?"
+// in the language of msgs.
+func (msgs Messages) HistoryConfirm() string {
+	return Catalog.Format(msgs.locale, "historyConfirm", nil)
+}

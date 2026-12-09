@@ -20,6 +20,11 @@ type LibraryRepository interface {
 	UpdateTags(ctx context.Context, id int64, title, artist, album string) error
 	// Search 搜索媒体（支持关键字、类型筛选、排序、分页）。
 	Search(ctx context.Context, query SearchQuery) ([]MediaItem, int, error)
+
+	// 历史记录
+	AddHistory(ctx context.Context, mediaID int64) error
+	History(ctx context.Context, limit int) ([]MediaItem, error)
+	ClearHistory(ctx context.Context) error
 }
 
 // SearchQuery 搜索查询参数。

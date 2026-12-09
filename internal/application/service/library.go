@@ -36,6 +36,21 @@ func (s *LibraryService) UpdateTags(ctx context.Context, id int64, title, artist
 	return s.repo.UpdateTags(ctx, id, title, artist, album)
 }
 
+// AddHistory 添加播放历史（FR-21）。
+func (s *LibraryService) AddHistory(ctx context.Context, mediaID int64) error {
+	return s.repo.AddHistory(ctx, mediaID)
+}
+
+// History 查询播放历史（FR-21）。
+func (s *LibraryService) History(ctx context.Context, limit int) ([]media.MediaItem, error) {
+	return s.repo.History(ctx, limit)
+}
+
+// ClearHistory 清空播放历史（FR-21）。
+func (s *LibraryService) ClearHistory(ctx context.Context) error {
+	return s.repo.ClearHistory(ctx)
+}
+
 // NewLibraryService 构造媒体库服务。
 func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner, metaSvc *metadata.Service) *LibraryService {
 	return &LibraryService{

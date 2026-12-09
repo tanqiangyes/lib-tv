@@ -48,16 +48,19 @@ func main() {
 	eng := mpvengine.NewEngine()
 	playbackSvc := service.NewPlaybackService(eng)
 
-	// 应用默认倍速（FR-10 持久化）
-	if speed := settingsSvc.Snapshot().DefaultSpeed; speed != 1.0 {
-		_ = playbackSvc.SetSpeed(context.Background(), speed)
-	}
-
 	// 媒体库服务
 	libRepo := sqlite.NewLibraryRepository(db)
 	scanner := &scanner.Scanner{}
 	metaSvc := metadata.NewService(filepath.Join(base, "LibTV", "covers"))
 	libSvc := service.NewLibraryService(libRepo, scanner, metaSvc)
+
+	// 设置媒体库服务到播放服务（用于历史记录）
+	playbackSvc.SetLibraryService(libSvc)
+
+	// 应用默认倍速（FR-10 持久化）
+	if speed := settingsSvc.Snapshot().DefaultSpeed; speed != 1.0 {
+		_ = playbackSvc.SetSpeed(context.Background(), speed)
+	}
 
 	// 注入 interfaces 层
 	app.Init(app.Deps{Settings: settingsSvc, Playback: playbackSvc, Library: libSvc})

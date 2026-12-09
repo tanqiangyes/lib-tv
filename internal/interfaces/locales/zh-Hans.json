@@ -69,5 +69,9 @@
     "detailPath":  "路径",
     "detailCancel":  "取消",
     "detailSampleRate":  "采样率",
-    "detailPlay":  "播放"
+    "detailPlay":  "播放",
+    "historyEmpty":  "暂无播放记录",
+    "historyClear":  "清空历史",
+    "historyPlay":  "播放",
+    "historyConfirm":  "确定要清空全部播放历史吗？"
 }

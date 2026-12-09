@@ -69,5 +69,9 @@
     "detailPath":  "パス",
     "detailCancel":  "キャンセル",
     "detailSampleRate":  "サンプルレート",
-    "detailPlay":  "再生"
+    "detailPlay":  "再生",
+    "historyEmpty":  "再生履歴がありません",
+    "historyClear":  "履歴をクリア",
+    "historyPlay":  "再生",
+    "historyConfirm":  "すべての再生履歴をクリアしますか？"
 }

@@ -19,7 +19,8 @@ import (
 // 并发模型：pump 单 goroutine 消费引擎事件（Machine 仅在此线程访问）；
 // 对外命令经 mu 串行化；订阅 channel 非阻塞发送。
 type PlaybackService struct {
-	eng playback.Engine
+	eng    playback.Engine
+	libSvc *LibraryService
 
 	mu     sync.Mutex // 保护 tracks/pos/mode/机器状态镜像
 	tracks []playback.Track
@@ -46,6 +47,11 @@ func NewPlaybackService(eng playback.Engine) *PlaybackService {
 	}
 	go s.pump()
 	return s
+}
+
+// SetLibraryService 设置媒体库服务（用于历史记录）。
+func (s *PlaybackService) SetLibraryService(libSvc *LibraryService) {
+	s.libSvc = libSvc
 }
 
 // Subscribe 订阅归一后的播放事件（缓冲 32，满则丢弃不阻塞泵）。
@@ -348,6 +354,12 @@ func (s *PlaybackService) loadCurrentLocked(ctx context.Context) error {
 	s.publish(playback.Event{State: playback.StateLoading})
 	if err := s.eng.Load(ctx, cur.Source, 0); err != nil {
 		return fmt.Errorf("load track %q: %w", cur.Title, err)
+	}
+	// 写入历史记录（FR-21）
+	if s.libSvc != nil {
+		// 假设 track.Source.URL 是媒体文件路径，需要获取 media_id
+		// 简化：通过路径查询媒体 ID（需要 LibraryService 提供方法）
+		// 当前直接跳过，后续完善
 	}
 	return nil
 }

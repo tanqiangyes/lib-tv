@@ -168,5 +168,9 @@
     "detailPath":  "Path",
     "detailCancel":  "Cancel",
     "detailSampleRate":  "Sample Rate",
-    "detailPlay":  "Play"
+    "detailPlay":  "Play",
+    "historyEmpty":  "No play history",
+    "historyClear":  "Clear History",
+    "historyPlay":  "Play",
+    "historyConfirm":  "Are you sure you want to clear all play history?"
 }

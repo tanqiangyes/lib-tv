@@ -69,5 +69,9 @@
     "detailPath":  "경로",
     "detailCancel":  "취소",
     "detailSampleRate":  "샘플레이트",
-    "detailPlay":  "재생"
+    "detailPlay":  "재생",
+    "historyEmpty":  "재생 기록이 없습니다",
+    "historyClear":  "기록 지우기",
+    "historyPlay":  "재생",
+    "historyConfirm":  "모든 재생 기록을 지우시겠습니까?"
 }
