@@ -33,7 +33,10 @@ type route struct {
 func tr(c *ui.Context) locales.Messages { return locales.In(c.Locale()) }
 
 var routes = map[string]route{
-	routeLibrary:  {title: func(m locales.Messages) string { return m.NavLibrary() }, icon: lucide.Clapperboard},
+	routeLibrary: {
+		title: func(m locales.Messages) string { return m.NavLibrary() }, icon: lucide.Clapperboard,
+		view: func(c *ui.Context) { libraryPage.View(c) },
+	},
 	routeIPTV:     {title: func(m locales.Messages) string { return m.NavIPTV() }, icon: lucide.Tv},
 	routePlaylist: {title: func(m locales.Messages) string { return m.NavPlaylist() }, icon: lucide.ListMusic},
 	routeHistory:  {title: func(m locales.Messages) string { return m.NavHistory() }, icon: lucide.History},

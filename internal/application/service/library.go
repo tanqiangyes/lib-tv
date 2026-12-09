@@ -26,6 +26,11 @@ type LibraryService struct {
 	subs  map[chan media.ScanEvent]struct{}
 }
 
+// Search 搜索媒体（FR-6：关键字/类型筛选/排序/分页）。
+func (s *LibraryService) Search(ctx context.Context, query media.SearchQuery) ([]media.MediaItem, int, error) {
+	return s.repo.Search(ctx, query)
+}
+
 // NewLibraryService 构造媒体库服务。
 func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner, metaSvc *metadata.Service) *LibraryService {
 	return &LibraryService{

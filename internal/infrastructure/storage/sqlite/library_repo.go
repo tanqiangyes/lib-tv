@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/tanqiangyes/lib-tv/internal/domain/media"
@@ -219,4 +220,113 @@ func (r *LibraryRepository) UpdateMetadata(ctx context.Context, id int64, md *me
 		return fmt.Errorf("update metadata %d: %w", id, err)
 	}
 	return nil
+}
+
+// Search 搜索媒体（支持关键字、类型筛选、排序、分页）。
+func (r *LibraryRepository) Search(ctx context.Context, query media.SearchQuery) ([]media.MediaItem, int, error) {
+	// 构建 WHERE 条件
+	where := []string{"1=1"}
+	args := []interface{}{}
+
+	if query.Keyword != "" {
+		where = append(where, "(title LIKE ? OR artist LIKE ? OR album LIKE ?)")
+		keyword := "%" + query.Keyword + "%"
+		args = append(args, keyword, keyword, keyword)
+	}
+	if query.Kind != "" {
+		where = append(where, "kind = ?")
+		args = append(args, string(query.Kind))
+	}
+
+	whereClause := strings.Join(where, " AND ")
+
+	// 排序
+	orderBy := "title ASC"
+	if query.SortBy != "" {
+		direction := "ASC"
+		if query.SortDesc {
+			direction = "DESC"
+		}
+		switch query.SortBy {
+		case "title":
+			orderBy = "title " + direction
+		case "duration":
+			orderBy = "duration_ms " + direction
+		case "added_at":
+			orderBy = "added_at " + direction
+		}
+	}
+
+	// 查询总数
+	var total int
+	countSQL := fmt.Sprintf("SELECT COUNT(*) FROM media_items WHERE %s", whereClause)
+	if err := r.db.QueryRowContext(ctx, countSQL, args...).Scan(&total); err != nil {
+		return nil, 0, fmt.Errorf("count media: %w", err)
+	}
+
+	// 查询数据
+	limit := query.Limit
+	if limit <= 0 {
+		limit = 50
+	}
+	offset := query.Offset
+	if offset < 0 {
+		offset = 0
+	}
+
+	querySQL := fmt.Sprintf(`
+		SELECT id, folder_id, kind, path, title, artist, album, duration_ms, size_bytes,
+		       video_codec, audio_codec, width, height, bitrate_kbps, sample_rate_hz,
+		       cover_path, added_at, updated_at
+		FROM media_items
+		WHERE %s
+		ORDER BY %s
+		LIMIT ? OFFSET ?
+	`, whereClause, orderBy)
+	args = append(args, limit, offset)
+
+	rows, err := r.db.QueryContext(ctx, querySQL, args...)
+	if err != nil {
+		return nil, 0, fmt.Errorf("search media: %w", err)
+	}
+	defer rows.Close()
+
+	items := []media.MediaItem{}
+	for rows.Next() {
+		var item media.MediaItem
+		var artist, album, videoCodec, audioCodec, coverPath sql.NullString
+		var addedAtStr, updatedAtStr string
+
+		if err := rows.Scan(
+			&item.ID, &item.FolderID, &item.Kind, &item.Path, &item.Title,
+			&artist, &album, &item.Duration, &item.Size,
+			&videoCodec, &audioCodec, &item.Width, &item.Height,
+			&item.BitrateKbps, &item.SampleRateHz,
+			&coverPath, &addedAtStr, &updatedAtStr,
+		); err != nil {
+			return nil, 0, fmt.Errorf("scan media: %w", err)
+		}
+
+		if artist.Valid {
+			item.Artist = &artist.String
+		}
+		if album.Valid {
+			item.Album = &album.String
+		}
+		if videoCodec.Valid {
+			item.VideoCodec = videoCodec.String
+		}
+		if audioCodec.Valid {
+			item.AudioCodec = audioCodec.String
+		}
+		if coverPath.Valid {
+			item.CoverPath = coverPath.String
+		}
+		item.AddedAt, _ = time.Parse(time.RFC3339, addedAtStr)
+		item.UpdatedAt, _ = time.Parse(time.RFC3339, updatedAtStr)
+
+		items = append(items, item)
+	}
+
+	return items, total, rows.Err()
 }

@@ -17,6 +17,8 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
 	mpvengine "github.com/tanqiangyes/lib-tv/internal/infrastructure/engine/mpv"
+	"github.com/tanqiangyes/lib-tv/internal/infrastructure/metadata"
+	"github.com/tanqiangyes/lib-tv/internal/infrastructure/scanner"
 	"github.com/tanqiangyes/lib-tv/internal/infrastructure/storage/sqlite"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/app"
 )
@@ -51,8 +53,14 @@ func main() {
 		_ = playbackSvc.SetSpeed(context.Background(), speed)
 	}
 
+	// 媒体库服务
+	libRepo := sqlite.NewLibraryRepository(db)
+	scanner := &scanner.Scanner{}
+	metaSvc := metadata.NewService(filepath.Join(base, "LibTV", "covers"))
+	libSvc := service.NewLibraryService(libRepo, scanner, metaSvc)
+
 	// 注入 interfaces 层
-	app.Init(app.Deps{Settings: settingsSvc, Playback: playbackSvc})
+	app.Init(app.Deps{Settings: settingsSvc, Playback: playbackSvc, Library: libSvc})
 
 	mygo.App.WhenReady(func() {
 		// 语言设置非 follow 时，启动即应用（FR-25）

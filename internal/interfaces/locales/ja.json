@@ -44,5 +44,15 @@
     "playerSpeed":  "再生速度",
     "playerMute":  "ミュート",
     "playerUnmute":  "ミュート解除",
-    "playerExitFullscreen":  "全画面解除"
+    "playerExitFullscreen":  "全画面解除",
+    "libraryEmpty":  "メディアが見つかりません",
+    "libraryVideo":  "動画",
+    "librarySearch":  "メディアを検索...",
+    "libraryAudio":  "音声",
+    "libraryAll":  "すべて",
+    "librarySortDuration":  "再生時間",
+    "librarySortBy":  "並び替え",
+    "librarySortAdded":  "追加日時",
+    "libraryAddFolder":  "フォルダを追加",
+    "librarySortTitle":  "タイトル"
 }

@@ -617,3 +617,103 @@ func PlayerExitFullscreen() string { return In(i18n.Locale()).PlayerExitFullscre
 func (msgs Messages) PlayerExitFullscreen() string {
 	return Catalog.Format(msgs.locale, "playerExitFullscreen", nil)
 }
+
+// LibraryEmpty says "No media found"
+// in the language the app shows.
+func LibraryEmpty() string { return In(i18n.Locale()).LibraryEmpty() }
+
+// LibraryEmpty says "No media found"
+// in the language of msgs.
+func (msgs Messages) LibraryEmpty() string {
+	return Catalog.Format(msgs.locale, "libraryEmpty", nil)
+}
+
+// LibraryVideo says "Video"
+// in the language the app shows.
+func LibraryVideo() string { return In(i18n.Locale()).LibraryVideo() }
+
+// LibraryVideo says "Video"
+// in the language of msgs.
+func (msgs Messages) LibraryVideo() string {
+	return Catalog.Format(msgs.locale, "libraryVideo", nil)
+}
+
+// LibrarySearch says "Search media..."
+// in the language the app shows.
+func LibrarySearch() string { return In(i18n.Locale()).LibrarySearch() }
+
+// LibrarySearch says "Search media..."
+// in the language of msgs.
+func (msgs Messages) LibrarySearch() string {
+	return Catalog.Format(msgs.locale, "librarySearch", nil)
+}
+
+// LibraryAudio says "Audio"
+// in the language the app shows.
+func LibraryAudio() string { return In(i18n.Locale()).LibraryAudio() }
+
+// LibraryAudio says "Audio"
+// in the language of msgs.
+func (msgs Messages) LibraryAudio() string {
+	return Catalog.Format(msgs.locale, "libraryAudio", nil)
+}
+
+// LibraryAll says "All"
+// in the language the app shows.
+func LibraryAll() string { return In(i18n.Locale()).LibraryAll() }
+
+// LibraryAll says "All"
+// in the language of msgs.
+func (msgs Messages) LibraryAll() string {
+	return Catalog.Format(msgs.locale, "libraryAll", nil)
+}
+
+// LibrarySortDuration says "Duration"
+// in the language the app shows.
+func LibrarySortDuration() string { return In(i18n.Locale()).LibrarySortDuration() }
+
+// LibrarySortDuration says "Duration"
+// in the language of msgs.
+func (msgs Messages) LibrarySortDuration() string {
+	return Catalog.Format(msgs.locale, "librarySortDuration", nil)
+}
+
+// LibrarySortBy says "Sort by"
+// in the language the app shows.
+func LibrarySortBy() string { return In(i18n.Locale()).LibrarySortBy() }
+
+// LibrarySortBy says "Sort by"
+// in the language of msgs.
+func (msgs Messages) LibrarySortBy() string {
+	return Catalog.Format(msgs.locale, "librarySortBy", nil)
+}
+
+// LibrarySortAdded says "Added"
+// in the language the app shows.
+func LibrarySortAdded() string { return In(i18n.Locale()).LibrarySortAdded() }
+
+// LibrarySortAdded says "Added"
+// in the language of msgs.
+func (msgs Messages) LibrarySortAdded() string {
+	return Catalog.Format(msgs.locale, "librarySortAdded", nil)
+}
+
+// LibraryAddFolder says "Add folder"
+// in the language the app shows.
+func LibraryAddFolder() string { return In(i18n.Locale()).LibraryAddFolder() }
+
+// LibraryAddFolder says "Add folder"
+// in the language of msgs.
+func (msgs Messages) LibraryAddFolder() string {
+	return Catalog.Format(msgs.locale, "libraryAddFolder", nil)
+}
+
+// LibrarySortTitle says "Title"
+// in the language the app shows.
+func LibrarySortTitle() string { return In(i18n.Locale()).LibrarySortTitle() }
+
+// LibrarySortTitle says "Title"
+// in the language of msgs.
+func (msgs Messages) LibrarySortTitle() string {
+	return Catalog.Format(msgs.locale, "librarySortTitle", nil)
+}

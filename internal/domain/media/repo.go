@@ -3,7 +3,6 @@ package media
 import "context"
 
 // LibraryRepository 是媒体库仓储端口（infrastructure/storage/sqlite 实现）。
-// 查询接口（Search/Detail）随 #037 增补。
 type LibraryRepository interface {
 	// AddFolder 幂等添加目录（path UNIQUE）：已存在返回现有记录。
 	AddFolder(ctx context.Context, path string, kind Kind) (Folder, error)
@@ -17,4 +16,16 @@ type LibraryRepository interface {
 	ApplyDiff(ctx context.Context, folderID int64, res DiffResult) (inserted, updated, deleted int, err error)
 	// UpdateMetadata 更新媒体元数据（技术信息 + 标签 + 封面路径）。
 	UpdateMetadata(ctx context.Context, id int64, md *Metadata) error
+	// Search 搜索媒体（支持关键字、类型筛选、排序、分页）。
+	Search(ctx context.Context, query SearchQuery) ([]MediaItem, int, error)
+}
+
+// SearchQuery 搜索查询参数。
+type SearchQuery struct {
+	Keyword  string // 关键字（标题/艺术家/专辑模糊匹配）
+	Kind     Kind   // 类型筛选（空 = 全部）
+	SortBy   string // 排序字段（title/duration/added_at）
+	SortDesc bool   // 降序
+	Offset   int    // 分页偏移
+	Limit    int    // 分页大小
 }

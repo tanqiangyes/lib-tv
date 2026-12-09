@@ -143,5 +143,15 @@
     "playerSpeed":  "Speed",
     "playerMute":  "Mute",
     "playerUnmute":  "Unmute",
-    "playerExitFullscreen":  "Exit full screen"
+    "playerExitFullscreen":  "Exit full screen",
+    "libraryEmpty":  "No media found",
+    "libraryVideo":  "Video",
+    "librarySearch":  "Search media...",
+    "libraryAudio":  "Audio",
+    "libraryAll":  "All",
+    "librarySortDuration":  "Duration",
+    "librarySortBy":  "Sort by",
+    "librarySortAdded":  "Added",
+    "libraryAddFolder":  "Add folder",
+    "librarySortTitle":  "Title"
 }

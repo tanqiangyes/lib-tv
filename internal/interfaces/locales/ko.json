@@ -44,5 +44,15 @@
     "playerSpeed":  "배속",
     "playerMute":  "음소거",
     "playerUnmute":  "음소거 해제",
-    "playerExitFullscreen":  "전체 화면 해제"
+    "playerExitFullscreen":  "전체 화면 해제",
+    "libraryEmpty":  "미디어를 찾을 수 없습니다",
+    "libraryVideo":  "동영상",
+    "librarySearch":  "미디어 검색...",
+    "libraryAudio":  "오디오",
+    "libraryAll":  "전체",
+    "librarySortDuration":  "재생시간",
+    "librarySortBy":  "정렬",
+    "librarySortAdded":  "추가됨",
+    "libraryAddFolder":  "폴더 추가",
+    "librarySortTitle":  "제목"
 }

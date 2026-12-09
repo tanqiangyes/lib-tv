@@ -44,5 +44,15 @@
     "playerSpeed":  "倍速",
     "playerMute":  "静音",
     "playerUnmute":  "取消静音",
-    "playerExitFullscreen":  "退出全屏"
+    "playerExitFullscreen":  "退出全屏",
+    "libraryEmpty":  "未找到媒体",
+    "libraryVideo":  "视频",
+    "librarySearch":  "搜索媒体...",
+    "libraryAudio":  "音频",
+    "libraryAll":  "全部",
+    "librarySortDuration":  "时长",
+    "librarySortBy":  "排序",
+    "librarySortAdded":  "添加时间",
+    "libraryAddFolder":  "添加目录",
+    "librarySortTitle":  "标题"
 }
