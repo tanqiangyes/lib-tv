@@ -937,3 +937,43 @@ func LyricsEmpty() string { return In(i18n.Locale()).LyricsEmpty() }
 func (msgs Messages) LyricsEmpty() string {
 	return Catalog.Format(msgs.locale, "lyricsEmpty", nil)
 }
+
+// SubtitleMenu says "Subtitles"
+// in the language the app shows.
+func SubtitleMenu() string { return In(i18n.Locale()).SubtitleMenu() }
+
+// SubtitleMenu says "Subtitles"
+// in the language of msgs.
+func (msgs Messages) SubtitleMenu() string {
+	return Catalog.Format(msgs.locale, "subtitleMenu", nil)
+}
+
+// SubtitleNone says "No subtitles"
+// in the language the app shows.
+func SubtitleNone() string { return In(i18n.Locale()).SubtitleNone() }
+
+// SubtitleNone says "No subtitles"
+// in the language of msgs.
+func (msgs Messages) SubtitleNone() string {
+	return Catalog.Format(msgs.locale, "subtitleNone", nil)
+}
+
+// SubtitleOff says "Off"
+// in the language the app shows.
+func SubtitleOff() string { return In(i18n.Locale()).SubtitleOff() }
+
+// SubtitleOff says "Off"
+// in the language of msgs.
+func (msgs Messages) SubtitleOff() string {
+	return Catalog.Format(msgs.locale, "subtitleOff", nil)
+}
+
+// SubtitleSelect says "Select subtitle file..."
+// in the language the app shows.
+func SubtitleSelect() string { return In(i18n.Locale()).SubtitleSelect() }
+
+// SubtitleSelect says "Select subtitle file..."
+// in the language of msgs.
+func (msgs Messages) SubtitleSelect() string {
+	return Catalog.Format(msgs.locale, "subtitleSelect", nil)
+}

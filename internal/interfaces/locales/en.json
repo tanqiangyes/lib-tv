@@ -175,5 +175,9 @@
     "historyConfirm":  "Are you sure you want to clear all play history?",
     "lyricsLoading":  "Loading lyrics...",
     "lyricsSelect":  "Select lyrics file...",
-    "lyricsEmpty":  "No lyrics"
+    "lyricsEmpty":  "No lyrics",
+    "subtitleMenu":  "Subtitles",
+    "subtitleNone":  "No subtitles",
+    "subtitleOff":  "Off",
+    "subtitleSelect":  "Select subtitle file..."
 }

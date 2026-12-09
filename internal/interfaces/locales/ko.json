@@ -76,5 +76,9 @@
     "historyConfirm":  "모든 재생 기록을 지우시겠습니까?",
     "lyricsLoading":  "가사 로딩 중...",
     "lyricsSelect":  "가사 파일 선택...",
-    "lyricsEmpty":  "가사 없음"
+    "lyricsEmpty":  "가사 없음",
+    "subtitleMenu":  "자막",
+    "subtitleNone":  "자막 없음",
+    "subtitleOff":  "끄기",
+    "subtitleSelect":  "자막 파일 선택..."
 }

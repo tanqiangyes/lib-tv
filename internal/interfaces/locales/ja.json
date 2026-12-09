@@ -76,5 +76,9 @@
     "historyConfirm":  "すべての再生履歴をクリアしますか？",
     "lyricsLoading":  "歌詞を読み込み中...",
     "lyricsSelect":  "歌詞ファイルを選択...",
-    "lyricsEmpty":  "歌詞がありません"
+    "lyricsEmpty":  "歌詞がありません",
+    "subtitleMenu":  "字幕",
+    "subtitleNone":  "字幕なし",
+    "subtitleOff":  "オフ",
+    "subtitleSelect":  "字幕ファイルを選択..."
 }

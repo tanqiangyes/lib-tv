@@ -11,8 +11,10 @@ import (
 	"time"
 
 	"github.com/tanqiangyes/lib-tv/internal/domain/lyrics"
+	"github.com/tanqiangyes/lib-tv/internal/domain/media"
 	"github.com/tanqiangyes/lib-tv/internal/domain/playback"
 	lyricsparser "github.com/tanqiangyes/lib-tv/internal/infrastructure/lyrics"
+	"github.com/tanqiangyes/lib-tv/internal/infrastructure/subtitle"
 )
 
 // PlaybackService 播放编排（SPEC §4.1）：
@@ -42,16 +44,21 @@ type PlaybackService struct {
 	// 歌词
 	lyrics     *lyrics.Lyrics
 	lyricsPath string
+
+	// 字幕
+	subtitles []string
+	subFinder *subtitle.Finder
 }
 
 // NewPlaybackService 构造服务并启动引擎事件消费。
 func NewPlaybackService(eng playback.Engine) *PlaybackService {
 	s := &PlaybackService{
-		eng:     eng,
-		pos:     -1,
-		mode:    playback.ModeSequential,
-		machine: playback.NewMachine(),
-		subs:    make(map[chan playback.Event]struct{}),
+		eng:       eng,
+		pos:       -1,
+		mode:      playback.ModeSequential,
+		machine:   playback.NewMachine(),
+		subs:      make(map[chan playback.Event]struct{}),
+		subFinder: &subtitle.Finder{},
 	}
 	go s.pump()
 	return s
@@ -365,6 +372,8 @@ func (s *PlaybackService) loadCurrentLocked(ctx context.Context) error {
 	}
 	// 加载歌词（同名 .lrc 文件）
 	s.loadLyrics(cur.Source.URL)
+	// 自动发现字幕（同名/近似名字幕文件）
+	s.loadSubtitles(cur.Source.URL)
 	// 写入历史记录（FR-21）
 	if s.libSvc != nil {
 		// 假设 track.Source.URL 是媒体文件路径，需要获取 media_id
@@ -403,4 +412,40 @@ func (s *PlaybackService) LyricsPath() string {
 func (s *PlaybackService) SetLyrics(l *lyrics.Lyrics, path string) {
 	s.lyrics = l
 	s.lyricsPath = path
+}
+
+// loadSubtitles 自动发现字幕文件（同名/近似名）。
+func (s *PlaybackService) loadSubtitles(path string) {
+	// 仅视频文件自动发现字幕
+	if !isVideoExt(path) {
+		s.subtitles = nil
+		return
+	}
+	s.subtitles = s.subFinder.Find(path)
+}
+
+// Subtitles 返回发现的字幕列表。
+func (s *PlaybackService) Subtitles() []string {
+	return s.subtitles
+}
+
+// AddSubtitle 添加字幕（FR-14）。
+func (s *PlaybackService) AddSubtitle(ctx context.Context, path string, autoSelect bool) error {
+	return s.eng.AddSubtitle(ctx, path, autoSelect)
+}
+
+// ClearSubtitles 清除字幕（FR-14）。
+func (s *PlaybackService) ClearSubtitles() error {
+	return s.eng.ClearSubtitles()
+}
+
+// isVideoExt 检查是否为视频扩展名。
+func isVideoExt(path string) bool {
+	ext := strings.ToLower(filepath.Ext(path))
+	for _, v := range media.VideoExts {
+		if ext == v {
+			return true
+		}
+	}
+	return false
 }

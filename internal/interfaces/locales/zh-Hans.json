@@ -76,5 +76,9 @@
     "historyConfirm":  "确定要清空全部播放历史吗？",
     "lyricsLoading":  "加载歌词中...",
     "lyricsSelect":  "选择歌词文件...",
-    "lyricsEmpty":  "暂无歌词"
+    "lyricsEmpty":  "暂无歌词",
+    "subtitleMenu":  "字幕",
+    "subtitleNone":  "无字幕",
+    "subtitleOff":  "关闭",
+    "subtitleSelect":  "选择字幕文件..."
 }

@@ -68,6 +68,9 @@ type Page struct {
 	fullscreen bool
 	opening    bool
 
+	// 字幕菜单
+	subtitleMenu *SubtitleMenu
+
 	// OnClose 点击关闭按钮的回调（app 层导航回媒体库），可为 nil。
 	OnClose func()
 }
@@ -85,6 +88,7 @@ func NewPage(svc *service.PlaybackService, settingsSvc *service.SettingsService)
 		speedSel:        speedKey(speed),
 		controlsVisible: true,
 		lastActivity:    time.Now(),
+		subtitleMenu:    NewSubtitleMenu(svc),
 	}
 }
 
@@ -230,6 +234,8 @@ func (p *Page) View(c *ui.Context) {
 			ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Width(120).Children(func() {
 				field.Select(c, &p.speedSel, field.SelectProps{Options: p.speedOptions()})
 			})
+			// 字幕菜单（FR-14）
+			p.subtitleMenu.View(c)
 			// 全屏（按钮，FR-13；双击画面亦可）
 			fIcon, fTip := lucide.Maximize2(), m.PlayerFullscreen()
 			if p.fullscreen {
