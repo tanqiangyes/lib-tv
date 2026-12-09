@@ -25,5 +25,12 @@
   "playerAudioTitle": "再生中",
   "emptyPlayerAudioTitle": "音楽プレーヤー",
   "emptyPlayerAudioHint": "曲を選んで再生を始めましょう",
-  "titleBarToggleSidebar": "サイドバーの切り替え"
+  "titleBarToggleSidebar": "サイドバーの切り替え",
+  "settingsAppearance": "外観",
+  "settingsLanguage": "言語",
+  "settingsLanguageFollow": "システムに従う",
+  "settingsTheme": "テーマ",
+  "settingsThemeFollow": "システムに従う",
+  "settingsThemeLight": "ライト",
+  "settingsThemeDark": "ダーク"
 }

@@ -25,5 +25,12 @@
   "playerAudioTitle": "正在播放",
   "emptyPlayerAudioTitle": "音频播放器",
   "emptyPlayerAudioHint": "选择一首音乐开始播放",
-  "titleBarToggleSidebar": "切换侧栏"
+  "titleBarToggleSidebar": "切换侧栏",
+  "settingsAppearance": "外观",
+  "settingsLanguage": "界面语言",
+  "settingsLanguageFollow": "跟随系统",
+  "settingsTheme": "主题",
+  "settingsThemeFollow": "跟随系统",
+  "settingsThemeLight": "浅色",
+  "settingsThemeDark": "深色"
 }

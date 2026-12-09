@@ -399,3 +399,101 @@ func TitleBarToggleSidebar() string { return In(i18n.Locale()).TitleBarToggleSid
 func (msgs Messages) TitleBarToggleSidebar() string {
 	return Catalog.Format(msgs.locale, "titleBarToggleSidebar", nil)
 }
+
+// SettingsAppearance says "Appearance"
+// in the language the app shows.
+//
+// Settings group title for appearance.
+func SettingsAppearance() string { return In(i18n.Locale()).SettingsAppearance() }
+
+// SettingsAppearance says "Appearance"
+// in the language of msgs.
+//
+// Settings group title for appearance.
+func (msgs Messages) SettingsAppearance() string {
+	return Catalog.Format(msgs.locale, "settingsAppearance", nil)
+}
+
+// SettingsLanguage says "Language"
+// in the language the app shows.
+//
+// Language setting label.
+func SettingsLanguage() string { return In(i18n.Locale()).SettingsLanguage() }
+
+// SettingsLanguage says "Language"
+// in the language of msgs.
+//
+// Language setting label.
+func (msgs Messages) SettingsLanguage() string {
+	return Catalog.Format(msgs.locale, "settingsLanguage", nil)
+}
+
+// SettingsLanguageFollow says "System"
+// in the language the app shows.
+//
+// Language option: follow the system.
+func SettingsLanguageFollow() string { return In(i18n.Locale()).SettingsLanguageFollow() }
+
+// SettingsLanguageFollow says "System"
+// in the language of msgs.
+//
+// Language option: follow the system.
+func (msgs Messages) SettingsLanguageFollow() string {
+	return Catalog.Format(msgs.locale, "settingsLanguageFollow", nil)
+}
+
+// SettingsTheme says "Theme"
+// in the language the app shows.
+//
+// Theme setting label.
+func SettingsTheme() string { return In(i18n.Locale()).SettingsTheme() }
+
+// SettingsTheme says "Theme"
+// in the language of msgs.
+//
+// Theme setting label.
+func (msgs Messages) SettingsTheme() string {
+	return Catalog.Format(msgs.locale, "settingsTheme", nil)
+}
+
+// SettingsThemeFollow says "System"
+// in the language the app shows.
+//
+// Theme option: follow the system.
+func SettingsThemeFollow() string { return In(i18n.Locale()).SettingsThemeFollow() }
+
+// SettingsThemeFollow says "System"
+// in the language of msgs.
+//
+// Theme option: follow the system.
+func (msgs Messages) SettingsThemeFollow() string {
+	return Catalog.Format(msgs.locale, "settingsThemeFollow", nil)
+}
+
+// SettingsThemeLight says "Light"
+// in the language the app shows.
+//
+// Theme option: light.
+func SettingsThemeLight() string { return In(i18n.Locale()).SettingsThemeLight() }
+
+// SettingsThemeLight says "Light"
+// in the language of msgs.
+//
+// Theme option: light.
+func (msgs Messages) SettingsThemeLight() string {
+	return Catalog.Format(msgs.locale, "settingsThemeLight", nil)
+}
+
+// SettingsThemeDark says "Dark"
+// in the language the app shows.
+//
+// Theme option: dark.
+func SettingsThemeDark() string { return In(i18n.Locale()).SettingsThemeDark() }
+
+// SettingsThemeDark says "Dark"
+// in the language of msgs.
+//
+// Theme option: dark.
+func (msgs Messages) SettingsThemeDark() string {
+	return Catalog.Format(msgs.locale, "settingsThemeDark", nil)
+}

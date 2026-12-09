@@ -25,5 +25,12 @@
   "playerAudioTitle": "재생 중",
   "emptyPlayerAudioTitle": "오디오 플레이어",
   "emptyPlayerAudioHint": "음악을 선택하여 재생을 시작하세요",
-  "titleBarToggleSidebar": "사이드바 전환"
+  "titleBarToggleSidebar": "사이드바 전환",
+  "settingsAppearance": "외관",
+  "settingsLanguage": "언어",
+  "settingsLanguageFollow": "시스템 따르기",
+  "settingsTheme": "테마",
+  "settingsThemeFollow": "시스템 따르기",
+  "settingsThemeLight": "라이트",
+  "settingsThemeDark": "다크"
 }

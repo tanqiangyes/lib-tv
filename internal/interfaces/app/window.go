@@ -10,7 +10,7 @@ import (
 
 // Root 是应用根视图：自定义标题栏 + 侧栏 + 内容卡片 + Toast 宿主。
 func Root(c *ui.Context) {
-	theme.Apply(c)
+	applyTheme(c)
 	tk := theme.TokensOf(c)
 	page := ui.Column(c).Fill()
 	if !c.Vibrancy() {
@@ -24,6 +24,19 @@ func Root(c *ui.Context) {
 		})
 		feedback.ToastHost(c, feedback.ToastHostProps{})
 	})
+}
+
+// applyTheme 按设置应用主题：follow 跟随系统外观，light/dark 手动指定（FR-26）。
+func applyTheme(c *ui.Context) {
+	cfg := theme.Default()
+	switch state.themeMode {
+	case "light":
+		c.SetTheme(cfg.Theme(false))
+	case "dark":
+		c.SetTheme(cfg.Theme(true))
+	default:
+		cfg.Apply(c)
+	}
 }
 
 // WindowOptions 返回主窗口配置（组合根调用）。

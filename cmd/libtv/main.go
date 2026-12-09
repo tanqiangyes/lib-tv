@@ -9,14 +9,46 @@
 package main
 
 import (
+	"context"
 	"log"
+	"os"
+	"path/filepath"
 
 	"github.com/egoist/mygo"
+	"github.com/tanqiangyes/lib-tv/internal/application/service"
+	"github.com/tanqiangyes/lib-tv/internal/infrastructure/storage/sqlite"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/app"
 )
 
 func main() {
+	// 存储底座：用户数据目录/LibTV/libtv.db（WAL，SPEC §3.3）
+	base, err := os.UserConfigDir()
+	if err != nil {
+		log.Fatalf("resolve user config dir: %v", err)
+	}
+	db, err := sqlite.Open(filepath.Join(base, "LibTV", "libtv.db"))
+	if err != nil {
+		log.Fatalf("open database: %v", err)
+	}
+	defer db.Close()
+
+	if err := sqlite.Migrate(db); err != nil {
+		log.Fatalf("migrate database: %v", err)
+	}
+
+	settingsSvc, err := service.NewSettingsService(context.Background(), sqlite.NewSettingsRepository(db))
+	if err != nil {
+		log.Fatalf("init settings service: %v", err)
+	}
+
+	// 注入 interfaces 层
+	app.Init(app.Deps{Settings: settingsSvc})
+
 	mygo.App.WhenReady(func() {
+		// 语言设置非 follow 时，启动即应用（FR-25）
+		if lang := settingsSvc.Snapshot().Language; lang != "follow" {
+			mygo.App.SetLocale(lang)
+		}
 		mygo.NewWindow(app.WindowOptions())
 	})
 

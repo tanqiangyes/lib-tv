@@ -6,6 +6,7 @@ package app
 type navState struct {
 	sidebarWidth float32
 	sidebarOpen  bool
+	themeMode    string // follow|light|dark（设置页切换，applyTheme 读取）
 	history      []string
 	at           int
 }
@@ -16,6 +17,7 @@ func newNavState() *navState {
 	return &navState{
 		sidebarWidth: 240,
 		sidebarOpen:  true,
+		themeMode:    "follow",
 		history:      []string{routeLibrary},
 	}
 }

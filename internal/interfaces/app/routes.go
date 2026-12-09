@@ -38,7 +38,10 @@ var routes = map[string]route{
 	routePlaylist: {title: func(m locales.Messages) string { return m.NavPlaylist() }, icon: lucide.ListMusic},
 	routeHistory:  {title: func(m locales.Messages) string { return m.NavHistory() }, icon: lucide.History},
 	routePlugins:  {title: func(m locales.Messages) string { return m.NavPlugins() }, icon: lucide.Puzzle},
-	routeSettings: {title: func(m locales.Messages) string { return m.NavSettings() }, icon: lucide.Settings},
+	routeSettings: {
+		title: func(m locales.Messages) string { return m.NavSettings() }, icon: lucide.Settings,
+		view: func(c *ui.Context) { settingsPage.View(c) },
+	},
 	routePlayerVideo: {
 		title: func(m locales.Messages) string { return m.PlayerVideoTitle() }, icon: lucide.Film,
 	},
