@@ -1,7 +1,8 @@
-// Package playervideo 视频播放页（#029 MVP）：wid 子窗口画面 + 底部控制条。
+// Package playervideo 视频播放页（#029 MVP + #030 控制栏 + #032 倍速）：
+// wid 子窗口画面 + 自动隐藏控制条 + 全屏（按钮/双击）+ 倍速档位 + 静音联动。
 //
 // 画面经 Win32 子窗口叠加（surface_windows.go），控制条由 MyGo 绘制在底边留白区。
-// 事件消费与表面布局在 FrameTick 中随渲染循环执行。
+// 事件消费、表面布局、滑杆拖拽检测在 FrameTick 中随渲染循环执行。
 package playervideo
 
 import (
@@ -10,6 +11,7 @@ import (
 	"fmt"
 	"math"
 	"path/filepath"
+	"strconv"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -17,11 +19,13 @@ import (
 	"github.com/lobehub/lobe-mygo/pkg/action"
 	"github.com/lobehub/lobe-mygo/pkg/choice"
 	"github.com/lobehub/lobe-mygo/pkg/display"
+	"github.com/lobehub/lobe-mygo/pkg/field"
 	"github.com/lobehub/lobe-mygo/pkg/lucide"
 	"github.com/lobehub/lobe-mygo/pkg/theme"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
 	"github.com/tanqiangyes/lib-tv/internal/domain/media"
 	"github.com/tanqiangyes/lib-tv/internal/domain/playback"
+	"github.com/tanqiangyes/lib-tv/internal/domain/settings"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 )
 
@@ -29,13 +33,15 @@ import (
 const (
 	titleBarHeight = 40
 	controlStrip   = 72
+	hideDelay      = 3 * time.Second // 控制栏自动隐藏延迟（FR-18）
 )
 
 // Page 视频播放页。
 type Page struct {
-	svc *service.PlaybackService
-	win *mygo.Window
-	sub <-chan playback.Event
+	svc      *service.PlaybackService
+	settings *service.SettingsService
+	win      *mygo.Window
+	sub      <-chan playback.Event
 
 	surface *videoSurface
 
@@ -49,18 +55,36 @@ type Page struct {
 	syncedPos  float64 // 最近一次已同步/已 seek 的进度值
 	volume     float64 // 音量条 0-100
 	lastVolume float64
+	muted      bool
+	speed      float64
+	speedSel   string // 倍速 Select 绑定值（speedKey 格式）
+
+	// 控制栏自动隐藏（FR-18）
+	controlsVisible bool
+	lastActivity    time.Time
+	videoHovered    bool
+	stripHovered    bool
+
+	fullscreen bool
 	opening    bool
 
 	// OnClose 点击关闭按钮的回调（app 层导航回媒体库），可为 nil。
 	OnClose func()
 }
 
-// NewPage 构造视频页并订阅播放事件。
-func NewPage(svc *service.PlaybackService) *Page {
+// NewPage 构造视频页：订阅播放事件，倍速取设置默认值。
+func NewPage(svc *service.PlaybackService, settingsSvc *service.SettingsService) *Page {
+	speed := settingsSvc.Snapshot().DefaultSpeed
 	return &Page{
-		svc:    svc,
-		sub:    svc.Subscribe(),
-		volume: 100,
+		svc:             svc,
+		settings:        settingsSvc,
+		sub:             svc.Subscribe(),
+		volume:          100,
+		lastVolume:      100,
+		speed:           speed,
+		speedSel:        speedKey(speed),
+		controlsVisible: true,
+		lastActivity:    time.Now(),
 	}
 }
 
@@ -100,6 +124,8 @@ func (p *Page) playFile(path string) {
 	p.title = filepath.Base(path)
 	p.hasFile = true
 	p.posSec, p.durSec, p.sliderPos, p.syncedPos = 0, 0, 0, 0
+	p.lastActivity = time.Now()
+	p.controlsVisible = true
 }
 
 // ensureSurface 惰性创建子窗口表面并绑定引擎。
@@ -118,8 +144,20 @@ func (p *Page) ensureSurface() error {
 	return p.svc.Attach(context.Background(), s)
 }
 
+// toggleFullscreen 进入/退出全屏（FR-13；F11 应用内快捷键随 #037）。
+func (p *Page) toggleFullscreen() {
+	if p.win == nil {
+		return
+	}
+	p.fullscreen = !p.fullscreen
+	p.win.SetFullScreen(p.fullscreen)
+	// 切换后短暂显示控制条，便于用户感知状态
+	p.lastActivity = time.Now()
+	p.controlsVisible = true
+}
+
 // View 渲染页面：无文件时显示空态 + 打开入口；有文件时渲染底部控制条
-// （画面由 Win32 子窗口叠加在控制条上方区域）。
+// （画面由 Win32 子窗口叠加在控制条上方区域；控制条 3s 无操作自动隐藏）。
 func (p *Page) View(c *ui.Context) {
 	tk := theme.TokensOf(c)
 	m := locales.In(c.Locale())
@@ -138,13 +176,27 @@ func (p *Page) View(c *ui.Context) {
 		return
 	}
 
-	// 画面区（子窗口覆盖此区域；MyGo 绘制深色底避免残影）
+	stripH := float32(controlStrip)
+	if !p.controlsVisible {
+		stripH = 0
+	}
+
 	ui.Column(c).Fill().Children(func() {
-		ui.Box(c).Grow(1).Basis(0).MinHeight(0).Background(ui.Hex("#000000"))
-		// 控制条
-		ui.Row(c).Shrink(0).Height(controlStrip).Padding(0, 16).Gap(12).
-			AlignItems(ui.Center).Background(tk.BgContainer).Children(func() {
-			// 播放/暂停
+		// 画面区（子窗口覆盖此区域；双击切换全屏；悬停即视为活跃）
+		video := ui.Box(c).Grow(1).Basis(0).MinHeight(0).Background(ui.Hex("#000000"))
+		p.videoHovered = video.Hovered()
+		if video.DoubleClicked() {
+			p.toggleFullscreen()
+		}
+		// 控制条（自动隐藏：隐藏时高度归零）
+		strip := ui.Row(c).Shrink(0).Height(stripH).Padding(0, 16).Gap(12).
+			AlignItems(ui.Center).Background(tk.BgContainer)
+		p.stripHovered = strip.Hovered()
+		strip.Children(func() {
+			if stripH == 0 {
+				return
+			}
+			// 播放/暂停（状态联动，FR-9）
 			icon, tip := lucide.Pause(), m.PlayerPause()
 			if !p.playing {
 				icon, tip = lucide.Play(), m.PlayerPlay()
@@ -159,16 +211,33 @@ func (p *Page) View(c *ui.Context) {
 			if action.ActionIcon(c, lucide.RotateCw(), action.ActionIconProps{Size: theme.Small, Title: m.PlayerForward10s()}).Clicked() {
 				p.seekRelative(10)
 			}
-			// 进度条
+			// 进度条 + 时间
 			ui.Column(c).Grow(1).Basis(0).MinWidth(0).Children(func() {
 				choice.Slider(c, &p.sliderPos, choice.SliderProps{Min: 0, Max: 100, Step: 0.5})
 				ui.Text(c, p.timeLabel()).FontSize(12).TextColor(tk.TextSecondary)
 			})
-			// 音量
-			ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Width(160).Children(func() {
-				ui.Icon(c, lucide.Volume2()).FontSize(16).TextColor(tk.TextSecondary)
+			// 音量条 + 静音（图标状态联动，FR-12）
+			if action.ActionIcon(c, muteIcon(p.muted)(), action.ActionIconProps{
+				Size: theme.Small, Title: muteTip(p.muted, m),
+			}).Clicked() {
+				p.muted = !p.muted
+				_ = p.svc.SetMute(context.Background(), p.muted)
+			}
+			ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Width(140).Children(func() {
 				choice.Slider(c, &p.volume, choice.SliderProps{Min: 0, Max: 100, Step: 1})
 			})
+			// 倍速档位（FR-10；变更持久化为默认倍速）
+			ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Width(120).Children(func() {
+				field.Select(c, &p.speedSel, field.SelectProps{Options: p.speedOptions()})
+			})
+			// 全屏（按钮，FR-13；双击画面亦可）
+			fIcon, fTip := lucide.Maximize2(), m.PlayerFullscreen()
+			if p.fullscreen {
+				fIcon, fTip = lucide.Minimize2(), m.PlayerExitFullscreen()
+			}
+			if action.ActionIcon(c, fIcon, action.ActionIconProps{Size: theme.Small, Title: fTip}).Clicked() {
+				p.toggleFullscreen()
+			}
 			// 关闭（返回媒体库）
 			if action.ActionIcon(c, lucide.X(), action.ActionIconProps{Size: theme.Small, Title: m.PlayerClose()}).Clicked() {
 				_ = p.svc.Stop(context.Background())
@@ -180,7 +249,35 @@ func (p *Page) View(c *ui.Context) {
 	})
 }
 
-// FrameTick 每帧调用：消费事件、同步表面布局、检测滑杆拖拽。
+// speedOptions 倍速档位选项（settings.Speeds，FR-10）。
+func (p *Page) speedOptions() []field.SelectOption {
+	opts := make([]field.SelectOption, 0, len(settings.Speeds))
+	for _, v := range settings.Speeds {
+		opts = append(opts, field.SelectOption{Value: speedKey(v), Label: speedLabel(v)})
+	}
+	return opts
+}
+
+func speedKey(v float64) string { return fmt.Sprintf("%v", v) }
+func speedLabel(v float64) string {
+	return fmt.Sprintf("%s×", strconv.FormatFloat(v, 'f', -1, 64))
+}
+
+func muteIcon(muted bool) func() *ui.SVG {
+	if muted {
+		return lucide.VolumeX
+	}
+	return lucide.Volume2
+}
+
+func muteTip(muted bool, m locales.Messages) string {
+	if muted {
+		return m.PlayerUnmute()
+	}
+	return m.PlayerMute()
+}
+
+// FrameTick 每帧调用：消费事件、控制栏自动隐藏、表面布局、滑杆拖拽检测。
 func (p *Page) FrameTick(active bool) {
 	// 1. 事件消费（非阻塞）
 	for done := false; !done; {
@@ -201,7 +298,18 @@ func (p *Page) FrameTick(active bool) {
 		}
 	}
 
-	// 2. 进度条：用户拖拽（偏离同步值）→ seek；否则跟随播放位置
+	// 2. 控制栏自动隐藏（FR-18）：悬停/暂停时常显，静止 3s 隐藏
+	if active && p.hasFile {
+		if p.videoHovered || p.stripHovered || !p.playing {
+			p.lastActivity = time.Now()
+		}
+		p.controlsVisible = p.videoHovered || p.stripHovered || !p.playing ||
+			time.Since(p.lastActivity) < hideDelay
+	} else {
+		p.controlsVisible = true
+	}
+
+	// 3. 进度条：用户拖拽（偏离同步值）→ seek；否则跟随播放位置
 	if p.durSec > 0 {
 		posPct := p.posSec / p.durSec * 100
 		if math.Abs(p.sliderPos-p.syncedPos) > 0.5 {
@@ -212,13 +320,22 @@ func (p *Page) FrameTick(active bool) {
 		}
 	}
 
-	// 3. 音量条：用户拖拽检测 → SetVolume
+	// 4. 音量条：用户拖拽检测 → SetVolume
 	if math.Abs(p.volume-p.lastVolume) >= 1 {
 		_ = p.svc.SetVolume(context.Background(), int(math.Round(p.volume)))
 		p.lastVolume = p.volume
 	}
 
-	// 4. 表面可见性与布局（仅视频路由激活时显示）
+	// 5. 倍速：档位变更 → SetSpeed + 持久化默认倍速（FR-10）
+	if v, err := strconv.ParseFloat(p.speedSel, 64); err == nil && math.Abs(v-p.speed) > 0.001 {
+		ctx := context.Background()
+		if err := p.svc.SetSpeed(ctx, v); err == nil && p.settings != nil {
+			_ = p.settings.SetDefaultSpeed(ctx, v)
+		}
+		p.speed = v
+	}
+
+	// 6. 表面可见性与布局（仅视频路由激活时显示）
 	if p.surface == nil {
 		return
 	}
@@ -228,11 +345,22 @@ func (p *Page) FrameTick(active bool) {
 	}
 	p.surface.Show()
 	r := p.surface.clientRect()
-	h := r.Bottom - r.Top - titleBarHeight - controlStrip - 8
+	stripI := int32(controlStrip)
+	if !p.controlsVisible {
+		stripI = 0
+	}
+	var y, h int32
+	if p.fullscreen {
+		// 全屏：覆盖整个客户区（控制条可见时为其留出高度）
+		y, h = 0, r.Bottom-r.Top-stripI
+	} else {
+		y = titleBarHeight
+		h = r.Bottom - r.Top - titleBarHeight - stripI - 8
+	}
 	if h < 100 {
 		h = 100
 	}
-	p.surface.MoveTo(0, titleBarHeight, r.Right-r.Left, h)
+	p.surface.MoveTo(0, y, r.Right-r.Left, h)
 }
 
 // seekRelative 相对当前进度快进/快退（秒，FR-9 的 ±10s）。

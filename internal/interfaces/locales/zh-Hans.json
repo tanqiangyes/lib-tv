@@ -39,5 +39,10 @@
     "playerBack10s":  "后退 10 秒",
     "playerPlay":  "播放",
     "playerOpenFile":  "打开视频文件…",
-    "playerForward10s":  "前进 10 秒"
+    "playerForward10s":  "前进 10 秒",
+    "playerFullscreen":  "进入全屏",
+    "playerSpeed":  "倍速",
+    "playerMute":  "静音",
+    "playerUnmute":  "取消静音",
+    "playerExitFullscreen":  "退出全屏"
 }

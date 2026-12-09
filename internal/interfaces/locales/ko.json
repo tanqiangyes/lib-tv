@@ -39,5 +39,10 @@
     "playerBack10s":  "10초 뒤로",
     "playerPlay":  "재생",
     "playerOpenFile":  "동영상 파일 열기…",
-    "playerForward10s":  "10초 앞으로"
+    "playerForward10s":  "10초 앞으로",
+    "playerFullscreen":  "전체 화면",
+    "playerSpeed":  "배속",
+    "playerMute":  "음소거",
+    "playerUnmute":  "음소거 해제",
+    "playerExitFullscreen":  "전체 화면 해제"
 }

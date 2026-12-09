@@ -39,5 +39,10 @@
     "playerBack10s":  "10秒戻る",
     "playerPlay":  "再生",
     "playerOpenFile":  "動画ファイルを開く…",
-    "playerForward10s":  "10秒進む"
+    "playerForward10s":  "10秒進む",
+    "playerFullscreen":  "全画面表示",
+    "playerSpeed":  "再生速度",
+    "playerMute":  "ミュート",
+    "playerUnmute":  "ミュート解除",
+    "playerExitFullscreen":  "全画面解除"
 }

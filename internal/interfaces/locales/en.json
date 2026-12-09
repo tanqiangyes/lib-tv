@@ -138,5 +138,10 @@
     "playerBack10s":  "Back 10 seconds",
     "playerPlay":  "Play",
     "playerOpenFile":  "Open video file…",
-    "playerForward10s":  "Forward 10 seconds"
+    "playerForward10s":  "Forward 10 seconds",
+    "playerFullscreen":  "Enter full screen",
+    "playerSpeed":  "Speed",
+    "playerMute":  "Mute",
+    "playerUnmute":  "Unmute",
+    "playerExitFullscreen":  "Exit full screen"
 }

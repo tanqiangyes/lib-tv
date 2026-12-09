@@ -46,6 +46,11 @@ func main() {
 	eng := mpvengine.NewEngine()
 	playbackSvc := service.NewPlaybackService(eng)
 
+	// 应用默认倍速（FR-10 持久化）
+	if speed := settingsSvc.Snapshot().DefaultSpeed; speed != 1.0 {
+		_ = playbackSvc.SetSpeed(context.Background(), speed)
+	}
+
 	// 注入 interfaces 层
 	app.Init(app.Deps{Settings: settingsSvc, Playback: playbackSvc})
 

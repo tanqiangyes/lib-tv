@@ -567,3 +567,53 @@ func PlayerForward10s() string { return In(i18n.Locale()).PlayerForward10s() }
 func (msgs Messages) PlayerForward10s() string {
 	return Catalog.Format(msgs.locale, "playerForward10s", nil)
 }
+
+// PlayerFullscreen says "Enter full screen"
+// in the language the app shows.
+func PlayerFullscreen() string { return In(i18n.Locale()).PlayerFullscreen() }
+
+// PlayerFullscreen says "Enter full screen"
+// in the language of msgs.
+func (msgs Messages) PlayerFullscreen() string {
+	return Catalog.Format(msgs.locale, "playerFullscreen", nil)
+}
+
+// PlayerSpeed says "Speed"
+// in the language the app shows.
+func PlayerSpeed() string { return In(i18n.Locale()).PlayerSpeed() }
+
+// PlayerSpeed says "Speed"
+// in the language of msgs.
+func (msgs Messages) PlayerSpeed() string {
+	return Catalog.Format(msgs.locale, "playerSpeed", nil)
+}
+
+// PlayerMute says "Mute"
+// in the language the app shows.
+func PlayerMute() string { return In(i18n.Locale()).PlayerMute() }
+
+// PlayerMute says "Mute"
+// in the language of msgs.
+func (msgs Messages) PlayerMute() string {
+	return Catalog.Format(msgs.locale, "playerMute", nil)
+}
+
+// PlayerUnmute says "Unmute"
+// in the language the app shows.
+func PlayerUnmute() string { return In(i18n.Locale()).PlayerUnmute() }
+
+// PlayerUnmute says "Unmute"
+// in the language of msgs.
+func (msgs Messages) PlayerUnmute() string {
+	return Catalog.Format(msgs.locale, "playerUnmute", nil)
+}
+
+// PlayerExitFullscreen says "Exit full screen"
+// in the language the app shows.
+func PlayerExitFullscreen() string { return In(i18n.Locale()).PlayerExitFullscreen() }
+
+// PlayerExitFullscreen says "Exit full screen"
+// in the language of msgs.
+func (msgs Messages) PlayerExitFullscreen() string {
+	return Catalog.Format(msgs.locale, "playerExitFullscreen", nil)
+}

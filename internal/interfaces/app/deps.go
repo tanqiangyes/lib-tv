@@ -24,7 +24,7 @@ func Init(d Deps) {
 	deps = d
 	settingsPage = settings.NewPage(d.Settings)
 	settingsPage.OnThemeChange = func(mode string) { state.themeMode = mode }
-	videoPage = playervideo.NewPage(d.Playback)
+	videoPage = playervideo.NewPage(d.Playback, d.Settings)
 	videoPage.OnClose = func() { state.navigate(routeLibrary) }
 }
 
