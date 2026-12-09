@@ -1,6 +1,6 @@
 # SPEC: LibTV — 视频/音频一体化播放器（技术设计）
 
-> 来源 PRD：`tasks/prd-libtv-media-player.md` ｜ 生成日期：2026-12-09 ｜ 分支：`master` ｜ 状态：待评审
+> 来源 PRD：`tasks/prd-libtv-media-player.md` ｜ 生成日期：2026-12-09 ｜ 分支：`main` ｜ 状态：待评审
 >
 > 覆盖 PRD 全部用户故事（US-001 ~ US-023）与功能需求（FR-1 ~ FR-30）。
 
@@ -20,7 +20,7 @@
 | D4 | 本地存储 | SQLite，驱动 `modernc.org/sqlite`（纯 Go） | 媒体库搜索/排序/关联查询用 SQL 表达自然；不给项目增加新 cgo 依赖；WAL 模式 |
 | D5 | 媒体元数据与封面 | 运行时播放用 libmpv；**扫描期元数据/缩略图用 bundled `ffprobe`/`ffmpeg`（可选组件）** | libmpv 逐文件起实例做元数据太慢；ffprobe 快且信息全。无 ffprobe 时降级：扩展名 + 音频 tag（`dhowden/tag`）提供基础信息，无缩略图 |
 | D6 | 音频 tag/封面解析 | `github.com/dhowden/tag`（纯 Go） | 读取 mp3/flac/m4a 内嵌标签与封面图 |
-| D7 | 架构 | DDD 四层，依赖单向 | 《开发任务.md》硬性约束 |
+| D7 | 架构 | DDD 四层，依赖单向 | 项目硬性约束（DDD 规范） |
 | D8 | 插件形态 | 编译期接口化注册，组合根显式注册 | PRD 决策；无 init() 隐式副作用，依赖图清晰 |
 | D9 | i18n | MyGo catalogs，`zh-Hans/en/ja/ko` 四语言包 + 构建期键校验 | PRD 决策；lobe-mygo 组件文案自动跟随 |
 | D10 | 构建/分发 | Windows 本地构建 + GitHub Actions 出 macOS/Linux 包 | cgo/purego 动态库无法纯交叉编译分发 |
@@ -439,11 +439,11 @@ Playing ──EndFile(eof)──▶ [application 队列决策] ──▶ Load �
 | US-018 | PluginManager 注册/启停/超时/panic 隔离单测 |
 | US-003 | `scripts/check_i18n.go` 进 CI：四语言键集一致 |
 | US-008/009/022 | 运行 `go run ./cmd/libtv` 人工验收（视觉/控制栏/迷你模式不中断） |
-| FR 全量 | 见 PRD 验收标准逐条核对（《开发任务.md》阶段 3 三轮文档核对） |
+| FR 全量 | 见 PRD 验收标准逐条核对（三轮独立文档核对：文档条目 \| 实现位置 \| 状态 \| 处理动作） |
 
 ## 10. 实施计划
 
-### 10.1 阶段与依赖（对齐《开发任务.md》commit 节奏：每子任务一 commit 到 master）
+### 10.1 阶段与依赖（commit 节奏：每子任务一 commit 到 main）
 
 | 阶段 | 内容 | US | 依赖 |
 |------|------|----|------|

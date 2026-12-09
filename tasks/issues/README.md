@@ -1,7 +1,7 @@
 # 任务票索引（Issue Tracker）
 
 > 来源：`tasks/prd-libtv-media-player.md`（PRD）+ `tasks/spec-libtv-media-player.md`（SPEC）
-> 提交节奏：每张票一条 commit（`feat(master): <简述>`），涉及表/接口变更必写正文。
+> 提交节奏：每张票一条 commit（`feat(main): <简述>`），涉及表/接口变更必写正文。
 > 类型：**AFK** = 可无人值守实施；**HITL** = 需人工评审/决策后关闭。
 
 | # | 票 | 类型 | 阻塞于 | 覆盖 US | 状态 |
@@ -42,4 +42,4 @@
 - [ ] `go build ./...`、`go vet ./...` 通过
 - [ ] 新增/修改逻辑单测覆盖 ≥ 80%，`go test ./...` 全绿
 - [ ] UI 变更运行 `go run ./cmd/libtv` 人工验证
-- [ ] commit：`feat(master): <简述>`，正文说明改动与原因
+- [ ] commit：`feat(main): <简述>`，正文说明改动与原因
