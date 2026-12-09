@@ -128,8 +128,8 @@ lib-tv/
 │       ├── lyrics/        # lrc.go
 │       ├── iptv/m3u/      # parser.go
 │       └── plugins/sample/ # 示例内容源插件
-├── catalogs/{en,zh-Hans,ja,ko}.json       # MyGo i18n 目录（libtv.* 键）
-├── scripts/check_i18n.go                  # 构建期四语言键校验
+├── internal/interfaces/locales/           # MyGo catalogs：en/zh-Hans/ja/ko.json + catalog_gen.go（mygo generate 产物，随仓库提交）
+├── scripts/check_i18n/main.go             # 构建期四语言键校验（go run ./scripts/check_i18n）
 ├── docs/plugins.md                        # 插件接口文档（US-018）
 ├── .github/workflows/build.yml            # CI：macOS/Linux 出包
 ├── tasks/                                 # PRD/SPEC 文档

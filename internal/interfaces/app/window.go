@@ -3,6 +3,7 @@ package app
 import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 	"github.com/lobehub/lobe-mygo/pkg/feedback"
 	"github.com/lobehub/lobe-mygo/pkg/theme"
 )
@@ -28,7 +29,7 @@ func Root(c *ui.Context) {
 // WindowOptions 返回主窗口配置（组合根调用）。
 func WindowOptions() mygo.WindowOptions {
 	return mygo.WindowOptions{
-		Title:           "LibTV",
+		Title:           locales.AppName(),
 		Width:           1120,
 		Height:          720,
 		MinWidth:        960,

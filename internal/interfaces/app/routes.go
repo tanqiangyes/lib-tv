@@ -21,7 +21,7 @@ const (
 // navRoutes 是侧栏展示顺序。
 var navRoutes = []string{routeLibrary, routeIPTV, routePlaylist, routeHistory, routePlugins, routeSettings}
 
-// text 便于路由标题引用 locales 字段（#004 catalogs 化后无需改动调用方）。
+// text 便于路由标题从 catalog 取词（跟随应用语言即时切换）。
 type text func(m locales.Messages) string
 
 type route struct {
@@ -33,17 +33,17 @@ type route struct {
 func tr(c *ui.Context) locales.Messages { return locales.In(c.Locale()) }
 
 var routes = map[string]route{
-	routeLibrary:  {title: func(m locales.Messages) string { return m.NavLibrary }, icon: lucide.Clapperboard},
-	routeIPTV:     {title: func(m locales.Messages) string { return m.NavIPTV }, icon: lucide.Tv},
-	routePlaylist: {title: func(m locales.Messages) string { return m.NavPlaylist }, icon: lucide.ListMusic},
-	routeHistory:  {title: func(m locales.Messages) string { return m.NavHistory }, icon: lucide.History},
-	routePlugins:  {title: func(m locales.Messages) string { return m.NavPlugins }, icon: lucide.Puzzle},
-	routeSettings: {title: func(m locales.Messages) string { return m.NavSettings }, icon: lucide.Settings},
+	routeLibrary:  {title: func(m locales.Messages) string { return m.NavLibrary() }, icon: lucide.Clapperboard},
+	routeIPTV:     {title: func(m locales.Messages) string { return m.NavIPTV() }, icon: lucide.Tv},
+	routePlaylist: {title: func(m locales.Messages) string { return m.NavPlaylist() }, icon: lucide.ListMusic},
+	routeHistory:  {title: func(m locales.Messages) string { return m.NavHistory() }, icon: lucide.History},
+	routePlugins:  {title: func(m locales.Messages) string { return m.NavPlugins() }, icon: lucide.Puzzle},
+	routeSettings: {title: func(m locales.Messages) string { return m.NavSettings() }, icon: lucide.Settings},
 	routePlayerVideo: {
-		title: func(m locales.Messages) string { return m.PlayerVideoTitle }, icon: lucide.Film,
+		title: func(m locales.Messages) string { return m.PlayerVideoTitle() }, icon: lucide.Film,
 	},
 	routePlayerAudio: {
-		title: func(m locales.Messages) string { return m.PlayerAudioTitle }, icon: lucide.ListMusic,
+		title: func(m locales.Messages) string { return m.PlayerAudioTitle() }, icon: lucide.ListMusic,
 	},
 }
 

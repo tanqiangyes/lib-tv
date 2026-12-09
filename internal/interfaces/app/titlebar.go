@@ -2,7 +2,6 @@ package app
 
 import (
 	"github.com/egoist/mygo/ui"
-	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 	"github.com/lobehub/lobe-mygo/pkg/action"
 	"github.com/lobehub/lobe-mygo/pkg/lucide"
 	"github.com/lobehub/lobe-mygo/pkg/theme"
@@ -41,11 +40,11 @@ func titleBar(c *ui.Context) {
 				icon = lucide.PanelLeftOpen()
 			}
 			if action.ActionIcon(c, icon, action.ActionIconProps{
-				Size: theme.Small, Title: locales.In(c.Locale()).TitleBarToggleSidebar,
+				Size: theme.Small, Title: tr(c).TitleBarToggleSidebar(),
 			}).Clicked() {
 				state.sidebarOpen = !state.sidebarOpen
 			}
-			ui.Text(c, tr(c).AppName).FontWeight(600).SingleLine()
+			ui.Text(c, tr(c).AppName()).FontWeight(600).SingleLine()
 		})
 	})
 }
