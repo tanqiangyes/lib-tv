@@ -3,6 +3,7 @@ module github.com/tanqiangyes/lib-tv
 go 1.27.5
 
 require (
+	github.com/dhowden/tag v0.0.0-20240417053706-3d75831295e8
 	github.com/egoist/mygo v0.10.0
 	github.com/gen2brain/go-mpv v0.4.0
 	github.com/lobehub/lobe-mygo v0.0.0-20261204063053-301314e86855

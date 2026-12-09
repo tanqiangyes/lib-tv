@@ -9,12 +9,14 @@ import (
 
 	"github.com/tanqiangyes/lib-tv/internal/domain/apperr"
 	"github.com/tanqiangyes/lib-tv/internal/domain/media"
+	"github.com/tanqiangyes/lib-tv/internal/infrastructure/metadata"
 )
 
 // LibraryService 媒体库编排（FR-5）：目录管理 + 后台扫描调度 + 进度事件扇出。
 type LibraryService struct {
 	repo    media.LibraryRepository
 	scanner media.MediaScanner
+	metaSvc *metadata.Service
 
 	mu       sync.Mutex
 	scanning bool
@@ -25,10 +27,11 @@ type LibraryService struct {
 }
 
 // NewLibraryService 构造媒体库服务。
-func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner) *LibraryService {
+func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner, metaSvc *metadata.Service) *LibraryService {
 	return &LibraryService{
 		repo:    repo,
 		scanner: scanner,
+		metaSvc: metaSvc,
 		subs:    make(map[chan media.ScanEvent]struct{}),
 	}
 }
@@ -179,4 +182,32 @@ func (s *LibraryService) runScan(ctx context.Context, folderID int64) {
 		return
 	}
 	s.publish(media.ScanEvent{Phase: "done", Inserted: inserted, Updated: updated, Deleted: deleted})
+
+	// 异步提取元数据（新增和更新的条目）
+	if s.metaSvc != nil {
+		go s.extractMetadata(ctx, append(res.ToInsert, res.ToUpdate...))
+	}
+}
+
+// extractMetadata 异步提取媒体元数据（技术信息 + 标签 + 封面）。
+func (s *LibraryService) extractMetadata(ctx context.Context, items []media.MediaItem) {
+	for _, item := range items {
+		if ctx.Err() != nil {
+			return
+		}
+		md, err := s.metaSvc.Extract(ctx, item.Path)
+		if err != nil {
+			continue // 降级：跳过无元数据的条目
+		}
+		// 如果没有封面，生成占位封面
+		if !md.HasCover() {
+			if coverPath, err := s.metaSvc.SavePlaceholder(item.Title); err == nil {
+				md.CoverData = []byte(coverPath)
+			}
+		}
+		// 更新数据库
+		if err := s.repo.UpdateMetadata(ctx, item.ID, md); err != nil {
+			continue // 降级：跳过更新失败的条目
+		}
+	}
 }

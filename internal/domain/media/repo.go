@@ -15,4 +15,6 @@ type LibraryRepository interface {
 	MediaByFolder(ctx context.Context, folderID int64) (map[string]StoredMeta, error)
 	// ApplyDiff 落库增量结果：批量事务（每 500 条），返回三类计数。
 	ApplyDiff(ctx context.Context, folderID int64, res DiffResult) (inserted, updated, deleted int, err error)
+	// UpdateMetadata 更新媒体元数据（技术信息 + 标签 + 封面路径）。
+	UpdateMetadata(ctx context.Context, id int64, md *Metadata) error
 }

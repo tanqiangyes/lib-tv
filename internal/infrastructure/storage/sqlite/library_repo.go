@@ -182,3 +182,41 @@ func (r *LibraryRepository) ApplyDiff(ctx context.Context, folderID int64, res m
 	}
 	return inserted, updated, deleted, nil
 }
+
+// UpdateMetadata 更新媒体元数据（技术信息 + 标签 + 封面路径）。
+func (r *LibraryRepository) UpdateMetadata(ctx context.Context, id int64, md *media.Metadata) error {
+	_, err := r.db.ExecContext(ctx, `
+		UPDATE media_items SET
+			title = COALESCE(NULLIF(?, ''), title),
+			artist = ?,
+			album = ?,
+			duration_ms = CASE WHEN ? > 0 THEN CAST(? * 1000 AS INTEGER) ELSE duration_ms END,
+			video_codec = ?,
+			audio_codec = ?,
+			width = ?,
+			height = ?,
+			bitrate_kbps = ?,
+			sample_rate_hz = ?,
+			cover_path = ?,
+			updated_at = ?
+		WHERE id = ?
+	`,
+		md.Title,
+		md.Artist,
+		md.Album,
+		md.Duration, md.Duration,
+		md.VideoCodec,
+		md.AudioCodec,
+		md.Width,
+		md.Height,
+		md.BitrateKbps,
+		md.SampleRateHz,
+		string(md.CoverData), // CoverData 存储封面路径
+		nowRFC(),
+		id,
+	)
+	if err != nil {
+		return fmt.Errorf("update metadata %d: %w", id, err)
+	}
+	return nil
+}

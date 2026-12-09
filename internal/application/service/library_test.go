@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/tanqiangyes/lib-tv/internal/domain/media"
+	"github.com/tanqiangyes/lib-tv/internal/infrastructure/metadata"
 	"github.com/tanqiangyes/lib-tv/internal/infrastructure/scanner"
 	"github.com/tanqiangyes/lib-tv/internal/infrastructure/storage/sqlite"
 )
@@ -37,7 +38,8 @@ func newLibrary(t *testing.T) (*LibraryService, media.LibraryRepository) {
 		t.Fatalf("migrate: %v", err)
 	}
 	repo := sqlite.NewLibraryRepository(db)
-	return NewLibraryService(repo, &scanner.Scanner{}), repo
+	metaSvc := metadata.NewService(filepath.Join(t.TempDir(), "covers"))
+	return NewLibraryService(repo, &scanner.Scanner{}, metaSvc), repo
 }
 
 // waitForScan 等待扫描完成事件，返回末次事件。
