@@ -1,0 +1,59 @@
+package app
+
+import (
+	"github.com/egoist/mygo/ui"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
+	"github.com/lobehub/lobe-mygo/pkg/lucide"
+)
+
+// 路由常量。播放页为隐藏路由：不在侧栏出现，由媒体库点击等入口触发。
+const (
+	routeLibrary     = "library"
+	routeIPTV        = "iptv"
+	routePlaylist    = "playlist"
+	routeHistory     = "history"
+	routePlugins     = "plugins"
+	routeSettings    = "settings"
+	routePlayerVideo = "player-video"
+	routePlayerAudio = "player-audio"
+)
+
+// navRoutes 是侧栏展示顺序。
+var navRoutes = []string{routeLibrary, routeIPTV, routePlaylist, routeHistory, routePlugins, routeSettings}
+
+// text 便于路由标题引用 locales 字段（#004 catalogs 化后无需改动调用方）。
+type text func(m locales.Messages) string
+
+type route struct {
+	title text
+	icon  func() *ui.SVG
+	view  func(c *ui.Context)
+}
+
+func tr(c *ui.Context) locales.Messages { return locales.In(c.Locale()) }
+
+var routes = map[string]route{
+	routeLibrary:  {title: func(m locales.Messages) string { return m.NavLibrary }, icon: lucide.Clapperboard},
+	routeIPTV:     {title: func(m locales.Messages) string { return m.NavIPTV }, icon: lucide.Tv},
+	routePlaylist: {title: func(m locales.Messages) string { return m.NavPlaylist }, icon: lucide.ListMusic},
+	routeHistory:  {title: func(m locales.Messages) string { return m.NavHistory }, icon: lucide.History},
+	routePlugins:  {title: func(m locales.Messages) string { return m.NavPlugins }, icon: lucide.Puzzle},
+	routeSettings: {title: func(m locales.Messages) string { return m.NavSettings }, icon: lucide.Settings},
+	routePlayerVideo: {
+		title: func(m locales.Messages) string { return m.PlayerVideoTitle }, icon: lucide.Film,
+	},
+	routePlayerAudio: {
+		title: func(m locales.Messages) string { return m.PlayerAudioTitle }, icon: lucide.ListMusic,
+	},
+}
+
+func routeOf(key string) route {
+	r, ok := routes[key]
+	if !ok {
+		return routeOf(routeLibrary)
+	}
+	if r.view == nil {
+		r.view = func(c *ui.Context) { placeholderView(c, key) }
+	}
+	return r
+}

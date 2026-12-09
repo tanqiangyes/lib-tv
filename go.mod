@@ -1,4 +1,4 @@
-module lib-tv
+module github.com/tanqiangyes/lib-tv
 
 go 1.27.5
 

@@ -12,32 +12,12 @@ import (
 	"log"
 
 	"github.com/egoist/mygo"
-	"github.com/egoist/mygo/ui"
-	"github.com/lobehub/lobe-mygo/pkg/theme"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/app"
 )
-
-// mainView 是骨架阶段的最小视图：仅验证主题接入与窗口启动。
-// 主框架导航（SideNav/Header/路由）在 #002 中实现。
-func mainView(c *ui.Context) {
-	theme.Apply(c)
-
-	ui.Column(c).
-		Fill().
-		Center().
-		Background(theme.TokensOf(c).BgContainer).
-		Children(func() {
-			ui.Text(c, "LibTV")
-		})
-}
 
 func main() {
 	mygo.App.WhenReady(func() {
-		mygo.NewWindow(mygo.WindowOptions{
-			Title:   "LibTV",
-			Width:   1120,
-			Height:  720,
-			Content: ui.View(mainView),
-		})
+		mygo.NewWindow(app.WindowOptions())
 	})
 
 	if err := mygo.App.Run(); err != nil {
