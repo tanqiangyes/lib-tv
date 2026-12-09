@@ -1,0 +1,182 @@
+package service
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"os"
+	"sync"
+
+	"github.com/tanqiangyes/lib-tv/internal/domain/apperr"
+	"github.com/tanqiangyes/lib-tv/internal/domain/media"
+)
+
+// LibraryService 媒体库编排（FR-5）：目录管理 + 后台扫描调度 + 进度事件扇出。
+type LibraryService struct {
+	repo    media.LibraryRepository
+	scanner media.MediaScanner
+
+	mu       sync.Mutex
+	scanning bool
+	cancel   context.CancelFunc
+
+	subMu sync.Mutex
+	subs  map[chan media.ScanEvent]struct{}
+}
+
+// NewLibraryService 构造媒体库服务。
+func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner) *LibraryService {
+	return &LibraryService{
+		repo:    repo,
+		scanner: scanner,
+		subs:    make(map[chan media.ScanEvent]struct{}),
+	}
+}
+
+// Subscribe 订阅扫描进度事件（缓冲 32，非阻塞发布）。
+func (s *LibraryService) Subscribe() <-chan media.ScanEvent {
+	ch := make(chan media.ScanEvent, 32)
+	s.subMu.Lock()
+	defer s.subMu.Unlock()
+	s.subs[ch] = struct{}{}
+	return ch
+}
+
+func (s *LibraryService) publish(ev media.ScanEvent) {
+	s.subMu.Lock()
+	defer s.subMu.Unlock()
+	for ch := range s.subs {
+		select {
+		case ch <- ev:
+		default:
+		}
+	}
+}
+
+// AddFolder 添加媒体库目录（幂等；目录必须存在，FR-5）。
+func (s *LibraryService) AddFolder(ctx context.Context, path string, kind media.Kind) (media.Folder, error) {
+	if kind != media.KindVideo && kind != media.KindAudio {
+		return media.Folder{}, fmt.Errorf("invalid folder kind %q", kind)
+	}
+	fi, err := os.Stat(path)
+	if err != nil {
+		return media.Folder{}, apperr.New(apperr.CodeScanFolder, apperr.MsgScanFolder,
+			fmt.Errorf("stat %q: %w", path, err))
+	}
+	if !fi.IsDir() {
+		return media.Folder{}, apperr.New(apperr.CodeScanFolder, apperr.MsgScanFolder,
+			errors.New("path is not a directory: "+path))
+	}
+	return s.repo.AddFolder(ctx, path, kind)
+}
+
+// RemoveFolder 移除目录（级联清理条目，确认弹窗由 UI 层负责）。
+func (s *LibraryService) RemoveFolder(ctx context.Context, id int64) error {
+	return s.repo.RemoveFolder(ctx, id)
+}
+
+// Folders 全部媒体库目录。
+func (s *LibraryService) Folders(ctx context.Context) ([]media.Folder, error) {
+	return s.repo.Folders(ctx)
+}
+
+// Scanning 是否有扫描任务在执行。
+func (s *LibraryService) Scanning() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.scanning
+}
+
+// StartScan 异步扫描指定目录（防重入；进度经 Subscribe 事件上抛）。
+func (s *LibraryService) StartScan(ctx context.Context, folderID int64) error {
+	s.mu.Lock()
+	if s.scanning {
+		s.mu.Unlock()
+		return errors.New("scan already running")
+	}
+	s.scanning = true
+	jobCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
+	s.cancel = cancel
+	s.mu.Unlock()
+
+	go func() {
+		defer func() {
+			s.mu.Lock()
+			s.scanning = false
+			s.cancel = nil
+			s.mu.Unlock()
+			cancel()
+		}()
+		s.runScan(jobCtx, folderID)
+	}()
+	return nil
+}
+
+// ScanAll 异步扫描全部目录（顺序执行）。
+func (s *LibraryService) ScanAll(ctx context.Context) error {
+	folders, err := s.Folders(ctx)
+	if err != nil {
+		return err
+	}
+	if len(folders) == 0 {
+		return nil
+	}
+	s.mu.Lock()
+	if s.scanning {
+		s.mu.Unlock()
+		return errors.New("scan already running")
+	}
+	s.scanning = true
+	jobCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
+	s.cancel = cancel
+	s.mu.Unlock()
+
+	go func() {
+		defer func() {
+			s.mu.Lock()
+			s.scanning = false
+			s.cancel = nil
+			s.mu.Unlock()
+			cancel()
+		}()
+		for _, f := range folders {
+			if jobCtx.Err() != nil {
+				return
+			}
+			s.runScan(jobCtx, f.ID)
+		}
+	}()
+	return nil
+}
+
+// runScan 单目录扫描全流程（SPEC §5.1 步骤 1-4）。
+func (s *LibraryService) runScan(ctx context.Context, folderID int64) {
+	s.publish(media.ScanEvent{Phase: "start"})
+
+	folder, err := s.repo.Folder(ctx, folderID)
+	if err != nil {
+		s.publish(media.ScanEvent{Phase: "done", Error: err})
+		return
+	}
+	known, err := s.repo.MediaByFolder(ctx, folderID)
+	if err != nil {
+		s.publish(media.ScanEvent{Phase: "done", Error: err})
+		return
+	}
+
+	res, err := s.scanner.Diff(ctx, folder.Path, folder.Kind, known,
+		func(done, total int) {
+			s.publish(media.ScanEvent{Phase: "walk", FilesDone: done, FilesTotal: total})
+		})
+	if err != nil {
+		s.publish(media.ScanEvent{Phase: "done", Error: err})
+		return
+	}
+
+	inserted, updated, deleted, err := s.repo.ApplyDiff(ctx, folderID, res)
+	if err != nil {
+		s.publish(media.ScanEvent{Phase: "done", Error: err})
+		return
+	}
+	s.publish(media.ScanEvent{Phase: "done", Inserted: inserted, Updated: updated, Deleted: deleted})
+}

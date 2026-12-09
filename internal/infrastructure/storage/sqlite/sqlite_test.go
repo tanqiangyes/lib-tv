@@ -43,8 +43,8 @@ func TestMigrateIdempotent(t *testing.T) {
 	if err := db.QueryRow(`SELECT COUNT(*) FROM schema_migrations`).Scan(&count); err != nil {
 		t.Fatalf("count migrations: %v", err)
 	}
-	if count != 1 {
-		t.Fatalf("applied versions = %d, want 1（重复迁移不得重复记录）", count)
+	if count != 2 {
+		t.Fatalf("applied versions = %d, want 2（重复迁移不得重复记录）", count)
 	}
 
 	if _, err := db.Exec(`INSERT INTO settings (key, value) VALUES ('k', 'v')`); err != nil {

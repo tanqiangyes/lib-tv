@@ -39,4 +39,7 @@ func Wrap(code, msgKey string, cause error, format string, args ...any) *AppErro
 const (
 	CodeDBMigrate = "E-DB-010"
 	MsgDBMigrate  = "libtv.error.db.migrate"
+
+	CodeScanFolder = "E-SCAN-010"
+	MsgScanFolder  = "libtv.error.scan.folder"
 )

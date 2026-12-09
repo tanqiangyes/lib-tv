@@ -1,0 +1,184 @@
+package sqlite
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"time"
+
+	"github.com/tanqiangyes/lib-tv/internal/domain/media"
+)
+
+// LibraryRepository 实现 media.LibraryRepository（FR-5，SPEC §5.1）。
+type LibraryRepository struct {
+	db *sql.DB
+}
+
+var _ media.LibraryRepository = (*LibraryRepository)(nil)
+
+func NewLibraryRepository(db *sql.DB) *LibraryRepository {
+	return &LibraryRepository{db: db}
+}
+
+func nowRFC() string { return time.Now().UTC().Format(time.RFC3339) }
+
+// AddFolder 幂等添加目录（path UNIQUE）：已存在返回现有记录。
+func (r *LibraryRepository) AddFolder(ctx context.Context, path string, kind media.Kind) (media.Folder, error) {
+	now := nowRFC()
+	if _, err := r.db.ExecContext(ctx,
+		`INSERT OR IGNORE INTO library_folders (path, kind, created_at) VALUES (?, ?, ?)`,
+		path, string(kind), now); err != nil {
+		return media.Folder{}, fmt.Errorf("insert folder: %w", err)
+	}
+	var f media.Folder
+	var kindStr, createdAtStr string
+	err := r.db.QueryRowContext(ctx,
+		`SELECT id, path, kind, created_at FROM library_folders WHERE path = ?`, path).
+		Scan(&f.ID, &f.Path, &kindStr, &createdAtStr)
+	if err != nil {
+		return media.Folder{}, fmt.Errorf("select folder: %w", err)
+	}
+	f.Kind = media.Kind(kindStr)
+	f.CreatedAt, _ = time.Parse(time.RFC3339, createdAtStr)
+	return f, nil
+}
+
+// RemoveFolder 删除目录（media_items 经 FK 级联清理）。
+func (r *LibraryRepository) RemoveFolder(ctx context.Context, id int64) error {
+	if _, err := r.db.ExecContext(ctx, `DELETE FROM library_folders WHERE id = ?`, id); err != nil {
+		return fmt.Errorf("remove folder %d: %w", id, err)
+	}
+	return nil
+}
+
+func (r *LibraryRepository) Folder(ctx context.Context, id int64) (media.Folder, error) {
+	var f media.Folder
+	var kindStr, createdAtStr string
+	err := r.db.QueryRowContext(ctx,
+		`SELECT id, path, kind, created_at FROM library_folders WHERE id = ?`, id).
+		Scan(&f.ID, &f.Path, &kindStr, &createdAtStr)
+	if err != nil {
+		return media.Folder{}, fmt.Errorf("select folder %d: %w", id, err)
+	}
+	f.Kind = media.Kind(kindStr)
+	f.CreatedAt, _ = time.Parse(time.RFC3339, createdAtStr)
+	return f, nil
+}
+
+func (r *LibraryRepository) Folders(ctx context.Context) ([]media.Folder, error) {
+	rows, err := r.db.QueryContext(ctx, `SELECT id, path, kind, created_at FROM library_folders ORDER BY created_at`)
+	if err != nil {
+		return nil, fmt.Errorf("query folders: %w", err)
+	}
+	defer rows.Close()
+	out := []media.Folder{}
+	for rows.Next() {
+		var f media.Folder
+		var kindStr, createdAtStr string
+		if err := rows.Scan(&f.ID, &f.Path, &kindStr, &createdAtStr); err != nil {
+			return nil, fmt.Errorf("scan folder: %w", err)
+		}
+		f.Kind = media.Kind(kindStr)
+		f.CreatedAt, _ = time.Parse(time.RFC3339, createdAtStr)
+		out = append(out, f)
+	}
+	return out, rows.Err()
+}
+
+// MediaByFolder 返回目录下全部已入库文件的指纹（path → id/size/mtime）。
+func (r *LibraryRepository) MediaByFolder(ctx context.Context, folderID int64) (map[string]media.StoredMeta, error) {
+	rows, err := r.db.QueryContext(ctx,
+		`SELECT id, path, size_bytes, mtime FROM media_items WHERE folder_id = ?`, folderID)
+	if err != nil {
+		return nil, fmt.Errorf("query media by folder: %w", err)
+	}
+	defer rows.Close()
+	out := make(map[string]media.StoredMeta)
+	for rows.Next() {
+		var m media.StoredMeta
+		var path, mtimeStr string
+		if err := rows.Scan(&m.ID, &path, &m.Size, &mtimeStr); err != nil {
+			return nil, fmt.Errorf("scan media: %w", err)
+		}
+		if t, err := time.Parse(time.RFC3339, mtimeStr); err == nil {
+			m.MTime = t
+		}
+		out[path] = m
+	}
+	return out, rows.Err()
+}
+
+// ApplyDiff 落库增量结果：每 500 条一个事务（SPEC §5.1 步骤 4）。
+// 更新条目 size/mtime/updated_at 并置空 cover_path（待重建缩略图，#036）。
+func (r *LibraryRepository) ApplyDiff(ctx context.Context, folderID int64, res media.DiffResult) (inserted, updated, deleted int, err error) {
+	apply := func(fn func(tx *sql.Tx) error) error {
+		tx, err := r.db.BeginTx(ctx, nil)
+		if err != nil {
+			return fmt.Errorf("begin tx: %w", err)
+		}
+		if err := fn(tx); err != nil {
+			_ = tx.Rollback()
+			return err
+		}
+		return tx.Commit()
+	}
+
+	// 插入（批量）
+	for start := 0; start < len(res.ToInsert); start += 500 {
+		end := min(start+500, len(res.ToInsert))
+		batch := res.ToInsert[start:end]
+		if err := apply(func(tx *sql.Tx) error {
+			for _, it := range batch {
+				if _, err := tx.ExecContext(ctx,
+					`INSERT INTO media_items (folder_id, kind, path, title, size_bytes, mtime, added_at, updated_at)
+					 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+					folderID, string(it.Kind), it.Path, it.Title, it.Size,
+					it.MTime.Format(time.RFC3339), it.AddedAt.Format(time.RFC3339), it.AddedAt.Format(time.RFC3339)); err != nil {
+					return fmt.Errorf("insert media %q: %w", it.Path, err)
+				}
+				inserted++
+			}
+			return nil
+		}); err != nil {
+			return inserted, updated, deleted, err
+		}
+	}
+
+	// 更新（size/mtime 变化：置空封面待重建）
+	for start := 0; start < len(res.ToUpdateIDs); start += 500 {
+		end := min(start+500, len(res.ToUpdateIDs))
+		ids := res.ToUpdateIDs[start:end]
+		items := res.ToUpdate[start:end]
+		if err := apply(func(tx *sql.Tx) error {
+			for i, id := range ids {
+				if _, err := tx.ExecContext(ctx,
+					`UPDATE media_items SET size_bytes = ?, mtime = ?, updated_at = ?, cover_path = NULL WHERE id = ?`,
+					items[i].Size, items[i].MTime.Format(time.RFC3339), nowRFC(), id); err != nil {
+					return fmt.Errorf("update media %d: %w", id, err)
+				}
+				updated++
+			}
+			return nil
+		}); err != nil {
+			return inserted, updated, deleted, err
+		}
+	}
+
+	// 删除（级联清理 progress/history 引用）
+	for start := 0; start < len(res.ToDeleteIDs); start += 500 {
+		end := min(start+500, len(res.ToDeleteIDs))
+		ids := res.ToDeleteIDs[start:end]
+		if err := apply(func(tx *sql.Tx) error {
+			for _, id := range ids {
+				if _, err := tx.ExecContext(ctx, `DELETE FROM media_items WHERE id = ?`, id); err != nil {
+					return fmt.Errorf("delete media %d: %w", id, err)
+				}
+				deleted++
+			}
+			return nil
+		}); err != nil {
+			return inserted, updated, deleted, err
+		}
+	}
+	return inserted, updated, deleted, nil
+}
