@@ -1,41 +1,98 @@
 # 任务票索引（Issue Tracker）
 
 > 来源：`tasks/prd-libtv-media-player.md`（PRD）+ `tasks/spec-libtv-media-player.md`（SPEC）
-> **GitHub Issues 已同步**：https://github.com/tanqiangyes/lib-tv/issues （#1~#18 与本地票一一对应，状态以 GitHub 为准）
-> 提交节奏：每张票一条 commit（`feat(main): <简述>`），涉及表/接口变更必写正文。
+> **GitHub Issues 已同步**：https://github.com/tanqiangyes/lib-tv/issues —— 本地 001~040 ↔ GitHub #19~#58（旧 #1~#18 已拆分关闭），状态以 GitHub 为准
+> 提交节奏：每张票一个功能、一条 commit（`feat(main): <简述>`），涉及表/接口变更必写正文。
 > 类型：**AFK** = 可无人值守实施；**HITL** = 需人工评审/决策后关闭。
 
-| # | 票 | GitHub | 类型 | 阻塞于 | 覆盖 US | 状态 |
-|---|----|--------|------|--------|---------|------|
-| 001 | [应用骨架与主框架](001-app-skeleton-shell.md) | [#1](https://github.com/tanqiangyes/lib-tv/issues/1) | HITL | — | US-001/002/004 | todo |
-| 002 | [i18n 四语言与设置最小闭环](002-i18n-settings.md) | [#2](https://github.com/tanqiangyes/lib-tv/issues/2) | AFK | 001 | US-003/020 | todo |
-| 003 | [mpv 视频 surface spike](003-mpv-surface-spike.md) | [#3](https://github.com/tanqiangyes/lib-tv/issues/3) | HITL | 001 | SPEC 11.1 | todo |
-| 004 | [视频播放核心](004-video-playback-core.md) | [#4](https://github.com/tanqiangyes/lib-tv/issues/4) | AFK | 002, 003 | US-008/010 | todo |
-| 005 | [音频播放与队列模式](005-audio-queue-modes.md) | [#5](https://github.com/tanqiangyes/lib-tv/issues/5) | AFK | 004 | US-009/010 | todo |
-| 006 | [媒体库扫描与浏览闭环](006-library-scan-browse.md) | [#6](https://github.com/tanqiangyes/lib-tv/issues/6) | AFK | 002, 004 | US-005/006 | todo |
-| 007 | [详情与元数据](007-metadata-detail.md) | [#7](https://github.com/tanqiangyes/lib-tv/issues/7) | AFK | 006 | US-007 | todo |
-| 008 | [字幕](008-subtitles.md) | [#8](https://github.com/tanqiangyes/lib-tv/issues/8) | AFK | 004 | US-011 | todo |
-| 009 | [歌词](009-lyrics.md) | [#9](https://github.com/tanqiangyes/lib-tv/issues/9) | AFK | 005 | US-012 | todo |
-| 010 | [均衡器](010-equalizer.md) | [#10](https://github.com/tanqiangyes/lib-tv/issues/10) | AFK | 005 | US-013 | todo |
-| 011 | [历史与续播](011-history-resume.md) | [#11](https://github.com/tanqiangyes/lib-tv/issues/11) | AFK | 005 | US-017 | todo |
-| 012 | [播放列表](012-playlists.md) | [#12](https://github.com/tanqiangyes/lib-tv/issues/12) | AFK | 006 | US-016 | todo |
-| 013 | [网络流播放](013-network-streams.md) | [#13](https://github.com/tanqiangyes/lib-tv/issues/13) | AFK | 004 | US-014 | todo |
-| 014 | [IPTV 直播源](014-iptv.md) | [#14](https://github.com/tanqiangyes/lib-tv/issues/14) | AFK | 013 | US-015 | todo |
-| 015 | [插件系统](015-plugins.md) | [#15](https://github.com/tanqiangyes/lib-tv/issues/15) | AFK | 005 | US-018/019 | todo |
-| 016 | [设置中心与全局快捷键](016-settings-hotkeys.md) | [#16](https://github.com/tanqiangyes/lib-tv/issues/16) | AFK | 002 | US-020/021 | todo |
-| 017 | [迷你模式](017-mini-mode.md) | [#17](https://github.com/tanqiangyes/lib-tv/issues/17) | AFK | 005 | US-022 | todo |
-| 018 | [统一反馈收尾](018-feedback-polish.md) | [#18](https://github.com/tanqiangyes/lib-tv/issues/18) | AFK | 001~017 | US-023 | todo |
+## 基础底座（001~008）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 001 | [项目骨架](001-skeleton.md) | [#19](https://github.com/tanqiangyes/lib-tv/issues/19) | AFK | — | US-001 |
+| 002 | [主框架导航](002-app-shell-nav.md) | [#20](https://github.com/tanqiangyes/lib-tv/issues/20) | **HITL** | 001 | US-004 |
+| 003 | [主题系统](003-theme-system.md) | [#21](https://github.com/tanqiangyes/lib-tv/issues/21) | AFK | 001 | US-002 |
+| 004 | [i18n 框架](004-i18n-framework.md) | [#22](https://github.com/tanqiangyes/lib-tv/issues/22) | AFK | 001 | US-003 |
+| 005 | [SQLite 底座](005-sqlite-foundation.md) | [#23](https://github.com/tanqiangyes/lib-tv/issues/23) | AFK | 001 | US-020 |
+| 006 | [设置页闭环](006-settings-language-theme.md) | [#24](https://github.com/tanqiangyes/lib-tv/issues/24) | AFK | 004, 005 | US-003/020 |
+| 007 | [Toast 错误总线](007-toast-error-bus.md) | [#25](https://github.com/tanqiangyes/lib-tv/issues/25) | AFK | 004 | FR-27 |
+| 008 | [mpv surface spike](008-mpv-surface-spike.md) | [#26](https://github.com/tanqiangyes/lib-tv/issues/26) | **HITL** | 002 | SPEC 11.1 |
+
+## 播放核心（009~016）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 009 | [PlayerEngine 契约](009-player-engine-contract.md) | [#27](https://github.com/tanqiangyes/lib-tv/issues/27) | AFK | 001 | FR-9 |
+| 010 | [mpv 适配器](010-mpv-adapter.md) | [#28](https://github.com/tanqiangyes/lib-tv/issues/28) | AFK | 008, 009 | FR-1/2 |
+| 011 | [视频播放页 MVP](011-video-page-mvp.md) | [#29](https://github.com/tanqiangyes/lib-tv/issues/29) | AFK | 006, 010 | US-008 |
+| 012 | [视频控制栏](012-video-controls.md) | [#30](https://github.com/tanqiangyes/lib-tv/issues/30) | AFK | 011 | FR-13/18 |
+| 013 | [播放队列与四模式](013-queue-play-modes.md) | [#31](https://github.com/tanqiangyes/lib-tv/issues/31) | AFK | 010 | FR-11 |
+| 014 | [倍速档位](014-playback-speed.md) | [#32](https://github.com/tanqiangyes/lib-tv/issues/32) | AFK | 011 | FR-10 |
+| 015 | [音频正在播放页](015-audio-now-playing.md) | [#33](https://github.com/tanqiangyes/lib-tv/issues/33) | AFK | 013 | US-009 |
+| 016 | [进度落库与续播](016-progress-resume.md) | [#34](https://github.com/tanqiangyes/lib-tv/issues/34) | AFK | 011 | FR-20 |
+
+## 媒体库（017~021）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 017 | [扫描引擎](017-scan-engine.md) | [#35](https://github.com/tanqiangyes/lib-tv/issues/35) | AFK | 005 | FR-5 |
+| 018 | [封面与元数据](018-metadata-covers.md) | [#36](https://github.com/tanqiangyes/lib-tv/issues/36) | AFK | 017 | FR-8 |
+| 019 | [媒体库浏览页](019-library-browse.md) | [#37](https://github.com/tanqiangyes/lib-tv/issues/37) | AFK | 013, 017, 018 | US-006 |
+| 020 | [详情 Drawer](020-detail-drawer.md) | [#38](https://github.com/tanqiangyes/lib-tv/issues/38) | AFK | 019 | US-007 |
+| 021 | [最近播放页](021-recent-history.md) | [#39](https://github.com/tanqiangyes/lib-tv/issues/39) | AFK | 016 | FR-21 |
+
+## 音频增强（022~026）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 022 | [lrc 解析器](022-lrc-parser.md) | [#40](https://github.com/tanqiangyes/lib-tv/issues/40) | AFK | 001 | FR-16 |
+| 023 | [歌词显示](023-lyrics-display.md) | [#41](https://github.com/tanqiangyes/lib-tv/issues/41) | AFK | 015, 022 | FR-16 |
+| 024 | [字幕轨道](024-subtitle-tracks.md) | [#42](https://github.com/tanqiangyes/lib-tv/issues/42) | AFK | 011 | FR-14 |
+| 025 | [字幕样式](025-subtitle-style.md) | [#43](https://github.com/tanqiangyes/lib-tv/issues/43) | AFK | 024 | FR-15 |
+| 026 | [均衡器](026-equalizer.md) | [#44](https://github.com/tanqiangyes/lib-tv/issues/44) | AFK | 010 | FR-17 |
+
+## 网络直播（027~030）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 027 | [网络流播放](027-network-streams.md) | [#45](https://github.com/tanqiangyes/lib-tv/issues/45) | AFK | 010 | FR-3 |
+| 028 | [m3u 解析导入](028-m3u-import.md) | [#46](https://github.com/tanqiangyes/lib-tv/issues/46) | AFK | 005 | FR-4 |
+| 029 | [直播源浏览页](029-iptv-browse.md) | [#47](https://github.com/tanqiangyes/lib-tv/issues/47) | AFK | 027, 028 | US-015 |
+| 030 | [收藏与换源](030-channel-favorite-source.md) | [#48](https://github.com/tanqiangyes/lib-tv/issues/48) | AFK | 029 | US-015 |
+
+## 列表与插件（031~035）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 031 | [播放列表服务](031-playlist-service.md) | [#49](https://github.com/tanqiangyes/lib-tv/issues/49) | AFK | 005 | FR-19 |
+| 032 | [播放列表页](032-playlist-ui.md) | [#50](https://github.com/tanqiangyes/lib-tv/issues/50) | AFK | 031, 019 | US-016 |
+| 033 | [插件契约与 Manager](033-plugin-contract.md) | [#51](https://github.com/tanqiangyes/lib-tv/issues/51) | AFK | 001 | FR-22 |
+| 034 | [示例插件+文档](034-sample-plugin.md) | [#52](https://github.com/tanqiangyes/lib-tv/issues/52) | AFK | 033, 013 | FR-24 |
+| 035 | [插件管理页](035-plugin-page.md) | [#53](https://github.com/tanqiangyes/lib-tv/issues/53) | AFK | 034 | FR-23 |
+
+## 系统收尾（036~040）
+
+| # | 功能票 | GitHub | 类型 | 阻塞于 | 覆盖 |
+|---|--------|--------|------|--------|------|
+| 036 | [设置中心完整化](036-settings-center.md) | [#54](https://github.com/tanqiangyes/lib-tv/issues/54) | AFK | 006 | FR-28 |
+| 037 | [全局快捷键](037-global-hotkeys.md) | [#55](https://github.com/tanqiangyes/lib-tv/issues/55) | AFK | 036, 013 | FR-29 |
+| 038 | [迷你模式](038-mini-mode.md) | [#56](https://github.com/tanqiangyes/lib-tv/issues/56) | AFK | 015 | FR-30 |
+| 039 | [Result 页与长任务](039-result-progress.md) | [#57](https://github.com/tanqiangyes/lib-tv/issues/57) | AFK | 007 | FR-27 |
+| 040 | [全量验收核对](040-final-acceptance.md) | [#58](https://github.com/tanqiangyes/lib-tv/issues/58) | AFK | 全部 | FR 全量 |
 
 ## 依赖图（关键路径）
 
 ```
-001 ─┬─▶ 002 ─┬─▶ 006 ─┬─▶ 007
-     │        │        └─▶ 012
-     └─▶ 003 ─▶ 004 ─┬─▶ 005 ─┬─▶ 009/010/011/015/017
-                     ├─▶ 006  │
-                     ├─▶ 008  └─▶ 013 ─▶ 014
-                     └─▶ 013
-016 独立于播放线 ｜ 018 收尾依赖全部
+001 ─┬─▶ 002 ─▶ 008 ─▶ 010 ─┬─▶ 011 ─┬─▶ 012 / 014 / 016 / 024
+     │                      │        ├─▶ 013 ─┬─▶ 015 ─▶ 023 / 038
+     ├─▶ 003                │        │         └─▶ 034(插件演示)
+     ├─▶ 004 ─▶ 006         ├─▶ 026  └─▶ 027 ─▶ 029 ─▶ 030
+     ├─▶ 005 ─▶ 006         │
+     ├─▶ 007 ─▶ 039         └─▶ 013 ─▶ 019 ─▶ 020
+     └─▶ 009 ─┘
+005 ─▶ 017 ─▶ 018 ─▶ 019 ；005 ─▶ 028 ─▶ 029 ；005 ─▶ 031 ─▶ 032
+001 ─▶ 022 ；004 ─▶ 025/036 ；036 ─▶ 037 ；033 ─▶ 034 ─▶ 035
+040 依赖全部
 ```
 
 ## 通用验收（每票默认含）
