@@ -184,5 +184,8 @@
     "subtitleSize":  "Size",
     "subtitleStyle":  "Subtitle Style",
     "subtitleBorder":  "Border",
-    "subtitleColor":  "Color"
+    "subtitleColor":  "Color",
+    "equalizer":  "Equalizer",
+    "equalizerPreset":  "Preset",
+    "equalizerApply":  "Apply"
 }

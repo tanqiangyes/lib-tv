@@ -40,6 +40,9 @@ type Page struct {
 
 	// 歌词
 	lyricsView *LyricsView
+
+	// 均衡器
+	eqPanel *EqualizerPanel
 }
 
 // NewPage 构造音频播放页：订阅播放事件，倍速取设置默认值。
@@ -56,6 +59,7 @@ func NewPage(svc *service.PlaybackService, settingsSvc *service.SettingsService)
 		lyricsView: NewLyricsView(func(t time.Duration) {
 			_ = svc.Seek(context.Background(), t)
 		}),
+		eqPanel: NewEqualizerPanel(svc),
 	}
 }
 
@@ -112,6 +116,8 @@ func (p *Page) renderControls(c *ui.Context, m locales.Messages, tk *theme.Token
 		ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Width(120).Children(func() {
 			field.Select(c, &p.speedSel, field.SelectProps{Options: p.speedOptions()})
 		})
+		// 均衡器（FR-17）
+		p.eqPanel.View(c)
 	})
 }
 

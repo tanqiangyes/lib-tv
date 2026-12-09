@@ -85,5 +85,8 @@
     "subtitleSize":  "字号",
     "subtitleStyle":  "字幕样式",
     "subtitleBorder":  "描边",
-    "subtitleColor":  "颜色"
+    "subtitleColor":  "颜色",
+    "equalizer":  "均衡器",
+    "equalizerPreset":  "预设",
+    "equalizerApply":  "应用"
 }

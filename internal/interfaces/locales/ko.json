@@ -85,5 +85,8 @@
     "subtitleSize":  "크기",
     "subtitleStyle":  "자막 스타일",
     "subtitleBorder":  "테두리",
-    "subtitleColor":  "색상"
+    "subtitleColor":  "색상",
+    "equalizer":  "이퀄라이저",
+    "equalizerPreset":  "프리셋",
+    "equalizerApply":  "적용"
 }

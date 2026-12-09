@@ -85,5 +85,8 @@
     "subtitleSize":  "サイズ",
     "subtitleStyle":  "字幕スタイル",
     "subtitleBorder":  "輪郭",
-    "subtitleColor":  "色"
+    "subtitleColor":  "色",
+    "equalizer":  "イコライザー",
+    "equalizerPreset":  "プリセット",
+    "equalizerApply":  "適用"
 }

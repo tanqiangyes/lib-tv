@@ -1027,3 +1027,33 @@ func SubtitleColor() string { return In(i18n.Locale()).SubtitleColor() }
 func (msgs Messages) SubtitleColor() string {
 	return Catalog.Format(msgs.locale, "subtitleColor", nil)
 }
+
+// Equalizer says "Equalizer"
+// in the language the app shows.
+func Equalizer() string { return In(i18n.Locale()).Equalizer() }
+
+// Equalizer says "Equalizer"
+// in the language of msgs.
+func (msgs Messages) Equalizer() string {
+	return Catalog.Format(msgs.locale, "equalizer", nil)
+}
+
+// EqualizerPreset says "Preset"
+// in the language the app shows.
+func EqualizerPreset() string { return In(i18n.Locale()).EqualizerPreset() }
+
+// EqualizerPreset says "Preset"
+// in the language of msgs.
+func (msgs Messages) EqualizerPreset() string {
+	return Catalog.Format(msgs.locale, "equalizerPreset", nil)
+}
+
+// EqualizerApply says "Apply"
+// in the language the app shows.
+func EqualizerApply() string { return In(i18n.Locale()).EqualizerApply() }
+
+// EqualizerApply says "Apply"
+// in the language of msgs.
+func (msgs Messages) EqualizerApply() string {
+	return Catalog.Format(msgs.locale, "equalizerApply", nil)
+}

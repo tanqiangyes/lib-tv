@@ -449,6 +449,16 @@ func (s *PlaybackService) ApplySubtitleStyle(ctx context.Context, style settings
 	return nil
 }
 
+// Capabilities 返回引擎能力（FR-17）。
+func (s *PlaybackService) Capabilities() playback.Capabilities {
+	return s.eng.Capabilities()
+}
+
+// SetEqualizer 应用均衡器（FR-17）。
+func (s *PlaybackService) SetEqualizer(ctx context.Context, preset playback.EqualizerPreset) error {
+	return s.eng.SetEqualizer(preset)
+}
+
 // isVideoExt 检查是否为视频扩展名。
 func isVideoExt(path string) bool {
 	ext := strings.ToLower(filepath.Ext(path))
