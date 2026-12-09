@@ -907,3 +907,33 @@ func HistoryConfirm() string { return In(i18n.Locale()).HistoryConfirm() }
 func (msgs Messages) HistoryConfirm() string {
 	return Catalog.Format(msgs.locale, "historyConfirm", nil)
 }
+
+// LyricsLoading says "Loading lyrics..."
+// in the language the app shows.
+func LyricsLoading() string { return In(i18n.Locale()).LyricsLoading() }
+
+// LyricsLoading says "Loading lyrics..."
+// in the language of msgs.
+func (msgs Messages) LyricsLoading() string {
+	return Catalog.Format(msgs.locale, "lyricsLoading", nil)
+}
+
+// LyricsSelect says "Select lyrics file..."
+// in the language the app shows.
+func LyricsSelect() string { return In(i18n.Locale()).LyricsSelect() }
+
+// LyricsSelect says "Select lyrics file..."
+// in the language of msgs.
+func (msgs Messages) LyricsSelect() string {
+	return Catalog.Format(msgs.locale, "lyricsSelect", nil)
+}
+
+// LyricsEmpty says "No lyrics"
+// in the language the app shows.
+func LyricsEmpty() string { return In(i18n.Locale()).LyricsEmpty() }
+
+// LyricsEmpty says "No lyrics"
+// in the language of msgs.
+func (msgs Messages) LyricsEmpty() string {
+	return Catalog.Format(msgs.locale, "lyricsEmpty", nil)
+}

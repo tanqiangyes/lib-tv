@@ -54,6 +54,7 @@ var routes = map[string]route{
 	},
 	routePlayerAudio: {
 		title: func(m locales.Messages) string { return m.PlayerAudioTitle() }, icon: lucide.ListMusic,
+		view: func(c *ui.Context) { audioPage.View(c) },
 	},
 }
 

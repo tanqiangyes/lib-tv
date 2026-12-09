@@ -172,5 +172,8 @@
     "historyEmpty":  "No play history",
     "historyClear":  "Clear History",
     "historyPlay":  "Play",
-    "historyConfirm":  "Are you sure you want to clear all play history?"
+    "historyConfirm":  "Are you sure you want to clear all play history?",
+    "lyricsLoading":  "Loading lyrics...",
+    "lyricsSelect":  "Select lyrics file...",
+    "lyricsEmpty":  "No lyrics"
 }

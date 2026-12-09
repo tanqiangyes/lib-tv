@@ -5,6 +5,7 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/history"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/library"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playeraudio"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playervideo"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/settings"
 )
@@ -22,6 +23,7 @@ var (
 	videoPage    *playervideo.Page
 	libraryPage  *library.Page
 	historyPage  *history.Page
+	audioPage    *playeraudio.Page
 )
 
 // Init 由组合根在窗口创建前调用：保存依赖并构造依赖型页面。
@@ -33,6 +35,7 @@ func Init(d Deps) {
 	videoPage.OnClose = func() { state.navigate(routeLibrary) }
 	libraryPage = library.NewPage(d.Library, d.Playback)
 	historyPage = history.NewPage(d.Library, d.Playback)
+	audioPage = playeraudio.NewPage(d.Playback, d.Settings)
 }
 
 // SetWindow 注入主窗口（WhenReady 创建窗口后由组合根调用）。

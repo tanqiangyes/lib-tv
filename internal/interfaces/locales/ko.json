@@ -73,5 +73,8 @@
     "historyEmpty":  "재생 기록이 없습니다",
     "historyClear":  "기록 지우기",
     "historyPlay":  "재생",
-    "historyConfirm":  "모든 재생 기록을 지우시겠습니까?"
+    "historyConfirm":  "모든 재생 기록을 지우시겠습니까?",
+    "lyricsLoading":  "가사 로딩 중...",
+    "lyricsSelect":  "가사 파일 선택...",
+    "lyricsEmpty":  "가사 없음"
 }

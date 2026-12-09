@@ -5,10 +5,14 @@ import (
 	"errors"
 	"fmt"
 	"math/rand"
+	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
+	"github.com/tanqiangyes/lib-tv/internal/domain/lyrics"
 	"github.com/tanqiangyes/lib-tv/internal/domain/playback"
+	lyricsparser "github.com/tanqiangyes/lib-tv/internal/infrastructure/lyrics"
 )
 
 // PlaybackService 播放编排（SPEC §4.1）：
@@ -34,6 +38,10 @@ type PlaybackService struct {
 
 	subMu sync.Mutex
 	subs  map[chan playback.Event]struct{}
+
+	// 歌词
+	lyrics     *lyrics.Lyrics
+	lyricsPath string
 }
 
 // NewPlaybackService 构造服务并启动引擎事件消费。
@@ -355,6 +363,8 @@ func (s *PlaybackService) loadCurrentLocked(ctx context.Context) error {
 	if err := s.eng.Load(ctx, cur.Source, 0); err != nil {
 		return fmt.Errorf("load track %q: %w", cur.Title, err)
 	}
+	// 加载歌词（同名 .lrc 文件）
+	s.loadLyrics(cur.Source.URL)
 	// 写入历史记录（FR-21）
 	if s.libSvc != nil {
 		// 假设 track.Source.URL 是媒体文件路径，需要获取 media_id
@@ -362,4 +372,35 @@ func (s *PlaybackService) loadCurrentLocked(ctx context.Context) error {
 		// 当前直接跳过，后续完善
 	}
 	return nil
+}
+
+// loadLyrics 加载歌词（同名 .lrc 文件）。
+func (s *PlaybackService) loadLyrics(path string) {
+	// 查找同名 .lrc 文件
+	lrcPath := strings.TrimSuffix(path, filepath.Ext(path)) + ".lrc"
+	parser := &lyricsparser.Parser{}
+	l, err := parser.Parse(lrcPath)
+	if err != nil {
+		s.lyrics = nil
+		s.lyricsPath = ""
+		return
+	}
+	s.lyrics = l
+	s.lyricsPath = lrcPath
+}
+
+// Lyrics 返回当前歌词。
+func (s *PlaybackService) Lyrics() *lyrics.Lyrics {
+	return s.lyrics
+}
+
+// LyricsPath 返回当前歌词文件路径。
+func (s *PlaybackService) LyricsPath() string {
+	return s.lyricsPath
+}
+
+// SetLyrics 设置歌词（手动指定）。
+func (s *PlaybackService) SetLyrics(l *lyrics.Lyrics, path string) {
+	s.lyrics = l
+	s.lyricsPath = path
 }

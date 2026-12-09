@@ -73,5 +73,8 @@
     "historyEmpty":  "暂无播放记录",
     "historyClear":  "清空历史",
     "historyPlay":  "播放",
-    "historyConfirm":  "确定要清空全部播放历史吗？"
+    "historyConfirm":  "确定要清空全部播放历史吗？",
+    "lyricsLoading":  "加载歌词中...",
+    "lyricsSelect":  "选择歌词文件...",
+    "lyricsEmpty":  "暂无歌词"
 }
