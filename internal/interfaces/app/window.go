@@ -3,9 +3,9 @@ package app
 import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
-	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 	"github.com/lobehub/lobe-mygo/pkg/feedback"
 	"github.com/lobehub/lobe-mygo/pkg/theme"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 )
 
 // Root 是应用根视图：自定义标题栏 + 侧栏 + 内容卡片 + Toast 宿主。

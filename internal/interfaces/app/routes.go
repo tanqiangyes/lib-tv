@@ -2,8 +2,8 @@ package app
 
 import (
 	"github.com/egoist/mygo/ui"
-	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 	"github.com/lobehub/lobe-mygo/pkg/lucide"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
 )
 
 // 路由常量。播放页为隐藏路由：不在侧栏出现，由媒体库点击等入口触发。
