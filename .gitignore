@@ -1,0 +1,32 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# 构建产物
+/bin/
+/dist/
+build/
+
+# 测试与覆盖率
+*.cover
+coverage.*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 本地运行数据（媒体库 DB/缓存不进仓库）
+/data/
+*.db
+*.db.bak

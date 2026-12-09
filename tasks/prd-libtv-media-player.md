@@ -10,7 +10,7 @@ LibTV 是一款使用 Go 编写的桌面端**视频与音频一体化播放器**
 
 UI 采用 [lobe-mygo](https://github.com/lobehub/lobe-mygo)（MyGo 原生 UI 之上的 Lobe 设计语言组件库）：**纯 Go、GPU 渲染、无 cgo、无 WebView**，内置明暗双主题、Spring 动效、2300+ Lucide 图标与组件级 i18n，目标是做出"好看、高大上"的现代媒体播放器界面。
 
-播放内核不采用纯 Go 解码：**已确认走 cgo 路线，从 libmpv 与 ffmpeg 绑定中选型**，以获得完整的格式与滤镜能力。
+播放内核不采用纯 Go 解码：**已选型 libmpv**（经 `gen2brain/go-mpv` 绑定，ffmpeg 绑定已排除）；绑定层优先 purego 动态加载 libmpv-2.dll，UI 构建链保持纯 Go。详见 `tasks/spec-libtv-media-player.md`。
 
 界面语言首发支持 **简体中文 / English / 日本語 / 한국어**。
 
@@ -364,10 +364,10 @@ UI 采用 [lobe-mygo](https://github.com/lobehub/lobe-mygo)（MyGo 原生 UI 之
 - **错误处理**：全部错误显式处理，`fmt.Errorf("%w")` 保留错误链；用户可见文案走 i18n
 - **本地存储**：嵌入式存储（SQLite 或 BBolt，SPEC 阶段定）保存媒体库、进度、设置、历史、插件配置
 - **i18n**：MyGo catalogs 机制；lobe-mygo 组件内置文案随应用语言自动跟随，业务文案以 `libtv.<key>` 组织
-- **播放引擎**：通过 `PlayerEngine` 接口抽象；已确认采用 cgo 方案——libmpv（格式全、字幕/滤镜/硬解能力完整，推荐首选）或 ffmpeg 绑定，**不做纯 Go 解码**，最终选型在 `/prd-to-spec` 技术设计阶段决策；该接口须隔离能力差异（EQ、字幕渲染、硬解）
+- **播放引擎**：通过 `PlayerEngine` 接口抽象；**已选型 libmpv**（`gen2brain/go-mpv` 绑定，优先 `nocgo`/purego 动态加载模式，cgo 模式兜底），不做纯 Go 解码、不做 ffmpeg 自建管线；接口隔离能力差异（EQ、字幕渲染、硬解），详见 SPEC D1/D2
 - **性能要求**：冷启动 ≤ 2s；1 万级媒体库滚动 ≥ 60fps；扫描 1 万文件 ≤ 5 分钟；常规播放内存 ≤ 300MB
 - **质量要求**：本次改动代码单测覆盖率 ≥ 80%（`go test -cover` 统计）；`go vet` 零告警
-- **打包**：引擎采用 cgo（libmpv/ffmpeg），不追求纯 Go 单二进制；UI 层保持纯 Go，需在 SPEC 中评估各平台链接方式（静态/动态库）与分发方案（Windows/macOS/Linux）
+- **打包**：引擎经 go-mpv 绑定（purego 动态加载），UI 构建链保持 `CGO_ENABLED=0`；分发附带 libmpv-2.dll（必选）与 ffprobe（可选，降级见 SPEC 6.2）；Windows 本地构建，macOS/Linux 由 CI 出包
 
 ## 8. 成功指标
 
@@ -380,7 +380,7 @@ UI 采用 [lobe-mygo](https://github.com/lobehub/lobe-mygo)（MyGo 原生 UI 之
 
 ## 9. 开放问题
 
-1. **播放引擎选型**（✅ 已定向）：确认 cgo 路线，排除纯 Go 解码；在 libmpv（推荐：格式全、字幕/滤镜/硬解能力完整、播放控制成熟）与 ffmpeg 绑定之间于 `/prd-to-spec` 中做最终决策——直接影响 FR-1/2/14/17 的实现边界与分发方案
+1. **播放引擎选型**（✅ 已决策）：libmpv（`gen2brain/go-mpv` 绑定，purego 动态加载优先）；ffmpeg 绑定与纯 Go 解码已排除——详见 SPEC D1/D2；剩余待定项仅为视频表面嵌入实现路径（SPEC 11.1，P0 spike 解决）
 2. **均衡器/音效**是否依赖引擎 DSP 能力，若引擎不支持 v1 是否降级为置灰展示（当前假设：降级展示，见 US-013）
 3. IPTV 是否需要 EPG 电子节目单、频道测速排序、Picon 图标自动下载（候选 v2）
 4. 音频频谱可视化（频柱/波形）是否纳入 v1（候选开放，待引擎能力确认）
