@@ -94,5 +94,11 @@
     "streamBuffering":  "缓冲中",
     "streamOpen":  "打开网络流",
     "streamPlaying":  "播放中",
-    "streamRetry":  "重试"
+    "streamRetry":  "重试",
+    "iptvImport":  "导入 M3U",
+    "iptvSelectFile":  "选择 M3U 文件...",
+    "iptvAll":  "全部分组",
+    "iptvNoChannels":  "暂无频道",
+    "iptvFavorite":  "收藏",
+    "iptvSearch":  "搜索频道..."
 }

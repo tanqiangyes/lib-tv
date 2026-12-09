@@ -94,5 +94,11 @@
     "streamBuffering":  "バッファリング中",
     "streamOpen":  "ストリームを開く",
     "streamPlaying":  "再生中",
-    "streamRetry":  "再試行"
+    "streamRetry":  "再試行",
+    "iptvImport":  "M3Uをインポート",
+    "iptvSelectFile":  "M3Uファイルを選択...",
+    "iptvAll":  "すべてのグループ",
+    "iptvNoChannels":  "チャンネルがありません",
+    "iptvFavorite":  "お気に入り",
+    "iptvSearch":  "チャンネルを検索..."
 }

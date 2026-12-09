@@ -68,7 +68,52 @@ func TitleFromPath(path string) string {
 	return strings.TrimSuffix(base, filepath.Ext(base))
 }
 
-// MediaItem 媒体条目实体（SPEC §3.2）。
+// ChannelGroup 频道分组。
+type ChannelGroup struct {
+	ID        int64
+	Name      string
+	CreatedAt time.Time
+}
+
+// Channel 频道。
+type Channel struct {
+	ID         int64
+	GroupID    int64
+	Name       string
+	URL        string
+	AltURLs    []string // 备用地址
+	LogoURL    string
+	IsFavorite bool
+	SourceID   string // 导入来源标识（文件路径或订阅 URL）
+	CreatedAt  time.Time
+}
+
+// Valid 校验频道合法性。
+func (c Channel) Valid() bool {
+	if c.Name == "" || c.URL == "" {
+		return false
+	}
+	// 校验 URL 是否是有效的 http/https 且包含域名
+	if !strings.HasPrefix(c.URL, "http://") && !strings.HasPrefix(c.URL, "https://") {
+		return false
+	}
+	// 检查是否有域名部分（不是简单的 invalid-url）
+	if !strings.Contains(c.URL, ".") {
+		return false
+	}
+	return true
+}
+
+// AddAltURL 添加备用地址（多源同频道）。
+func (c *Channel) AddAltURL(url string) {
+	for _, existing := range c.AltURLs {
+		if existing == url {
+			return
+		}
+	}
+	c.AltURLs = append(c.AltURLs, url)
+}
+
 type MediaItem struct {
 	ID           int64
 	FolderID     int64 // 0 = 无归属（网络流/插件源条目）

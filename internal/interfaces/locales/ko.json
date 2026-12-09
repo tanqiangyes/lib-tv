@@ -94,5 +94,11 @@
     "streamBuffering":  "버퍼링 중",
     "streamOpen":  "스트림 열기",
     "streamPlaying":  "재생 중",
-    "streamRetry":  "재시도"
+    "streamRetry":  "재시도",
+    "iptvImport":  "M3U 가져오기",
+    "iptvSelectFile":  "M3U 파일 선택...",
+    "iptvAll":  "모든 그룹",
+    "iptvNoChannels":  "채널이 없습니다",
+    "iptvFavorite":  "즐겨찾기",
+    "iptvSearch":  "채널 검색..."
 }

@@ -31,6 +31,11 @@ func (s *LibraryService) Search(ctx context.Context, query media.SearchQuery) ([
 	return s.repo.Search(ctx, query)
 }
 
+// Repo 返回仓储接口（用于 IPTV 服务）。
+func (s *LibraryService) Repo() media.LibraryRepository {
+	return s.repo
+}
+
 // UpdateTags 更新媒体标签（FR-8：标题/艺术家/专辑）。
 func (s *LibraryService) UpdateTags(ctx context.Context, id int64, title, artist, album string) error {
 	return s.repo.UpdateTags(ctx, id, title, artist, album)

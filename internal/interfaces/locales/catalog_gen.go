@@ -1117,3 +1117,63 @@ func StreamRetry() string { return In(i18n.Locale()).StreamRetry() }
 func (msgs Messages) StreamRetry() string {
 	return Catalog.Format(msgs.locale, "streamRetry", nil)
 }
+
+// IptvImport says "Import M3U"
+// in the language the app shows.
+func IptvImport() string { return In(i18n.Locale()).IptvImport() }
+
+// IptvImport says "Import M3U"
+// in the language of msgs.
+func (msgs Messages) IptvImport() string {
+	return Catalog.Format(msgs.locale, "iptvImport", nil)
+}
+
+// IptvSelectFile says "Select M3U file..."
+// in the language the app shows.
+func IptvSelectFile() string { return In(i18n.Locale()).IptvSelectFile() }
+
+// IptvSelectFile says "Select M3U file..."
+// in the language of msgs.
+func (msgs Messages) IptvSelectFile() string {
+	return Catalog.Format(msgs.locale, "iptvSelectFile", nil)
+}
+
+// IptvAll says "All Groups"
+// in the language the app shows.
+func IptvAll() string { return In(i18n.Locale()).IptvAll() }
+
+// IptvAll says "All Groups"
+// in the language of msgs.
+func (msgs Messages) IptvAll() string {
+	return Catalog.Format(msgs.locale, "iptvAll", nil)
+}
+
+// IptvNoChannels says "No channels"
+// in the language the app shows.
+func IptvNoChannels() string { return In(i18n.Locale()).IptvNoChannels() }
+
+// IptvNoChannels says "No channels"
+// in the language of msgs.
+func (msgs Messages) IptvNoChannels() string {
+	return Catalog.Format(msgs.locale, "iptvNoChannels", nil)
+}
+
+// IptvFavorite says "Favorite"
+// in the language the app shows.
+func IptvFavorite() string { return In(i18n.Locale()).IptvFavorite() }
+
+// IptvFavorite says "Favorite"
+// in the language of msgs.
+func (msgs Messages) IptvFavorite() string {
+	return Catalog.Format(msgs.locale, "iptvFavorite", nil)
+}
+
+// IptvSearch says "Search channels..."
+// in the language the app shows.
+func IptvSearch() string { return In(i18n.Locale()).IptvSearch() }
+
+// IptvSearch says "Search channels..."
+// in the language of msgs.
+func (msgs Messages) IptvSearch() string {
+	return Catalog.Format(msgs.locale, "iptvSearch", nil)
+}

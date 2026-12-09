@@ -39,7 +39,7 @@ var routes = map[string]route{
 	},
 	routeIPTV: {
 		title: func(m locales.Messages) string { return m.NavIPTV() }, icon: lucide.Tv,
-		view: func(c *ui.Context) { iptvPage.View(c) },
+		view: func(c *ui.Context) { browsePage.View(c) },
 	},
 	routePlaylist: {title: func(m locales.Messages) string { return m.NavPlaylist() }, icon: lucide.ListMusic},
 	routeHistory: {

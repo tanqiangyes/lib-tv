@@ -14,15 +14,15 @@ type ChannelGroup struct {
 
 // Channel 频道。
 type Channel struct {
-	ID          int64
-	GroupID     int64
-	Name        string
-	URL         string
-	AltURLs     []string // 备用地址
-	LogoURL     string
-	IsFavorite  bool
-	SourceID    string // 导入来源标识（文件路径或订阅 URL）
-	CreatedAt   time.Time
+	ID         int64
+	GroupID    int64
+	Name       string
+	URL        string
+	AltURLs    []string // 备用地址
+	LogoURL    string
+	IsFavorite bool
+	SourceID   string // 导入来源标识（文件路径或订阅 URL）
+	CreatedAt  time.Time
 }
 
 // Valid 校验频道合法性。

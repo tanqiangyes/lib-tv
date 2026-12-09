@@ -193,5 +193,11 @@
     "streamBuffering":  "Buffering",
     "streamOpen":  "Open Stream",
     "streamPlaying":  "Playing",
-    "streamRetry":  "Retry"
+    "streamRetry":  "Retry",
+    "iptvImport":  "Import M3U",
+    "iptvSelectFile":  "Select M3U file...",
+    "iptvAll":  "All Groups",
+    "iptvNoChannels":  "No channels",
+    "iptvFavorite":  "Favorite",
+    "iptvSearch":  "Search channels..."
 }

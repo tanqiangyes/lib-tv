@@ -25,6 +25,13 @@ type LibraryRepository interface {
 	AddHistory(ctx context.Context, mediaID int64) error
 	History(ctx context.Context, limit int) ([]MediaItem, error)
 	ClearHistory(ctx context.Context) error
+
+	// IPTV
+	AddChannelGroup(ctx context.Context, name string) (int64, error)
+	AddChannel(ctx context.Context, ch Channel) error
+	ChannelGroups(ctx context.Context) ([]ChannelGroup, error)
+	Channels(ctx context.Context, groupID int64) ([]Channel, error)
+	SearchChannels(ctx context.Context, keyword string) ([]Channel, error)
 }
 
 // SearchQuery 搜索查询参数。

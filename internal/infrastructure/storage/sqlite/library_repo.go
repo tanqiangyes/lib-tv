@@ -3,6 +3,7 @@ package sqlite
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -431,4 +432,134 @@ func (r *LibraryRepository) ClearHistory(ctx context.Context) error {
 		return fmt.Errorf("clear history: %w", err)
 	}
 	return nil
+}
+
+// AddChannelGroup 添加频道分组。
+func (r *LibraryRepository) AddChannelGroup(ctx context.Context, name string) (int64, error) {
+	now := nowRFC()
+	_, err := r.db.ExecContext(ctx,
+		`INSERT OR IGNORE INTO channel_groups (name, created_at) VALUES (?, ?)`, name, now)
+	if err != nil {
+		return 0, fmt.Errorf("insert channel group: %w", err)
+	}
+	var id int64
+	err = r.db.QueryRowContext(ctx,
+		`SELECT id FROM channel_groups WHERE name = ?`, name).Scan(&id)
+	if err != nil {
+		return 0, fmt.Errorf("select channel group: %w", err)
+	}
+	return id, nil
+}
+
+// AddChannel 添加频道。
+func (r *LibraryRepository) AddChannel(ctx context.Context, ch media.Channel) error {
+	now := nowRFC()
+	altURLsJSON, _ := json.Marshal(ch.AltURLs)
+	_, err := r.db.ExecContext(ctx, `
+		INSERT OR REPLACE INTO channels
+		(group_id, name, url, alt_urls, logo_url, is_favorite, source_id, created_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+	`,
+		ch.GroupID, ch.Name, ch.URL, string(altURLsJSON), ch.LogoURL,
+		ch.IsFavorite, ch.SourceID, now)
+	if err != nil {
+		return fmt.Errorf("insert channel %q: %w", ch.Name, err)
+	}
+	return nil
+}
+
+// ChannelGroups 查询全部频道分组。
+func (r *LibraryRepository) ChannelGroups(ctx context.Context) ([]media.ChannelGroup, error) {
+	rows, err := r.db.QueryContext(ctx, `SELECT id, name, created_at FROM channel_groups ORDER BY name`)
+	if err != nil {
+		return nil, fmt.Errorf("query channel groups: %w", err)
+	}
+	defer rows.Close()
+	out := []media.ChannelGroup{}
+	for rows.Next() {
+		var g media.ChannelGroup
+		var createdAtStr string
+		if err := rows.Scan(&g.ID, &g.Name, &createdAtStr); err != nil {
+			return nil, fmt.Errorf("scan channel group: %w", err)
+		}
+		g.CreatedAt, _ = time.Parse(time.RFC3339, createdAtStr)
+		out = append(out, g)
+	}
+	return out, rows.Err()
+}
+
+// Channels 查询指定分组的频道。
+func (r *LibraryRepository) Channels(ctx context.Context, groupID int64) ([]media.Channel, error) {
+	where := "1=1"
+	args := []interface{}{}
+	if groupID > 0 {
+		where = "group_id = ?"
+		args = append(args, groupID)
+	}
+
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT id, group_id, name, url, alt_urls, logo_url, is_favorite, source_id, created_at
+		FROM channels
+		WHERE `+where+`
+		ORDER BY name
+	`, args...)
+	if err != nil {
+		return nil, fmt.Errorf("query channels: %w", err)
+	}
+	defer rows.Close()
+	return scanChannels(rows)
+}
+
+// SearchChannels 搜索频道（名称模糊匹配）。
+func (r *LibraryRepository) SearchChannels(ctx context.Context, keyword string) ([]media.Channel, error) {
+	keyword = "%" + keyword + "%"
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT id, group_id, name, url, alt_urls, logo_url, is_favorite, source_id, created_at
+		FROM channels
+		WHERE name LIKE ?
+		ORDER BY name
+	`, keyword)
+	if err != nil {
+		return nil, fmt.Errorf("search channels: %w", err)
+	}
+	defer rows.Close()
+	return scanChannels(rows)
+}
+
+// scanChannels 扫描频道列表。
+func scanChannels(rows *sql.Rows) ([]media.Channel, error) {
+	items := []media.Channel{}
+	for rows.Next() {
+		var ch media.Channel
+		var altURLsJSON, logoURL, sourceID, createdAtStr string
+		var groupID sql.NullInt64
+		var isFavorite sql.NullBool
+
+		if err := rows.Scan(
+			&ch.ID, &groupID, &ch.Name, &ch.URL, &altURLsJSON,
+			&logoURL, &isFavorite, &sourceID, &createdAtStr,
+		); err != nil {
+			return nil, fmt.Errorf("scan channel: %w", err)
+		}
+
+		if groupID.Valid {
+			ch.GroupID = groupID.Int64
+		}
+		if altURLsJSON != "" {
+			json.Unmarshal([]byte(altURLsJSON), &ch.AltURLs)
+		}
+		if logoURL != "" {
+			ch.LogoURL = logoURL
+		}
+		if isFavorite.Valid {
+			ch.IsFavorite = isFavorite.Bool
+		}
+		if sourceID != "" {
+			ch.SourceID = sourceID
+		}
+		ch.CreatedAt, _ = time.Parse(time.RFC3339, createdAtStr)
+
+		items = append(items, ch)
+	}
+	return items, rows.Err()
 }
