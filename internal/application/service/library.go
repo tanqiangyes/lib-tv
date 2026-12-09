@@ -31,6 +31,11 @@ func (s *LibraryService) Search(ctx context.Context, query media.SearchQuery) ([
 	return s.repo.Search(ctx, query)
 }
 
+// UpdateTags 更新媒体标签（FR-8：标题/艺术家/专辑）。
+func (s *LibraryService) UpdateTags(ctx context.Context, id int64, title, artist, album string) error {
+	return s.repo.UpdateTags(ctx, id, title, artist, album)
+}
+
 // NewLibraryService 构造媒体库服务。
 func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner, metaSvc *metadata.Service) *LibraryService {
 	return &LibraryService{

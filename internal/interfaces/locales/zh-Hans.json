@@ -54,5 +54,20 @@
     "librarySortBy":  "排序",
     "librarySortAdded":  "添加时间",
     "libraryAddFolder":  "添加目录",
-    "librarySortTitle":  "标题"
+    "librarySortTitle":  "标题",
+    "detailDuration":  "时长",
+    "detailTitle":  "详情",
+    "detailArtist":  "艺术家",
+    "detailEdit":  "编辑",
+    "detailSave":  "保存",
+    "detailAudioCodec":  "音频编码",
+    "detailVideoCodec":  "视频编码",
+    "detailAlbum":  "专辑",
+    "detailTagEdit":  "编辑标签",
+    "detailBitrate":  "码率",
+    "detailResolution":  "分辨率",
+    "detailPath":  "路径",
+    "detailCancel":  "取消",
+    "detailSampleRate":  "采样率",
+    "detailPlay":  "播放"
 }

@@ -717,3 +717,153 @@ func LibrarySortTitle() string { return In(i18n.Locale()).LibrarySortTitle() }
 func (msgs Messages) LibrarySortTitle() string {
 	return Catalog.Format(msgs.locale, "librarySortTitle", nil)
 }
+
+// DetailDuration says "Duration"
+// in the language the app shows.
+func DetailDuration() string { return In(i18n.Locale()).DetailDuration() }
+
+// DetailDuration says "Duration"
+// in the language of msgs.
+func (msgs Messages) DetailDuration() string {
+	return Catalog.Format(msgs.locale, "detailDuration", nil)
+}
+
+// DetailTitle says "Details"
+// in the language the app shows.
+func DetailTitle() string { return In(i18n.Locale()).DetailTitle() }
+
+// DetailTitle says "Details"
+// in the language of msgs.
+func (msgs Messages) DetailTitle() string {
+	return Catalog.Format(msgs.locale, "detailTitle", nil)
+}
+
+// DetailArtist says "Artist"
+// in the language the app shows.
+func DetailArtist() string { return In(i18n.Locale()).DetailArtist() }
+
+// DetailArtist says "Artist"
+// in the language of msgs.
+func (msgs Messages) DetailArtist() string {
+	return Catalog.Format(msgs.locale, "detailArtist", nil)
+}
+
+// DetailEdit says "Edit"
+// in the language the app shows.
+func DetailEdit() string { return In(i18n.Locale()).DetailEdit() }
+
+// DetailEdit says "Edit"
+// in the language of msgs.
+func (msgs Messages) DetailEdit() string {
+	return Catalog.Format(msgs.locale, "detailEdit", nil)
+}
+
+// DetailSave says "Save"
+// in the language the app shows.
+func DetailSave() string { return In(i18n.Locale()).DetailSave() }
+
+// DetailSave says "Save"
+// in the language of msgs.
+func (msgs Messages) DetailSave() string {
+	return Catalog.Format(msgs.locale, "detailSave", nil)
+}
+
+// DetailAudioCodec says "Audio Codec"
+// in the language the app shows.
+func DetailAudioCodec() string { return In(i18n.Locale()).DetailAudioCodec() }
+
+// DetailAudioCodec says "Audio Codec"
+// in the language of msgs.
+func (msgs Messages) DetailAudioCodec() string {
+	return Catalog.Format(msgs.locale, "detailAudioCodec", nil)
+}
+
+// DetailVideoCodec says "Video Codec"
+// in the language the app shows.
+func DetailVideoCodec() string { return In(i18n.Locale()).DetailVideoCodec() }
+
+// DetailVideoCodec says "Video Codec"
+// in the language of msgs.
+func (msgs Messages) DetailVideoCodec() string {
+	return Catalog.Format(msgs.locale, "detailVideoCodec", nil)
+}
+
+// DetailAlbum says "Album"
+// in the language the app shows.
+func DetailAlbum() string { return In(i18n.Locale()).DetailAlbum() }
+
+// DetailAlbum says "Album"
+// in the language of msgs.
+func (msgs Messages) DetailAlbum() string {
+	return Catalog.Format(msgs.locale, "detailAlbum", nil)
+}
+
+// DetailTagEdit says "Edit Tags"
+// in the language the app shows.
+func DetailTagEdit() string { return In(i18n.Locale()).DetailTagEdit() }
+
+// DetailTagEdit says "Edit Tags"
+// in the language of msgs.
+func (msgs Messages) DetailTagEdit() string {
+	return Catalog.Format(msgs.locale, "detailTagEdit", nil)
+}
+
+// DetailBitrate says "Bitrate"
+// in the language the app shows.
+func DetailBitrate() string { return In(i18n.Locale()).DetailBitrate() }
+
+// DetailBitrate says "Bitrate"
+// in the language of msgs.
+func (msgs Messages) DetailBitrate() string {
+	return Catalog.Format(msgs.locale, "detailBitrate", nil)
+}
+
+// DetailResolution says "Resolution"
+// in the language the app shows.
+func DetailResolution() string { return In(i18n.Locale()).DetailResolution() }
+
+// DetailResolution says "Resolution"
+// in the language of msgs.
+func (msgs Messages) DetailResolution() string {
+	return Catalog.Format(msgs.locale, "detailResolution", nil)
+}
+
+// DetailPath says "Path"
+// in the language the app shows.
+func DetailPath() string { return In(i18n.Locale()).DetailPath() }
+
+// DetailPath says "Path"
+// in the language of msgs.
+func (msgs Messages) DetailPath() string {
+	return Catalog.Format(msgs.locale, "detailPath", nil)
+}
+
+// DetailCancel says "Cancel"
+// in the language the app shows.
+func DetailCancel() string { return In(i18n.Locale()).DetailCancel() }
+
+// DetailCancel says "Cancel"
+// in the language of msgs.
+func (msgs Messages) DetailCancel() string {
+	return Catalog.Format(msgs.locale, "detailCancel", nil)
+}
+
+// DetailSampleRate says "Sample Rate"
+// in the language the app shows.
+func DetailSampleRate() string { return In(i18n.Locale()).DetailSampleRate() }
+
+// DetailSampleRate says "Sample Rate"
+// in the language of msgs.
+func (msgs Messages) DetailSampleRate() string {
+	return Catalog.Format(msgs.locale, "detailSampleRate", nil)
+}
+
+// DetailPlay says "Play"
+// in the language the app shows.
+func DetailPlay() string { return In(i18n.Locale()).DetailPlay() }
+
+// DetailPlay says "Play"
+// in the language of msgs.
+func (msgs Messages) DetailPlay() string {
+	return Catalog.Format(msgs.locale, "detailPlay", nil)
+}

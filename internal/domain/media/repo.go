@@ -16,6 +16,8 @@ type LibraryRepository interface {
 	ApplyDiff(ctx context.Context, folderID int64, res DiffResult) (inserted, updated, deleted int, err error)
 	// UpdateMetadata 更新媒体元数据（技术信息 + 标签 + 封面路径）。
 	UpdateMetadata(ctx context.Context, id int64, md *Metadata) error
+	// UpdateTags 更新媒体标签（标题/艺术家/专辑）。
+	UpdateTags(ctx context.Context, id int64, title, artist, album string) error
 	// Search 搜索媒体（支持关键字、类型筛选、排序、分页）。
 	Search(ctx context.Context, query SearchQuery) ([]MediaItem, int, error)
 }

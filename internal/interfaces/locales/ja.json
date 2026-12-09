@@ -54,5 +54,20 @@
     "librarySortBy":  "並び替え",
     "librarySortAdded":  "追加日時",
     "libraryAddFolder":  "フォルダを追加",
-    "librarySortTitle":  "タイトル"
+    "librarySortTitle":  "タイトル",
+    "detailDuration":  "再生時間",
+    "detailTitle":  "詳細",
+    "detailArtist":  "アーティスト",
+    "detailEdit":  "編集",
+    "detailSave":  "保存",
+    "detailAudioCodec":  "オーディオコーデック",
+    "detailVideoCodec":  "ビデオコーデック",
+    "detailAlbum":  "アルバム",
+    "detailTagEdit":  "タグ編集",
+    "detailBitrate":  "ビットレート",
+    "detailResolution":  "解像度",
+    "detailPath":  "パス",
+    "detailCancel":  "キャンセル",
+    "detailSampleRate":  "サンプルレート",
+    "detailPlay":  "再生"
 }

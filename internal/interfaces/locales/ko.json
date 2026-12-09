@@ -54,5 +54,20 @@
     "librarySortBy":  "정렬",
     "librarySortAdded":  "추가됨",
     "libraryAddFolder":  "폴더 추가",
-    "librarySortTitle":  "제목"
+    "librarySortTitle":  "제목",
+    "detailDuration":  "재생시간",
+    "detailTitle":  "상세",
+    "detailArtist":  "아티스트",
+    "detailEdit":  "편집",
+    "detailSave":  "저장",
+    "detailAudioCodec":  "오디오 코덱",
+    "detailVideoCodec":  "비디오 코덱",
+    "detailAlbum":  "앨범",
+    "detailTagEdit":  "태그 편집",
+    "detailBitrate":  "비트레이트",
+    "detailResolution":  "해상도",
+    "detailPath":  "경로",
+    "detailCancel":  "취소",
+    "detailSampleRate":  "샘플레이트",
+    "detailPlay":  "재생"
 }

@@ -222,6 +222,28 @@ func (r *LibraryRepository) UpdateMetadata(ctx context.Context, id int64, md *me
 	return nil
 }
 
+// UpdateTags 更新媒体标签（标题/艺术家/专辑）。
+func (r *LibraryRepository) UpdateTags(ctx context.Context, id int64, title, artist, album string) error {
+	_, err := r.db.ExecContext(ctx, `
+		UPDATE media_items SET
+			title = COALESCE(NULLIF(?, ''), title),
+			artist = COALESCE(NULLIF(?, ''), artist),
+			album = COALESCE(NULLIF(?, ''), album),
+			updated_at = ?
+		WHERE id = ?
+	`,
+		title,
+		artist,
+		album,
+		nowRFC(),
+		id,
+	)
+	if err != nil {
+		return fmt.Errorf("update tags %d: %w", id, err)
+	}
+	return nil
+}
+
 // Search 搜索媒体（支持关键字、类型筛选、排序、分页）。
 func (r *LibraryRepository) Search(ctx context.Context, query media.SearchQuery) ([]media.MediaItem, int, error) {
 	// 构建 WHERE 条件

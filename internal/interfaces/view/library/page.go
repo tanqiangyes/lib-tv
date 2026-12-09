@@ -36,6 +36,9 @@ type Page struct {
 	lastKeyword string
 	lastKind    string
 	lastSortBy  string
+
+	// 详情抽屉
+	detail *DetailDrawer
 }
 
 // NewPage 创建媒体库页面。
@@ -44,6 +47,7 @@ func NewPage(libSvc *service.LibraryService, playSvc *service.PlaybackService) *
 		libSvc:  libSvc,
 		playSvc: playSvc,
 		sortBy:  "title",
+		detail:  NewDetailDrawer(libSvc, playSvc),
 	}
 }
 
@@ -65,6 +69,9 @@ func (p *Page) View(c *ui.Context) {
 			p.renderGrid(c, tk)
 		}
 	})
+
+	// 详情抽屉
+	p.detail.View(c)
 }
 
 // renderToolbar 渲染工具栏（搜索 + 筛选 + 排序）。
@@ -158,9 +165,9 @@ func (p *Page) renderCard(c *ui.Context, item media.MediaItem, tk *theme.Tokens)
 			ui.Text(c, subtitle).FontSize(12).TextColor(tk.TextSecondary).MaxLines(1)
 		}
 
-		// 点击播放
+		// 点击打开详情
 		if cover.Clicked() {
-			p.play(item)
+			p.detail.Open(item)
 		}
 	})
 }

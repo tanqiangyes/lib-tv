@@ -153,5 +153,20 @@
     "librarySortBy":  "Sort by",
     "librarySortAdded":  "Added",
     "libraryAddFolder":  "Add folder",
-    "librarySortTitle":  "Title"
+    "librarySortTitle":  "Title",
+    "detailDuration":  "Duration",
+    "detailTitle":  "Details",
+    "detailArtist":  "Artist",
+    "detailEdit":  "Edit",
+    "detailSave":  "Save",
+    "detailAudioCodec":  "Audio Codec",
+    "detailVideoCodec":  "Video Codec",
+    "detailAlbum":  "Album",
+    "detailTagEdit":  "Edit Tags",
+    "detailBitrate":  "Bitrate",
+    "detailResolution":  "Resolution",
+    "detailPath":  "Path",
+    "detailCancel":  "Cancel",
+    "detailSampleRate":  "Sample Rate",
+    "detailPlay":  "Play"
 }
