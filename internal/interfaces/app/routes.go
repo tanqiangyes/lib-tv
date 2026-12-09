@@ -44,6 +44,7 @@ var routes = map[string]route{
 	},
 	routePlayerVideo: {
 		title: func(m locales.Messages) string { return m.PlayerVideoTitle() }, icon: lucide.Film,
+		view: func(c *ui.Context) { videoPage.View(c) },
 	},
 	routePlayerAudio: {
 		title: func(m locales.Messages) string { return m.PlayerAudioTitle() }, icon: lucide.ListMusic,

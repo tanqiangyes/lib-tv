@@ -16,6 +16,7 @@ import (
 
 	"github.com/egoist/mygo"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
+	mpvengine "github.com/tanqiangyes/lib-tv/internal/infrastructure/engine/mpv"
 	"github.com/tanqiangyes/lib-tv/internal/infrastructure/storage/sqlite"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/app"
 )
@@ -41,15 +42,20 @@ func main() {
 		log.Fatalf("init settings service: %v", err)
 	}
 
+	// 播放引擎（libmpv 适配器，purego 动态加载；运行需 libmpv-2.dll 可被发现）
+	eng := mpvengine.NewEngine()
+	playbackSvc := service.NewPlaybackService(eng)
+
 	// 注入 interfaces 层
-	app.Init(app.Deps{Settings: settingsSvc})
+	app.Init(app.Deps{Settings: settingsSvc, Playback: playbackSvc})
 
 	mygo.App.WhenReady(func() {
 		// 语言设置非 follow 时，启动即应用（FR-25）
 		if lang := settingsSvc.Snapshot().Language; lang != "follow" {
 			mygo.App.SetLocale(lang)
 		}
-		mygo.NewWindow(app.WindowOptions())
+		win := mygo.NewWindow(app.WindowOptions())
+		app.SetWindow(win)
 	})
 
 	if err := mygo.App.Run(); err != nil {

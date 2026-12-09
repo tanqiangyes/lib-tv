@@ -143,6 +143,11 @@ func (s *PlaybackService) Mode() playback.PlayMode {
 	return s.mode
 }
 
+// Attach 绑定视频输出表面（转发 engine；视频页/迷你模式使用，FR-30）。
+func (s *PlaybackService) Attach(ctx context.Context, surface playback.VideoSurface) error {
+	return s.eng.Attach(ctx, surface)
+}
+
 // State 返回当前归一状态（控制栏初始渲染用）。
 func (s *PlaybackService) State() playback.State {
 	s.mu.Lock()

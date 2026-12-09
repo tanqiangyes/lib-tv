@@ -2,6 +2,7 @@ package app
 
 import (
 	"github.com/egoist/mygo/ui"
+	"github.com/lobehub/lobe-mygo/pkg/action"
 	"github.com/lobehub/lobe-mygo/pkg/display"
 )
 
@@ -24,15 +25,18 @@ func placeholderView(c *ui.Context, key string) {
 		title, hint = m.EmptyPluginsTitle(), m.EmptyPluginsHint()
 	case routeSettings:
 		title, hint = m.EmptySettingsTitle(), m.EmptySettingsHint()
-	case routePlayerVideo:
-		title, hint = m.EmptyPlayerVideoTitle(), m.EmptyPlayerVideoHint()
-	case routePlayerAudio:
-		title, hint = m.EmptyPlayerAudioTitle(), m.EmptyPlayerAudioHint()
 	default:
 		title, hint = m.EmptyLibraryTitle(), m.EmptyLibraryHint()
 	}
 
-	ui.Column(c).Fill().Center().Children(func() {
+	ui.Column(c).Fill().Center().Gap(24).Children(func() {
 		display.Empty(c, display.EmptyProps{Icon: routes[key].icon(), Title: title, Description: hint})
+		// 媒体库空态的临时播放入口（#037 媒体库落地后由条目点击替代）
+		if key == routeLibrary && videoPage != nil {
+			if action.Button(c, m.PlayerOpenFile(), action.ButtonProps{Variant: action.Primary}).Clicked() {
+				state.navigate(routePlayerVideo)
+				videoPage.OpenFile()
+			}
+		}
 	})
 }

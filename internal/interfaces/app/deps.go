@@ -1,18 +1,22 @@
 package app
 
 import (
+	"github.com/egoist/mygo"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playervideo"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/settings"
 )
 
 // Deps 组合根注入的依赖（interfaces → application，方向合规）。
 type Deps struct {
 	Settings *service.SettingsService
+	Playback *service.PlaybackService
 }
 
 var (
 	deps         Deps
 	settingsPage *settings.Page
+	videoPage    *playervideo.Page
 )
 
 // Init 由组合根在窗口创建前调用：保存依赖并构造依赖型页面。
@@ -20,4 +24,11 @@ func Init(d Deps) {
 	deps = d
 	settingsPage = settings.NewPage(d.Settings)
 	settingsPage.OnThemeChange = func(mode string) { state.themeMode = mode }
+	videoPage = playervideo.NewPage(d.Playback)
+	videoPage.OnClose = func() { state.navigate(routeLibrary) }
+}
+
+// SetWindow 注入主窗口（WhenReady 创建窗口后由组合根调用）。
+func SetWindow(win *mygo.Window) {
+	videoPage.SetWindow(win)
 }

@@ -497,3 +497,73 @@ func SettingsThemeDark() string { return In(i18n.Locale()).SettingsThemeDark() }
 func (msgs Messages) SettingsThemeDark() string {
 	return Catalog.Format(msgs.locale, "settingsThemeDark", nil)
 }
+
+// PlayerClose says "Close"
+// in the language the app shows.
+func PlayerClose() string { return In(i18n.Locale()).PlayerClose() }
+
+// PlayerClose says "Close"
+// in the language of msgs.
+func (msgs Messages) PlayerClose() string {
+	return Catalog.Format(msgs.locale, "playerClose", nil)
+}
+
+// PlayerPause says "Pause"
+// in the language the app shows.
+func PlayerPause() string { return In(i18n.Locale()).PlayerPause() }
+
+// PlayerPause says "Pause"
+// in the language of msgs.
+func (msgs Messages) PlayerPause() string {
+	return Catalog.Format(msgs.locale, "playerPause", nil)
+}
+
+// PlayerVolume says "Volume"
+// in the language the app shows.
+func PlayerVolume() string { return In(i18n.Locale()).PlayerVolume() }
+
+// PlayerVolume says "Volume"
+// in the language of msgs.
+func (msgs Messages) PlayerVolume() string {
+	return Catalog.Format(msgs.locale, "playerVolume", nil)
+}
+
+// PlayerBack10s says "Back 10 seconds"
+// in the language the app shows.
+func PlayerBack10s() string { return In(i18n.Locale()).PlayerBack10s() }
+
+// PlayerBack10s says "Back 10 seconds"
+// in the language of msgs.
+func (msgs Messages) PlayerBack10s() string {
+	return Catalog.Format(msgs.locale, "playerBack10s", nil)
+}
+
+// PlayerPlay says "Play"
+// in the language the app shows.
+func PlayerPlay() string { return In(i18n.Locale()).PlayerPlay() }
+
+// PlayerPlay says "Play"
+// in the language of msgs.
+func (msgs Messages) PlayerPlay() string {
+	return Catalog.Format(msgs.locale, "playerPlay", nil)
+}
+
+// PlayerOpenFile says "Open video file…"
+// in the language the app shows.
+func PlayerOpenFile() string { return In(i18n.Locale()).PlayerOpenFile() }
+
+// PlayerOpenFile says "Open video file…"
+// in the language of msgs.
+func (msgs Messages) PlayerOpenFile() string {
+	return Catalog.Format(msgs.locale, "playerOpenFile", nil)
+}
+
+// PlayerForward10s says "Forward 10 seconds"
+// in the language the app shows.
+func PlayerForward10s() string { return In(i18n.Locale()).PlayerForward10s() }
+
+// PlayerForward10s says "Forward 10 seconds"
+// in the language of msgs.
+func (msgs Messages) PlayerForward10s() string {
+	return Catalog.Format(msgs.locale, "playerForward10s", nil)
+}
