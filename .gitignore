@@ -33,3 +33,4 @@ Thumbs.db
 
 # 第三方二进制（libmpv 等大文件不入库，分发由构建脚本/CI 处理）
 /third_party/
+internal/infrastructure/engine/mpv/libmpv-2.dll
