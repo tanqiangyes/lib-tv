@@ -21,21 +21,35 @@ func navItem(c *ui.Context, tk *theme.Tokens, p navItemProps) bool {
 	switch {
 	case p.active && hovered:
 		row.Background(tk.FillSecondary)
-	case p.active, hovered:
+		text, glyph = tk.Primary, tk.PrimaryHover
+	case p.active:
+		row.Background(tk.FillTertiary)
+		text, glyph = tk.Primary, tk.Primary
+	case hovered:
 		row.Background(tk.FillTertiary)
 	}
-	if p.active {
-		text, glyph = tk.Text, tk.Text
-	}
 	row.Children(func() {
+		// accent 指示条：所有项等宽占位，仅选中项着色，保证对齐稳定
+		indicator := ui.Row(c).Width(3).Height(18).Shrink(0).Radius(2)
+		if p.active {
+			indicator.Background(tk.Primary)
+		}
+		indicator.Children(func() {})
 		ui.Row(c).Size(28, 28).Shrink(0).Center().TextColor(glyph).Children(func() {
 			if p.icon != nil {
 				ui.Icon(c, p.icon()).FontSize(18)
 			}
 		})
-		ui.Text(c, p.label).TextColor(text).SingleLine()
+		ui.Text(c, p.label).TextColor(text).FontWeight(activeWeight(p.active)).SingleLine()
 	})
 	return row.Clicked()
+}
+
+func activeWeight(active bool) int {
+	if active {
+		return 500
+	}
+	return 400
 }
 
 // sidebar 渲染可折叠侧栏（DraggablePanel：可拖拽宽度、可折叠）。
