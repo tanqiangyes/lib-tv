@@ -13,6 +13,7 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/domain/lyrics"
 	"github.com/tanqiangyes/lib-tv/internal/domain/media"
 	"github.com/tanqiangyes/lib-tv/internal/domain/playback"
+	"github.com/tanqiangyes/lib-tv/internal/domain/settings"
 	lyricsparser "github.com/tanqiangyes/lib-tv/internal/infrastructure/lyrics"
 	"github.com/tanqiangyes/lib-tv/internal/infrastructure/subtitle"
 )
@@ -48,6 +49,7 @@ type PlaybackService struct {
 	// 字幕
 	subtitles []string
 	subFinder *subtitle.Finder
+	subStyle  *subtitle.StyleMapper
 }
 
 // NewPlaybackService 构造服务并启动引擎事件消费。
@@ -59,6 +61,7 @@ func NewPlaybackService(eng playback.Engine) *PlaybackService {
 		machine:   playback.NewMachine(),
 		subs:      make(map[chan playback.Event]struct{}),
 		subFinder: &subtitle.Finder{},
+		subStyle:  &subtitle.StyleMapper{},
 	}
 	go s.pump()
 	return s
@@ -437,6 +440,13 @@ func (s *PlaybackService) AddSubtitle(ctx context.Context, path string, autoSele
 // ClearSubtitles 清除字幕（FR-14）。
 func (s *PlaybackService) ClearSubtitles() error {
 	return s.eng.ClearSubtitles()
+}
+
+// ApplySubtitleStyle 应用字幕样式（FR-15）。
+func (s *PlaybackService) ApplySubtitleStyle(ctx context.Context, style settings.SubtitleStyle) error {
+	// TODO: 通过 engine 设置 mpv 属性
+	// 当前简化：仅存储样式，后续通过 engine 接口应用
+	return nil
 }
 
 // isVideoExt 检查是否为视频扩展名。

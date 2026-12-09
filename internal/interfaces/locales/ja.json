@@ -80,5 +80,10 @@
     "subtitleMenu":  "字幕",
     "subtitleNone":  "字幕なし",
     "subtitleOff":  "オフ",
-    "subtitleSelect":  "字幕ファイルを選択..."
+    "subtitleSelect":  "字幕ファイルを選択...",
+    "subtitleOffset":  "位置オフセット",
+    "subtitleSize":  "サイズ",
+    "subtitleStyle":  "字幕スタイル",
+    "subtitleBorder":  "輪郭",
+    "subtitleColor":  "色"
 }

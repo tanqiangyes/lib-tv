@@ -977,3 +977,53 @@ func SubtitleSelect() string { return In(i18n.Locale()).SubtitleSelect() }
 func (msgs Messages) SubtitleSelect() string {
 	return Catalog.Format(msgs.locale, "subtitleSelect", nil)
 }
+
+// SubtitleOffset says "Offset"
+// in the language the app shows.
+func SubtitleOffset() string { return In(i18n.Locale()).SubtitleOffset() }
+
+// SubtitleOffset says "Offset"
+// in the language of msgs.
+func (msgs Messages) SubtitleOffset() string {
+	return Catalog.Format(msgs.locale, "subtitleOffset", nil)
+}
+
+// SubtitleSize says "Size"
+// in the language the app shows.
+func SubtitleSize() string { return In(i18n.Locale()).SubtitleSize() }
+
+// SubtitleSize says "Size"
+// in the language of msgs.
+func (msgs Messages) SubtitleSize() string {
+	return Catalog.Format(msgs.locale, "subtitleSize", nil)
+}
+
+// SubtitleStyle says "Subtitle Style"
+// in the language the app shows.
+func SubtitleStyle() string { return In(i18n.Locale()).SubtitleStyle() }
+
+// SubtitleStyle says "Subtitle Style"
+// in the language of msgs.
+func (msgs Messages) SubtitleStyle() string {
+	return Catalog.Format(msgs.locale, "subtitleStyle", nil)
+}
+
+// SubtitleBorder says "Border"
+// in the language the app shows.
+func SubtitleBorder() string { return In(i18n.Locale()).SubtitleBorder() }
+
+// SubtitleBorder says "Border"
+// in the language of msgs.
+func (msgs Messages) SubtitleBorder() string {
+	return Catalog.Format(msgs.locale, "subtitleBorder", nil)
+}
+
+// SubtitleColor says "Color"
+// in the language the app shows.
+func SubtitleColor() string { return In(i18n.Locale()).SubtitleColor() }
+
+// SubtitleColor says "Color"
+// in the language of msgs.
+func (msgs Messages) SubtitleColor() string {
+	return Catalog.Format(msgs.locale, "subtitleColor", nil)
+}

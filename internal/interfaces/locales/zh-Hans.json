@@ -80,5 +80,10 @@
     "subtitleMenu":  "字幕",
     "subtitleNone":  "无字幕",
     "subtitleOff":  "关闭",
-    "subtitleSelect":  "选择字幕文件..."
+    "subtitleSelect":  "选择字幕文件...",
+    "subtitleOffset":  "位置偏移",
+    "subtitleSize":  "字号",
+    "subtitleStyle":  "字幕样式",
+    "subtitleBorder":  "描边",
+    "subtitleColor":  "颜色"
 }

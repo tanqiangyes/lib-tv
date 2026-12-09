@@ -179,5 +179,10 @@
     "subtitleMenu":  "Subtitles",
     "subtitleNone":  "No subtitles",
     "subtitleOff":  "Off",
-    "subtitleSelect":  "Select subtitle file..."
+    "subtitleSelect":  "Select subtitle file...",
+    "subtitleOffset":  "Offset",
+    "subtitleSize":  "Size",
+    "subtitleStyle":  "Subtitle Style",
+    "subtitleBorder":  "Border",
+    "subtitleColor":  "Color"
 }

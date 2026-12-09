@@ -71,6 +71,9 @@ type Page struct {
 	// 字幕菜单
 	subtitleMenu *SubtitleMenu
 
+	// 字幕样式面板
+	stylePanel *SubtitleStylePanel
+
 	// OnClose 点击关闭按钮的回调（app 层导航回媒体库），可为 nil。
 	OnClose func()
 }
@@ -89,6 +92,7 @@ func NewPage(svc *service.PlaybackService, settingsSvc *service.SettingsService)
 		controlsVisible: true,
 		lastActivity:    time.Now(),
 		subtitleMenu:    NewSubtitleMenu(svc),
+		stylePanel:      NewSubtitleStylePanel(svc, settingsSvc),
 	}
 }
 
@@ -236,6 +240,8 @@ func (p *Page) View(c *ui.Context) {
 			})
 			// 字幕菜单（FR-14）
 			p.subtitleMenu.View(c)
+			// 字幕样式（FR-15）
+			p.stylePanel.View(c)
 			// 全屏（按钮，FR-13；双击画面亦可）
 			fIcon, fTip := lucide.Maximize2(), m.PlayerFullscreen()
 			if p.fullscreen {
