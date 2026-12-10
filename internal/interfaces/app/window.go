@@ -12,6 +12,18 @@ import (
 func Root(c *ui.Context) {
 	applyTheme(c)
 	tk := theme.TokensOf(c)
+
+	// 当前路由（供页面 FrameTick 判断激活状态）
+	current := state.current()
+
+	// 页面每帧钩子：事件消费、进度同步、表面布局（IM GUI 每帧调用）
+	if audioPage != nil {
+		audioPage.FrameTick(current == routePlayerAudio)
+	}
+	if videoPage != nil {
+		videoPage.FrameTick(current == routePlayerVideo)
+	}
+
 	page := ui.Column(c).Fill()
 	if !c.Vibrancy() {
 		page.Background(tk.BgLayout)

@@ -112,13 +112,20 @@ func (p *Page) OpenFolder() {
 	p.opening = true
 	go func() {
 		defer func() { p.opening = false }()
+		fmt.Println("[audio] OpenFolder: 打开目录对话框")
 		paths, err := mygo.Dialog.Open(mygo.OpenDialogOptions{
 			Title:     "选择音乐文件夹",
 			Directory: true,
 		})
-		if err != nil || len(paths) == 0 {
+		if err != nil {
+			fmt.Println("[audio] Dialog error:", err)
 			return
 		}
+		if len(paths) == 0 {
+			fmt.Println("[audio] Dialog: 用户取消")
+			return
+		}
+		fmt.Println("[audio] 选定目录:", paths[0])
 		p.playFolder(paths[0])
 	}()
 }
@@ -137,6 +144,7 @@ func (p *Page) playFile(path string) {
 
 // playFolder 扫描目录中的音频文件并入队播放。
 func (p *Page) playFolder(dir string) {
+	fmt.Println("[audio] playFolder: 扫描", dir)
 	var tracks []playback.Track
 	_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
@@ -155,11 +163,16 @@ func (p *Page) playFolder(dir string) {
 		}
 		return nil
 	})
+	fmt.Println("[audio] 扫描完成:", len(tracks), "首")
 	if len(tracks) == 0 {
 		return
 	}
 	// 整目录入队，自动播放第一首（队列模式默认顺序播放）
-	_ = p.svc.PlayQueue(context.Background(), tracks, 0)
+	if err := p.svc.PlayQueue(context.Background(), tracks, 0); err != nil {
+		fmt.Println("[audio] PlayQueue 错误:", err)
+		return
+	}
+	fmt.Println("[audio] PlayQueue 成功，第一首:", tracks[0].Title)
 	if len(tracks) > 0 {
 		p.title = tracks[0].Title
 	}

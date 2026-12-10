@@ -100,6 +100,7 @@ func (e *Engine) ensureInit() error {
 
 // Load 加载媒体源（loadfile replace；startAt>0 时经 start 选项续播，FR-20）。
 func (e *Engine) Load(ctx context.Context, src media.Source, startAt time.Duration) error {
+	fmt.Println("[engine] Load:", src.URL)
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	if e.closed {
@@ -109,6 +110,7 @@ func (e *Engine) Load(ctx context.Context, src media.Source, startAt time.Durati
 		return errors.New("invalid media source")
 	}
 	if err := e.ensureInit(); err != nil {
+		fmt.Println("[engine] ensureInit 失败:", err)
 		return err
 	}
 	start := "0"
@@ -119,8 +121,10 @@ func (e *Engine) Load(ctx context.Context, src media.Source, startAt time.Durati
 		return fmt.Errorf("set start: %w", err)
 	}
 	if err := e.client.Command([]string{"loadfile", src.URL, "replace"}); err != nil {
+		fmt.Println("[engine] loadfile 失败:", err)
 		return fmt.Errorf("loadfile: %w", err)
 	}
+	fmt.Println("[engine] loadfile 已发出")
 	return nil
 }
 
@@ -336,7 +340,8 @@ func (e *Engine) pump() {
 		default:
 		}
 		ev := e.client.WaitEvent(0.05)
-		if ev != nil {
+		if ev != nil && ev.EventID != mpv.EventNone {
+			fmt.Println("[engine][event]", ev.EventID.String())
 			e.handleEvent(ev)
 		}
 		if time.Since(lastProgress) >= 250*time.Millisecond {
@@ -349,9 +354,11 @@ func (e *Engine) pump() {
 func (e *Engine) handleEvent(ev *mpv.Event) {
 	switch ev.EventID {
 	case mpv.EventFileLoaded:
+		fmt.Println("[engine] 事件: file-loaded（开始播放）")
 		e.emit(playback.RawEvent{Type: playback.EventFileLoaded})
 	case mpv.EventEnd:
 		ef := ev.EndFile()
+		fmt.Println("[engine] 事件: end-file reason =", ef.Reason.String(), "error =", ef.Error)
 		reason, ok := mpvcore.MapEndReason(uint32(ef.Reason))
 		if !ok {
 			reason = playback.EndReasonError
@@ -362,6 +369,7 @@ func (e *Engine) handleEvent(ev *mpv.Event) {
 		}
 		e.emit(raw)
 	case mpv.EventShutdown:
+		fmt.Println("[engine] 事件: shutdown")
 		e.emit(playback.RawEvent{Type: playback.EventEngineError, Err: errors.New("mpv shutdown")})
 	}
 }
