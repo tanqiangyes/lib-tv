@@ -122,5 +122,16 @@
     "settingsAbout":  "关于",
     "settingsMediaFolders":  "媒体库目录",
     "settingsAddFolder":  "添加目录",
-    "settingsRemove":  "移除"
+    "settingsRemove":  "移除",
+    "errorIPTVDead":  "频道不可达，请尝试换源",
+    "errorEngineInit":  "播放引擎加载失败（libmpv-2.dll）",
+    "errorScanFolder":  "目录不可读，请检查权限",
+    "errorNetHLS":  "HLS 流解析失败",
+    "errorPluginFail":  "插件执行失败",
+    "errorNetTimeout":  "网络流超时，请检查网络",
+    "errorPluginCrash":  "插件异常已自动禁用",
+    "errorSrcMissing":  "文件缺失或已移动，请重新扫描",
+    "errorEngineUnsupported":  "格式不支持或文件损坏",
+    "errorHotkeyConflict":  "快捷键与其他动作冲突",
+    "errorDBMigrate":  "数据库错误，请尝试恢复备份"
 }

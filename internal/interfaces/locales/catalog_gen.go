@@ -1397,3 +1397,113 @@ func SettingsRemove() string { return In(i18n.Locale()).SettingsRemove() }
 func (msgs Messages) SettingsRemove() string {
 	return Catalog.Format(msgs.locale, "settingsRemove", nil)
 }
+
+// ErrorIPTVDead says "Channel unreachable, try switching source"
+// in the language the app shows.
+func ErrorIPTVDead() string { return In(i18n.Locale()).ErrorIPTVDead() }
+
+// ErrorIPTVDead says "Channel unreachable, try switching source"
+// in the language of msgs.
+func (msgs Messages) ErrorIPTVDead() string {
+	return Catalog.Format(msgs.locale, "errorIPTVDead", nil)
+}
+
+// ErrorEngineInit says "Failed to load playback engine (libmpv-2.dll)"
+// in the language the app shows.
+func ErrorEngineInit() string { return In(i18n.Locale()).ErrorEngineInit() }
+
+// ErrorEngineInit says "Failed to load playback engine (libmpv-2.dll)"
+// in the language of msgs.
+func (msgs Messages) ErrorEngineInit() string {
+	return Catalog.Format(msgs.locale, "errorEngineInit", nil)
+}
+
+// ErrorScanFolder says "Folder unreadable, check permissions"
+// in the language the app shows.
+func ErrorScanFolder() string { return In(i18n.Locale()).ErrorScanFolder() }
+
+// ErrorScanFolder says "Folder unreadable, check permissions"
+// in the language of msgs.
+func (msgs Messages) ErrorScanFolder() string {
+	return Catalog.Format(msgs.locale, "errorScanFolder", nil)
+}
+
+// ErrorNetHLS says "HLS stream parse failed"
+// in the language the app shows.
+func ErrorNetHLS() string { return In(i18n.Locale()).ErrorNetHLS() }
+
+// ErrorNetHLS says "HLS stream parse failed"
+// in the language of msgs.
+func (msgs Messages) ErrorNetHLS() string {
+	return Catalog.Format(msgs.locale, "errorNetHLS", nil)
+}
+
+// ErrorPluginFail says "Plugin execution failed"
+// in the language the app shows.
+func ErrorPluginFail() string { return In(i18n.Locale()).ErrorPluginFail() }
+
+// ErrorPluginFail says "Plugin execution failed"
+// in the language of msgs.
+func (msgs Messages) ErrorPluginFail() string {
+	return Catalog.Format(msgs.locale, "errorPluginFail", nil)
+}
+
+// ErrorNetTimeout says "Stream timeout, check network"
+// in the language the app shows.
+func ErrorNetTimeout() string { return In(i18n.Locale()).ErrorNetTimeout() }
+
+// ErrorNetTimeout says "Stream timeout, check network"
+// in the language of msgs.
+func (msgs Messages) ErrorNetTimeout() string {
+	return Catalog.Format(msgs.locale, "errorNetTimeout", nil)
+}
+
+// ErrorPluginCrash says "Plugin crashed, auto-disabled"
+// in the language the app shows.
+func ErrorPluginCrash() string { return In(i18n.Locale()).ErrorPluginCrash() }
+
+// ErrorPluginCrash says "Plugin crashed, auto-disabled"
+// in the language of msgs.
+func (msgs Messages) ErrorPluginCrash() string {
+	return Catalog.Format(msgs.locale, "errorPluginCrash", nil)
+}
+
+// ErrorSrcMissing says "File missing or moved, rescan library"
+// in the language the app shows.
+func ErrorSrcMissing() string { return In(i18n.Locale()).ErrorSrcMissing() }
+
+// ErrorSrcMissing says "File missing or moved, rescan library"
+// in the language of msgs.
+func (msgs Messages) ErrorSrcMissing() string {
+	return Catalog.Format(msgs.locale, "errorSrcMissing", nil)
+}
+
+// ErrorEngineUnsupported says "Format not supported or file corrupted"
+// in the language the app shows.
+func ErrorEngineUnsupported() string { return In(i18n.Locale()).ErrorEngineUnsupported() }
+
+// ErrorEngineUnsupported says "Format not supported or file corrupted"
+// in the language of msgs.
+func (msgs Messages) ErrorEngineUnsupported() string {
+	return Catalog.Format(msgs.locale, "errorEngineUnsupported", nil)
+}
+
+// ErrorHotkeyConflict says "Hotkey conflicts with another action"
+// in the language the app shows.
+func ErrorHotkeyConflict() string { return In(i18n.Locale()).ErrorHotkeyConflict() }
+
+// ErrorHotkeyConflict says "Hotkey conflicts with another action"
+// in the language of msgs.
+func (msgs Messages) ErrorHotkeyConflict() string {
+	return Catalog.Format(msgs.locale, "errorHotkeyConflict", nil)
+}
+
+// ErrorDBMigrate says "Database error, try restoring backup"
+// in the language the app shows.
+func ErrorDBMigrate() string { return In(i18n.Locale()).ErrorDBMigrate() }
+
+// ErrorDBMigrate says "Database error, try restoring backup"
+// in the language of msgs.
+func (msgs Messages) ErrorDBMigrate() string {
+	return Catalog.Format(msgs.locale, "errorDBMigrate", nil)
+}

@@ -122,5 +122,16 @@
     "settingsAbout":  "バージョン情報",
     "settingsMediaFolders":  "メディアフォルダ",
     "settingsAddFolder":  "フォルダを追加",
-    "settingsRemove":  "削除"
+    "settingsRemove":  "削除",
+    "errorIPTVDead":  "チャンネルに接続できません、ソース切替を試してください",
+    "errorEngineInit":  "再生エンジンの読み込み失敗（libmpv-2.dll）",
+    "errorScanFolder":  "フォルダを読み取れません、権限を確認",
+    "errorNetHLS":  "HLS ストリーム解析失敗",
+    "errorPluginFail":  "プラグイン実行失敗",
+    "errorNetTimeout":  "ストリームタイムアウト、ネットワークを確認",
+    "errorPluginCrash":  "プラグイン異常、自動無効化",
+    "errorSrcMissing":  "ファイルが見つかりません、再スキャンしてください",
+    "errorEngineUnsupported":  "形式が未対応かファイル破損",
+    "errorHotkeyConflict":  "ショートカットが他の操作と競合",
+    "errorDBMigrate":  "データベースエラー、バックアップを復元してください"
 }

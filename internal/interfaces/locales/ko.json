@@ -122,5 +122,16 @@
     "settingsAbout":  "정보",
     "settingsMediaFolders":  "미디어 폴더",
     "settingsAddFolder":  "폴더 추가",
-    "settingsRemove":  "제거"
+    "settingsRemove":  "제거",
+    "errorIPTVDead":  "채널에 연결할 수 없음, 소스 전환 시도",
+    "errorEngineInit":  "재생 엔진 로드 실패 (libmpv-2.dll)",
+    "errorScanFolder":  "폴더를 읽을 수 없음, 권한 확인",
+    "errorNetHLS":  "HLS 스트림 파싱 실패",
+    "errorPluginFail":  "플러그인 실행 실패",
+    "errorNetTimeout":  "스트림 시간초과, 네트워크 확인",
+    "errorPluginCrash":  "플러그인 오류, 자동 비활성화",
+    "errorSrcMissing":  "파일 없음, 다시 스캔하세요",
+    "errorEngineUnsupported":  "형식 미지원 또는 파일 손상",
+    "errorHotkeyConflict":  "단축키가 다른 작업과 충돌",
+    "errorDBMigrate":  "데이터베이스 오류, 백업을 복구하세요"
 }

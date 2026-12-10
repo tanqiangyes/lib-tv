@@ -221,5 +221,16 @@
     "settingsAbout":  "About",
     "settingsMediaFolders":  "Media Folders",
     "settingsAddFolder":  "Add Folder",
-    "settingsRemove":  "Remove"
+    "settingsRemove":  "Remove",
+    "errorIPTVDead":  "Channel unreachable, try switching source",
+    "errorEngineInit":  "Failed to load playback engine (libmpv-2.dll)",
+    "errorScanFolder":  "Folder unreadable, check permissions",
+    "errorNetHLS":  "HLS stream parse failed",
+    "errorPluginFail":  "Plugin execution failed",
+    "errorNetTimeout":  "Stream timeout, check network",
+    "errorPluginCrash":  "Plugin crashed, auto-disabled",
+    "errorSrcMissing":  "File missing or moved, rescan library",
+    "errorEngineUnsupported":  "Format not supported or file corrupted",
+    "errorHotkeyConflict":  "Hotkey conflicts with another action",
+    "errorDBMigrate":  "Database error, try restoring backup"
 }

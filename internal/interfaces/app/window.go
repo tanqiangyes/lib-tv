@@ -6,6 +6,7 @@ import (
 	"github.com/lobehub/lobe-mygo/pkg/feedback"
 	"github.com/lobehub/lobe-mygo/pkg/theme"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/viewmodel"
 )
 
 // Root 是应用根视图：自定义标题栏 + 侧栏 + 内容卡片 + Toast 宿主。
@@ -35,6 +36,16 @@ func Root(c *ui.Context) {
 			contentCard(c)
 		})
 		feedback.ToastHost(c, feedback.ToastHostProps{})
+
+		// Toast 总线：每帧 Drain 待显示消息 → ToastHost（FR-27）
+		if bus := viewmodel.Bus(); bus != nil {
+			for _, msg := range bus.Drain() {
+				feedback.ShowToast(c, feedback.ToastProps{
+					Title: msg.Text,
+					Type:  msg.ToFeedbackType(),
+				})
+			}
+		}
 	})
 }
 
