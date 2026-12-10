@@ -113,5 +113,14 @@
     "playlistNew":  "新しいプレイリスト",
     "pluginsEmpty":  "プラグインがありません",
     "pluginsDisabled":  "無効",
-    "pluginsEnabled":  "有効"
+    "pluginsEnabled":  "有効",
+    "settingsDefaultSpeed":  "デフォルト速度",
+    "settingsResume":  "続きから再生",
+    "settingsPlayback":  "再生",
+    "settingsVersion":  "バージョン",
+    "settingsLicense":  "ライセンス",
+    "settingsAbout":  "バージョン情報",
+    "settingsMediaFolders":  "メディアフォルダ",
+    "settingsAddFolder":  "フォルダを追加",
+    "settingsRemove":  "削除"
 }

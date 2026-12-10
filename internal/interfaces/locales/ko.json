@@ -113,5 +113,14 @@
     "playlistNew":  "새 재생목록",
     "pluginsEmpty":  "플러그인 없음",
     "pluginsDisabled":  "비활성화됨",
-    "pluginsEnabled":  "활성화됨"
+    "pluginsEnabled":  "활성화됨",
+    "settingsDefaultSpeed":  "기본 배속",
+    "settingsResume":  "이어서 재생",
+    "settingsPlayback":  "재생",
+    "settingsVersion":  "버전",
+    "settingsLicense":  "라이선스",
+    "settingsAbout":  "정보",
+    "settingsMediaFolders":  "미디어 폴더",
+    "settingsAddFolder":  "폴더 추가",
+    "settingsRemove":  "제거"
 }

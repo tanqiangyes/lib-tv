@@ -1307,3 +1307,93 @@ func PluginsEnabled() string { return In(i18n.Locale()).PluginsEnabled() }
 func (msgs Messages) PluginsEnabled() string {
 	return Catalog.Format(msgs.locale, "pluginsEnabled", nil)
 }
+
+// SettingsDefaultSpeed says "Default Speed"
+// in the language the app shows.
+func SettingsDefaultSpeed() string { return In(i18n.Locale()).SettingsDefaultSpeed() }
+
+// SettingsDefaultSpeed says "Default Speed"
+// in the language of msgs.
+func (msgs Messages) SettingsDefaultSpeed() string {
+	return Catalog.Format(msgs.locale, "settingsDefaultSpeed", nil)
+}
+
+// SettingsResume says "Resume Playback"
+// in the language the app shows.
+func SettingsResume() string { return In(i18n.Locale()).SettingsResume() }
+
+// SettingsResume says "Resume Playback"
+// in the language of msgs.
+func (msgs Messages) SettingsResume() string {
+	return Catalog.Format(msgs.locale, "settingsResume", nil)
+}
+
+// SettingsPlayback says "Playback"
+// in the language the app shows.
+func SettingsPlayback() string { return In(i18n.Locale()).SettingsPlayback() }
+
+// SettingsPlayback says "Playback"
+// in the language of msgs.
+func (msgs Messages) SettingsPlayback() string {
+	return Catalog.Format(msgs.locale, "settingsPlayback", nil)
+}
+
+// SettingsVersion says "Version"
+// in the language the app shows.
+func SettingsVersion() string { return In(i18n.Locale()).SettingsVersion() }
+
+// SettingsVersion says "Version"
+// in the language of msgs.
+func (msgs Messages) SettingsVersion() string {
+	return Catalog.Format(msgs.locale, "settingsVersion", nil)
+}
+
+// SettingsLicense says "License"
+// in the language the app shows.
+func SettingsLicense() string { return In(i18n.Locale()).SettingsLicense() }
+
+// SettingsLicense says "License"
+// in the language of msgs.
+func (msgs Messages) SettingsLicense() string {
+	return Catalog.Format(msgs.locale, "settingsLicense", nil)
+}
+
+// SettingsAbout says "About"
+// in the language the app shows.
+func SettingsAbout() string { return In(i18n.Locale()).SettingsAbout() }
+
+// SettingsAbout says "About"
+// in the language of msgs.
+func (msgs Messages) SettingsAbout() string {
+	return Catalog.Format(msgs.locale, "settingsAbout", nil)
+}
+
+// SettingsMediaFolders says "Media Folders"
+// in the language the app shows.
+func SettingsMediaFolders() string { return In(i18n.Locale()).SettingsMediaFolders() }
+
+// SettingsMediaFolders says "Media Folders"
+// in the language of msgs.
+func (msgs Messages) SettingsMediaFolders() string {
+	return Catalog.Format(msgs.locale, "settingsMediaFolders", nil)
+}
+
+// SettingsAddFolder says "Add Folder"
+// in the language the app shows.
+func SettingsAddFolder() string { return In(i18n.Locale()).SettingsAddFolder() }
+
+// SettingsAddFolder says "Add Folder"
+// in the language of msgs.
+func (msgs Messages) SettingsAddFolder() string {
+	return Catalog.Format(msgs.locale, "settingsAddFolder", nil)
+}
+
+// SettingsRemove says "Remove"
+// in the language the app shows.
+func SettingsRemove() string { return In(i18n.Locale()).SettingsRemove() }
+
+// SettingsRemove says "Remove"
+// in the language of msgs.
+func (msgs Messages) SettingsRemove() string {
+	return Catalog.Format(msgs.locale, "settingsRemove", nil)
+}

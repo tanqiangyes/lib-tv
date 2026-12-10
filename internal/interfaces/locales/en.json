@@ -212,5 +212,14 @@
     "playlistNew":  "New Playlist",
     "pluginsEmpty":  "No plugins",
     "pluginsDisabled":  "Disabled",
-    "pluginsEnabled":  "Enabled"
+    "pluginsEnabled":  "Enabled",
+    "settingsDefaultSpeed":  "Default Speed",
+    "settingsResume":  "Resume Playback",
+    "settingsPlayback":  "Playback",
+    "settingsVersion":  "Version",
+    "settingsLicense":  "License",
+    "settingsAbout":  "About",
+    "settingsMediaFolders":  "Media Folders",
+    "settingsAddFolder":  "Add Folder",
+    "settingsRemove":  "Remove"
 }

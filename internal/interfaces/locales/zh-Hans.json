@@ -113,5 +113,14 @@
     "playlistNew":  "新建播放列表",
     "pluginsEmpty":  "暂无插件",
     "pluginsDisabled":  "已禁用",
-    "pluginsEnabled":  "已启用"
+    "pluginsEnabled":  "已启用",
+    "settingsDefaultSpeed":  "默认倍速",
+    "settingsResume":  "续播提示",
+    "settingsPlayback":  "播放",
+    "settingsVersion":  "版本",
+    "settingsLicense":  "许可证",
+    "settingsAbout":  "关于",
+    "settingsMediaFolders":  "媒体库目录",
+    "settingsAddFolder":  "添加目录",
+    "settingsRemove":  "移除"
 }
