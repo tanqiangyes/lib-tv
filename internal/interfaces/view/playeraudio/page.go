@@ -43,6 +43,9 @@ type Page struct {
 
 	// 均衡器
 	eqPanel *EqualizerPanel
+
+	// 迷你模式
+	miniWindow *MiniWindow
 }
 
 // NewPage 构造音频播放页：订阅播放事件，倍速取设置默认值。
@@ -60,6 +63,9 @@ func NewPage(svc *service.PlaybackService, settingsSvc *service.SettingsService)
 			_ = svc.Seek(context.Background(), t)
 		}),
 		eqPanel: NewEqualizerPanel(svc),
+		miniWindow: NewMiniWindow(svc, func() {
+			// 还原：无操作（完整模式始终存在）
+		}),
 	}
 }
 
@@ -118,6 +124,12 @@ func (p *Page) renderControls(c *ui.Context, m locales.Messages, tk *theme.Token
 		})
 		// 均衡器（FR-17）
 		p.eqPanel.View(c)
+		// 迷你模式（FR-30）
+		if action.ActionIcon(c, lucide.Minimize2(), action.ActionIconProps{
+			Size: theme.Small, Title: "迷你模式",
+		}).Clicked() {
+			p.miniWindow.Show()
+		}
 	})
 }
 
