@@ -19,7 +19,7 @@ const (
 )
 
 // navRoutes 是侧栏展示顺序。
-var navRoutes = []string{routeLibrary, routeIPTV, routePlaylist, routeHistory, routePlugins, routeSettings}
+var navRoutes = []string{routeLibrary, routePlayerAudio, routeIPTV, routePlaylist, routeHistory, routePlugins, routeSettings}
 
 // text 便于路由标题从 catalog 取词（跟随应用语言即时切换）。
 type text func(m locales.Messages) string

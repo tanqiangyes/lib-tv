@@ -4,9 +4,13 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"os"
+	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 
+	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 	"github.com/lobehub/lobe-mygo/pkg/action"
 	"github.com/lobehub/lobe-mygo/pkg/choice"
@@ -14,6 +18,7 @@ import (
 	"github.com/lobehub/lobe-mygo/pkg/lucide"
 	"github.com/lobehub/lobe-mygo/pkg/theme"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
+	"github.com/tanqiangyes/lib-tv/internal/domain/media"
 	"github.com/tanqiangyes/lib-tv/internal/domain/playback"
 	"github.com/tanqiangyes/lib-tv/internal/domain/settings"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
@@ -46,6 +51,10 @@ type Page struct {
 
 	// 迷你模式
 	miniWindow *MiniWindow
+
+	// 打开音乐入口
+	opening    bool
+	playedOnce bool
 }
 
 // NewPage 构造音频播放页：订阅播放事件，倍速取设置默认值。
@@ -69,6 +78,94 @@ func NewPage(svc *service.PlaybackService, settingsSvc *service.SettingsService)
 	}
 }
 
+// hasOpened 是否已经播放过音乐（决定是否显示打开入口）。
+func (p *Page) hasOpened() bool {
+	return p.playedOnce || len(p.svc.Subtitles()) > 0
+}
+
+// OpenFile 异步打开音乐文件对话框并播放（单文件）。
+func (p *Page) OpenFile() {
+	if p.opening {
+		return
+	}
+	p.opening = true
+	go func() {
+		defer func() { p.opening = false }()
+		paths, err := mygo.Dialog.Open(mygo.OpenDialogOptions{
+			Title:    locales.In(mygo.App.Locale()).PlayerOpenFile(),
+			Filters:  []mygo.FileFilter{{Name: "Audio", Extensions: []string{"mp3", "flac", "wav", "aac", "ogg", "ape", "m4a"}}},
+			Multiple: false,
+		})
+		if err != nil || len(paths) == 0 {
+			return
+		}
+		p.playFile(paths[0])
+	}()
+}
+
+// OpenFolder 异步打开音乐文件夹（FR-5 快速入口）：
+// 选择目录 → 扫描音频文件 → 整目录入队 → 自动播放第一首。
+func (p *Page) OpenFolder() {
+	if p.opening {
+		return
+	}
+	p.opening = true
+	go func() {
+		defer func() { p.opening = false }()
+		paths, err := mygo.Dialog.Open(mygo.OpenDialogOptions{
+			Title:     "选择音乐文件夹",
+			Directory: true,
+		})
+		if err != nil || len(paths) == 0 {
+			return
+		}
+		p.playFolder(paths[0])
+	}()
+}
+
+// playFile 播放单个音频文件。
+func (p *Page) playFile(path string) {
+	title := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+	track := playback.Track{
+		Source: media.Source{URL: path, Kind: media.KindAudio},
+		Title:  title,
+	}
+	_ = p.svc.PlayTrack(context.Background(), track)
+	p.title = title
+	p.playedOnce = true
+}
+
+// playFolder 扫描目录中的音频文件并入队播放。
+func (p *Page) playFolder(dir string) {
+	var tracks []playback.Track
+	_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return nil
+		}
+		ext := strings.ToLower(filepath.Ext(path))
+		for _, v := range media.AudioExts {
+			if ext == v {
+				title := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+				tracks = append(tracks, playback.Track{
+					Source: media.Source{URL: path, Kind: media.KindAudio},
+					Title:  title,
+				})
+				break
+			}
+		}
+		return nil
+	})
+	if len(tracks) == 0 {
+		return
+	}
+	// 整目录入队，自动播放第一首（队列模式默认顺序播放）
+	_ = p.svc.PlayQueue(context.Background(), tracks, 0)
+	if len(tracks) > 0 {
+		p.title = tracks[0].Title
+	}
+	p.playedOnce = true
+}
+
 // View 渲染页面：大封面 + 控制条 + 歌词区。
 func (p *Page) View(c *ui.Context) {
 	tk := theme.TokensOf(c)
@@ -77,11 +174,30 @@ func (p *Page) View(c *ui.Context) {
 	// 大封面（简化：占位）
 	ui.Box(c).Size(300, 300).Radius(8).Background(tk.FillTertiary)
 
+	// 标题
+	title := p.title
+	if title == "" {
+		title = m.PlayerAudioTitle()
+	}
+	ui.Text(c, title).FontSize(18).FontWeight(600)
+
 	// 控制条
 	p.renderControls(c, m, tk)
 
 	// 歌词区
 	p.lyricsView.View(c)
+
+	// 打开音乐入口（首次使用引导）
+	if !p.hasOpened() {
+		ui.Row(c).Gap(8).Children(func() {
+			if action.Button(c, "打开音乐文件夹", action.ButtonProps{Variant: action.Primary}).Clicked() {
+				p.OpenFolder()
+			}
+			if action.Button(c, "打开音乐文件", action.ButtonProps{}).Clicked() {
+				p.OpenFile()
+			}
+		})
+	}
 }
 
 // renderControls 渲染控制条。
