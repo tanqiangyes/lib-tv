@@ -24,8 +24,6 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/app"
 )
 
-var pluginManager = service.NewPluginManager()
-
 func main() {
 	// 存储底座：用户数据目录/LibTV/libtv.db（WAL，SPEC §3.3）
 	base, err := os.UserConfigDir()
@@ -69,7 +67,9 @@ func main() {
 	app.Init(app.Deps{Settings: settingsSvc, Playback: playbackSvc, Library: libSvc})
 
 	// 注册内置插件（FR-24）
-	pluginManager.Register(sample.New())
+	if err := app.RegisterPlugin(sample.New()); err != nil {
+		log.Fatalf("register sample plugin: %v", err)
+	}
 
 	mygo.App.WhenReady(func() {
 		// 语言设置非 follow 时，启动即应用（FR-25）

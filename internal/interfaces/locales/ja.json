@@ -110,5 +110,8 @@
     "playlistPlay":  "再生",
     "playlistAddTo":  "プレイリストに追加",
     "playlistEmpty":  "プレイリストがありません",
-    "playlistNew":  "新しいプレイリスト"
+    "playlistNew":  "新しいプレイリスト",
+    "pluginsEmpty":  "プラグインがありません",
+    "pluginsDisabled":  "無効",
+    "pluginsEnabled":  "有効"
 }

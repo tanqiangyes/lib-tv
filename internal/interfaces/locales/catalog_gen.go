@@ -1277,3 +1277,33 @@ func PlaylistNew() string { return In(i18n.Locale()).PlaylistNew() }
 func (msgs Messages) PlaylistNew() string {
 	return Catalog.Format(msgs.locale, "playlistNew", nil)
 }
+
+// PluginsEmpty says "No plugins"
+// in the language the app shows.
+func PluginsEmpty() string { return In(i18n.Locale()).PluginsEmpty() }
+
+// PluginsEmpty says "No plugins"
+// in the language of msgs.
+func (msgs Messages) PluginsEmpty() string {
+	return Catalog.Format(msgs.locale, "pluginsEmpty", nil)
+}
+
+// PluginsDisabled says "Disabled"
+// in the language the app shows.
+func PluginsDisabled() string { return In(i18n.Locale()).PluginsDisabled() }
+
+// PluginsDisabled says "Disabled"
+// in the language of msgs.
+func (msgs Messages) PluginsDisabled() string {
+	return Catalog.Format(msgs.locale, "pluginsDisabled", nil)
+}
+
+// PluginsEnabled says "Enabled"
+// in the language the app shows.
+func PluginsEnabled() string { return In(i18n.Locale()).PluginsEnabled() }
+
+// PluginsEnabled says "Enabled"
+// in the language of msgs.
+func (msgs Messages) PluginsEnabled() string {
+	return Catalog.Format(msgs.locale, "pluginsEnabled", nil)
+}

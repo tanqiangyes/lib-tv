@@ -3,6 +3,7 @@ package app
 import (
 	"github.com/egoist/mygo"
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
+	"github.com/tanqiangyes/lib-tv/internal/domain/plugin"
 	"github.com/tanqiangyes/lib-tv/internal/infrastructure/iptv/m3u"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/history"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/iptv"
@@ -10,6 +11,7 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playeraudio"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playervideo"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playlist"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/plugins"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/settings"
 )
 
@@ -30,6 +32,8 @@ var (
 	iptvPage     *iptv.Page
 	browsePage   *iptv.BrowsePage
 	playlistPage *playlist.Page
+	pluginsPage  *plugins.Page
+	pluginMgr    *service.PluginManager
 )
 
 // Init 由组合根在窗口创建前调用：保存依赖并构造依赖型页面。
@@ -48,6 +52,13 @@ func Init(d Deps) {
 	browsePage = iptv.NewBrowsePage(iptvSvc)
 	playlistSvc := service.NewPlaylistService(d.Library.Repo())
 	playlistPage = playlist.NewPage(d.Playback, playlistSvc)
+	pluginMgr = service.NewPluginManager()
+	pluginsPage = plugins.NewPage(pluginMgr)
+}
+
+// RegisterPlugin 注册插件到 PluginManager。
+func RegisterPlugin(p plugin.Plugin) error {
+	return pluginMgr.Register(p)
 }
 
 // SetWindow 注入主窗口（WhenReady 创建窗口后由组合根调用）。

@@ -209,5 +209,8 @@
     "playlistPlay":  "Play",
     "playlistAddTo":  "Add to Playlist",
     "playlistEmpty":  "No playlists",
-    "playlistNew":  "New Playlist"
+    "playlistNew":  "New Playlist",
+    "pluginsEmpty":  "No plugins",
+    "pluginsDisabled":  "Disabled",
+    "pluginsEnabled":  "Enabled"
 }

@@ -49,7 +49,10 @@ var routes = map[string]route{
 		title: func(m locales.Messages) string { return m.NavHistory() }, icon: lucide.History,
 		view: func(c *ui.Context) { historyPage.View(c) },
 	},
-	routePlugins: {title: func(m locales.Messages) string { return m.NavPlugins() }, icon: lucide.Puzzle},
+	routePlugins: {
+		title: func(m locales.Messages) string { return m.NavPlugins() }, icon: lucide.Puzzle,
+		view: func(c *ui.Context) { pluginsPage.View(c) },
+	},
 	routeSettings: {
 		title: func(m locales.Messages) string { return m.NavSettings() }, icon: lucide.Settings,
 		view: func(c *ui.Context) { settingsPage.View(c) },
