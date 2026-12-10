@@ -32,6 +32,8 @@ type LibraryRepository interface {
 	ChannelGroups(ctx context.Context) ([]ChannelGroup, error)
 	Channels(ctx context.Context, groupID int64) ([]Channel, error)
 	SearchChannels(ctx context.Context, keyword string) ([]Channel, error)
+	ToggleFavorite(ctx context.Context, chID int64) (bool, error)
+	FavoriteChannels(ctx context.Context) ([]Channel, error)
 }
 
 // SearchQuery 搜索查询参数。

@@ -100,5 +100,8 @@
     "iptvAll":  "모든 그룹",
     "iptvNoChannels":  "채널이 없습니다",
     "iptvFavorite":  "즐겨찾기",
-    "iptvSearch":  "채널 검색..."
+    "iptvSearch":  "채널 검색...",
+    "iptvStar":  "별표",
+    "iptvSwitchSource":  "소스 전환",
+    "iptvNoAltSource":  "대체 소스 없음"
 }

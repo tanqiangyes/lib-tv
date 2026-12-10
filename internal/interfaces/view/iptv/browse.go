@@ -142,9 +142,26 @@ func (p *BrowsePage) renderChannelCard(c *ui.Context, idx int, ch media.Channel,
 			ui.Text(c, ch.URL).FontSize(12).TextColor(tk.TextSecondary).MaxLines(1)
 		})
 
+		// 收藏按钮（星标）
+		starIcon := lucide.Star()
+		starTip := m.IptvStar()
+		if ch.IsFavorite {
+			starTip = "取消" + starTip
+		}
+		if action.ActionIcon(c, starIcon, action.ActionIconProps{Size: theme.Small, Title: starTip}).Clicked() {
+			p.toggleFavorite(ch)
+		}
+
 		// 播放按钮
 		if action.Button(c, "播放", action.ButtonProps{Variant: action.Filled, Size: theme.Small}).Clicked() {
 			p.play(ch)
+		}
+
+		// 换源按钮（有备用地址时显示）
+		if len(ch.AltURLs) > 0 {
+			if action.Button(c, m.IptvSwitchSource(), action.ButtonProps{Size: theme.Small}).Clicked() {
+				p.switchSource(ch)
+			}
 		}
 	})
 
@@ -182,4 +199,14 @@ func (p *BrowsePage) importFile(c *ui.Context) {
 // play 播放频道。
 func (p *BrowsePage) play(ch media.Channel) {
 	_ = p.iptvSvc.Play(context.Background(), ch)
+}
+
+// toggleFavorite 切换频道收藏。
+func (p *BrowsePage) toggleFavorite(ch media.Channel) {
+	_, _ = p.iptvSvc.ToggleFavorite(context.Background(), ch.ID)
+}
+
+// switchSource 换源（轮换备用地址）。
+func (p *BrowsePage) switchSource(ch media.Channel) {
+	_ = p.iptvSvc.SwitchSource(context.Background(), ch)
 }

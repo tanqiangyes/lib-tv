@@ -1177,3 +1177,33 @@ func IptvSearch() string { return In(i18n.Locale()).IptvSearch() }
 func (msgs Messages) IptvSearch() string {
 	return Catalog.Format(msgs.locale, "iptvSearch", nil)
 }
+
+// IptvStar says "Star"
+// in the language the app shows.
+func IptvStar() string { return In(i18n.Locale()).IptvStar() }
+
+// IptvStar says "Star"
+// in the language of msgs.
+func (msgs Messages) IptvStar() string {
+	return Catalog.Format(msgs.locale, "iptvStar", nil)
+}
+
+// IptvSwitchSource says "Switch Source"
+// in the language the app shows.
+func IptvSwitchSource() string { return In(i18n.Locale()).IptvSwitchSource() }
+
+// IptvSwitchSource says "Switch Source"
+// in the language of msgs.
+func (msgs Messages) IptvSwitchSource() string {
+	return Catalog.Format(msgs.locale, "iptvSwitchSource", nil)
+}
+
+// IptvNoAltSource says "No alternative source"
+// in the language the app shows.
+func IptvNoAltSource() string { return In(i18n.Locale()).IptvNoAltSource() }
+
+// IptvNoAltSource says "No alternative source"
+// in the language of msgs.
+func (msgs Messages) IptvNoAltSource() string {
+	return Catalog.Format(msgs.locale, "iptvNoAltSource", nil)
+}

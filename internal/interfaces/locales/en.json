@@ -199,5 +199,8 @@
     "iptvAll":  "All Groups",
     "iptvNoChannels":  "No channels",
     "iptvFavorite":  "Favorite",
-    "iptvSearch":  "Search channels..."
+    "iptvSearch":  "Search channels...",
+    "iptvStar":  "Star",
+    "iptvSwitchSource":  "Switch Source",
+    "iptvNoAltSource":  "No alternative source"
 }

@@ -526,6 +526,35 @@ func (r *LibraryRepository) SearchChannels(ctx context.Context, keyword string) 
 	return scanChannels(rows)
 }
 
+// ToggleFavorite 切换频道收藏状态，返回新状态。
+func (r *LibraryRepository) ToggleFavorite(ctx context.Context, chID int64) (bool, error) {
+	var newFavorite bool
+	err := r.db.QueryRowContext(ctx, `
+		UPDATE channels SET is_favorite = CASE WHEN is_favorite = 1 THEN 0 ELSE 1 END
+		WHERE id = ?
+		RETURNING is_favorite
+	`, chID).Scan(&newFavorite)
+	if err != nil {
+		return false, fmt.Errorf("toggle favorite %d: %w", chID, err)
+	}
+	return newFavorite, nil
+}
+
+// FavoriteChannels 查询收藏的频道。
+func (r *LibraryRepository) FavoriteChannels(ctx context.Context) ([]media.Channel, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT id, group_id, name, url, alt_urls, logo_url, is_favorite, source_id, created_at
+		FROM channels
+		WHERE is_favorite = 1
+		ORDER BY name
+	`)
+	if err != nil {
+		return nil, fmt.Errorf("query favorite channels: %w", err)
+	}
+	defer rows.Close()
+	return scanChannels(rows)
+}
+
 // scanChannels 扫描频道列表。
 func scanChannels(rows *sql.Rows) ([]media.Channel, error) {
 	items := []media.Channel{}

@@ -100,5 +100,8 @@
     "iptvAll":  "全部分组",
     "iptvNoChannels":  "暂无频道",
     "iptvFavorite":  "收藏",
-    "iptvSearch":  "搜索频道..."
+    "iptvSearch":  "搜索频道...",
+    "iptvStar":  "星标",
+    "iptvSwitchSource":  "换源",
+    "iptvNoAltSource":  "无备用源"
 }

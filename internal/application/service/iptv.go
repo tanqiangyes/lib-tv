@@ -122,3 +122,44 @@ func (s *IPTVService) Prev(ctx context.Context) error {
 func (s *IPTVService) Current() int {
 	return s.current
 }
+
+// ToggleFavorite 切换频道收藏状态（FR-4）。
+func (s *IPTVService) ToggleFavorite(ctx context.Context, chID int64) (bool, error) {
+	return s.repo.ToggleFavorite(ctx, chID)
+}
+
+// Favorites 查询收藏的频道（FR-4）。
+func (s *IPTVService) Favorites(ctx context.Context) ([]media.Channel, error) {
+	return s.repo.FavoriteChannels(ctx)
+}
+
+// SwitchSource 换源：轮换备用地址（FR-4，E-IPTV-010）。
+func (s *IPTVService) SwitchSource(ctx context.Context, ch media.Channel) error {
+	if len(ch.AltURLs) == 0 {
+		return fmt.Errorf("no alternative sources for channel %q", ch.Name)
+	}
+
+	// 轮换备用地址
+	var nextURL string
+	for _, altURL := range ch.AltURLs {
+		if altURL != ch.URL {
+			nextURL = altURL
+			break
+		}
+	}
+	if nextURL == "" {
+		// 所有地址都已尝试过，回到主源
+		nextURL = ch.AltURLs[0]
+	}
+
+	// 更新频道地址
+	ch.URL = nextURL
+	track := playback.Track{
+		Source: media.Source{
+			URL:  ch.URL,
+			Kind: media.KindStream,
+		},
+		Title: ch.Name,
+	}
+	return s.playSvc.PlayTrack(ctx, track)
+}
