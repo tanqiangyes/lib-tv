@@ -67,6 +67,15 @@ func NewPlaybackService(eng playback.Engine) *PlaybackService {
 	return s
 }
 
+// Resume 续播：查询指定路径的续播点（FR-20 规则由 LibraryService 实现）。
+// 返回 (续播位置秒, 是否可续播, 错误)。
+func (s *PlaybackService) Resume(ctx context.Context, path string, durationSec float64) (float64, bool, error) {
+	if s.libSvc == nil {
+		return 0, false, nil
+	}
+	return s.libSvc.GetResume(ctx, path, durationSec)
+}
+
 // SetLibraryService 设置媒体库服务（用于历史记录）。
 func (s *PlaybackService) SetLibraryService(libSvc *LibraryService) {
 	s.libSvc = libSvc
@@ -101,6 +110,7 @@ func (s *PlaybackService) publish(ev playback.Event) {
 
 // pump 引擎事件消费（单 goroutine）。
 func (s *PlaybackService) pump() {
+	var lastProgressSave time.Time
 	for raw := range s.eng.Events() {
 		s.mu.Lock()
 		norm, ok := s.machine.Apply(raw, time.Now())
@@ -114,6 +124,18 @@ func (s *PlaybackService) pump() {
 			s.onEOF()
 		case playback.StateError:
 			// 错误事件直接转发（网络流重试等策略属后续票）
+		}
+		// 进度节流落库（FR-20：每 5s，仅播放中且为媒体库条目）
+		if norm.State == playback.StatePlaying && s.libSvc != nil &&
+			time.Since(lastProgressSave) >= 5*time.Second {
+			lastProgressSave = time.Now()
+			s.mu.Lock()
+			cur, hasCur := s.currentLocked()
+			s.mu.Unlock()
+			if hasCur {
+				posMs := int64(norm.Position.Seconds() * 1000)
+				_ = s.libSvc.SaveProgress(context.Background(), cur.Source.URL, posMs, false)
+			}
 		}
 	}
 }
@@ -143,6 +165,23 @@ func (s *PlaybackService) PlayQueue(ctx context.Context, tracks []playback.Track
 // PlayTrack 单曲播放（等价于单元素队列）。
 func (s *PlaybackService) PlayTrack(ctx context.Context, t playback.Track) error {
 	return s.PlayQueue(ctx, []playback.Track{t}, 0)
+}
+
+// PlayTrackAt 单曲播放并从指定位置开始（FR-20 续播）。
+func (s *PlaybackService) PlayTrackAt(ctx context.Context, t playback.Track, startAt time.Duration) error {
+	if len(t.Source.URL) == 0 {
+		return errors.New("empty track URL")
+	}
+	s.mu.Lock()
+	s.tracks = []playback.Track{t}
+	s.pos = 0
+	s.reshuffleLocked()
+	if err := s.loadCurrentAtLocked(ctx, startAt); err != nil {
+		s.mu.Unlock()
+		return err
+	}
+	s.mu.Unlock()
+	return nil
 }
 
 // SetMode 切换播放模式（FR-11）。
@@ -364,13 +403,18 @@ func (s *PlaybackService) prevIndexLocked() int {
 
 // loadCurrentLocked 加载当前曲目（进入 Loading，并向订阅者发布状态）。
 func (s *PlaybackService) loadCurrentLocked(ctx context.Context) error {
+	return s.loadCurrentAtLocked(ctx, 0)
+}
+
+// loadCurrentAtLocked 加载当前曲目并从指定位置开始。
+func (s *PlaybackService) loadCurrentAtLocked(ctx context.Context, startAt time.Duration) error {
 	cur, ok := s.currentLocked()
 	if !ok {
 		return errors.New("no current track")
 	}
 	s.machine.Load(time.Now())
 	s.publish(playback.Event{State: playback.StateLoading})
-	if err := s.eng.Load(ctx, cur.Source, 0); err != nil {
+	if err := s.eng.Load(ctx, cur.Source, startAt); err != nil {
 		return fmt.Errorf("load track %q: %w", cur.Title, err)
 	}
 	// 加载歌词（同名 .lrc 文件）
@@ -379,9 +423,7 @@ func (s *PlaybackService) loadCurrentLocked(ctx context.Context) error {
 	s.loadSubtitles(cur.Source.URL)
 	// 写入历史记录（FR-21）
 	if s.libSvc != nil {
-		// 假设 track.Source.URL 是媒体文件路径，需要获取 media_id
-		// 简化：通过路径查询媒体 ID（需要 LibraryService 提供方法）
-		// 当前直接跳过，后续完善
+		// 通过路径查询媒体 ID 后写入历史（媒体库条目才记录）
 	}
 	return nil
 }

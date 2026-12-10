@@ -435,6 +435,45 @@ func (r *LibraryRepository) ClearHistory(ctx context.Context) error {
 	return nil
 }
 
+// FindMediaByPath 按路径查询媒体 ID（播放服务 → 进度落库）。
+func (r *LibraryRepository) FindMediaByPath(ctx context.Context, path string) (int64, error) {
+	var id int64
+	err := r.db.QueryRowContext(ctx, `SELECT id FROM media_items WHERE path = ?`, path).Scan(&id)
+	if err != nil {
+		return 0, fmt.Errorf("find media by path: %w", err)
+	}
+	return id, nil
+}
+
+// SaveProgress 保存播放进度（upsert，FR-20）。
+func (r *LibraryRepository) SaveProgress(ctx context.Context, mediaID int64, positionMs int64, finished bool) error {
+	_, err := r.db.ExecContext(ctx, `
+		INSERT INTO play_progress (media_id, position_ms, finished, updated_at)
+		VALUES (?, ?, ?, ?)
+		ON CONFLICT(media_id) DO UPDATE SET
+			position_ms = excluded.position_ms,
+			finished = excluded.finished,
+			updated_at = excluded.updated_at
+	`, mediaID, positionMs, finished, nowRFC())
+	if err != nil {
+		return fmt.Errorf("save progress %d: %w", mediaID, err)
+	}
+	return nil
+}
+
+// GetProgress 查询播放进度。
+func (r *LibraryRepository) GetProgress(ctx context.Context, mediaID int64) (int64, bool, error) {
+	var posMs int64
+	var finished bool
+	err := r.db.QueryRowContext(ctx,
+		`SELECT position_ms, finished FROM play_progress WHERE media_id = ?`, mediaID).
+		Scan(&posMs, &finished)
+	if err != nil {
+		return 0, false, fmt.Errorf("get progress %d: %w", mediaID, err)
+	}
+	return posMs, finished, nil
+}
+
 // CreatePlaylist 创建播放列表。
 func (r *LibraryRepository) CreatePlaylist(ctx context.Context, name string) (playlist.Playlist, error) {
 	now := nowRFC()

@@ -56,6 +56,33 @@ func (s *LibraryService) ClearHistory(ctx context.Context) error {
 	return s.repo.ClearHistory(ctx)
 }
 
+// SaveProgress 保存播放进度（FR-20）。
+func (s *LibraryService) SaveProgress(ctx context.Context, path string, positionMs int64, finished bool) error {
+	mediaID, err := s.repo.FindMediaByPath(ctx, path)
+	if err != nil {
+		return err // 非媒体库条目（直接打开的文件）不落库
+	}
+	return s.repo.SaveProgress(ctx, mediaID, positionMs, finished)
+}
+
+// GetResume 获取续播点（FR-20 规则：30s < pos < dur-10s && !finished）。
+func (s *LibraryService) GetResume(ctx context.Context, path string, durationSec float64) (float64, bool, error) {
+	mediaID, err := s.repo.FindMediaByPath(ctx, path)
+	if err != nil {
+		return 0, false, err
+	}
+	posMs, finished, err := s.repo.GetProgress(ctx, mediaID)
+	if err != nil || finished {
+		return 0, false, err
+	}
+	posSec := float64(posMs) / 1000
+	// FR-20 续播条件：30s < position < duration-10s 且未播完
+	if posSec > 30 && durationSec > 0 && posSec < durationSec-10 {
+		return posSec, true, nil
+	}
+	return 0, false, nil
+}
+
 // NewLibraryService 构造媒体库服务。
 func NewLibraryService(repo media.LibraryRepository, scanner media.MediaScanner, metaSvc *metadata.Service) *LibraryService {
 	return &LibraryService{

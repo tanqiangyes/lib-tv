@@ -30,6 +30,11 @@ type LibraryRepository interface {
 	History(ctx context.Context, limit int) ([]MediaItem, error)
 	ClearHistory(ctx context.Context) error
 
+	// 播放进度（FR-20）
+	FindMediaByPath(ctx context.Context, path string) (int64, error)
+	SaveProgress(ctx context.Context, mediaID int64, positionMs int64, finished bool) error
+	GetProgress(ctx context.Context, mediaID int64) (positionMs int64, finished bool, err error)
+
 	// IPTV
 	AddChannelGroup(ctx context.Context, name string) (int64, error)
 	AddChannel(ctx context.Context, ch Channel) error
