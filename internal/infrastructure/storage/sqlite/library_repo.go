@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/tanqiangyes/lib-tv/internal/domain/media"
+	"github.com/tanqiangyes/lib-tv/internal/domain/playlist"
 )
 
 // LibraryRepository 实现 media.LibraryRepository（FR-5，SPEC §5.1）。
@@ -430,6 +431,110 @@ func (r *LibraryRepository) ClearHistory(ctx context.Context) error {
 	_, err := r.db.ExecContext(ctx, `DELETE FROM play_history`)
 	if err != nil {
 		return fmt.Errorf("clear history: %w", err)
+	}
+	return nil
+}
+
+// CreatePlaylist 创建播放列表。
+func (r *LibraryRepository) CreatePlaylist(ctx context.Context, name string) (playlist.Playlist, error) {
+	now := nowRFC()
+	res, err := r.db.ExecContext(ctx,
+		`INSERT INTO playlists (name, created_at, updated_at) VALUES (?, ?, ?)`, name, now, now)
+	if err != nil {
+		return playlist.Playlist{}, fmt.Errorf("create playlist: %w", err)
+	}
+	id, err := res.LastInsertId()
+	if err != nil {
+		return playlist.Playlist{}, fmt.Errorf("get playlist id: %w", err)
+	}
+	return playlist.Playlist{ID: id, Name: name, CreatedAt: time.Now(), UpdatedAt: time.Now()}, nil
+}
+
+// RenamePlaylist 重命名播放列表。
+func (r *LibraryRepository) RenamePlaylist(ctx context.Context, id int64, name string) error {
+	_, err := r.db.ExecContext(ctx,
+		`UPDATE playlists SET name = ?, updated_at = ? WHERE id = ?`, name, nowRFC(), id)
+	if err != nil {
+		return fmt.Errorf("rename playlist %d: %w", id, err)
+	}
+	return nil
+}
+
+// DeletePlaylist 删除播放列表（级联清理条目）。
+func (r *LibraryRepository) DeletePlaylist(ctx context.Context, id int64) error {
+	if _, err := r.db.ExecContext(ctx, `DELETE FROM playlists WHERE id = ?`, id); err != nil {
+		return fmt.Errorf("delete playlist %d: %w", id, err)
+	}
+	return nil
+}
+
+// PlaylistItems 查询播放列表条目（按 position 排序）。
+func (r *LibraryRepository) PlaylistItems(ctx context.Context, playlistID int64) ([]playlist.Item, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT playlist_id, media_id, position FROM playlist_items
+		WHERE playlist_id = ? ORDER BY position
+	`, playlistID)
+	if err != nil {
+		return nil, fmt.Errorf("query playlist items: %w", err)
+	}
+	defer rows.Close()
+	out := []playlist.Item{}
+	for rows.Next() {
+		var item playlist.Item
+		if err := rows.Scan(&item.PlaylistID, &item.MediaID, &item.Position); err != nil {
+			return nil, fmt.Errorf("scan playlist item: %w", err)
+		}
+		out = append(out, item)
+	}
+	return out, rows.Err()
+}
+
+// AddPlaylistItem 添加播放列表条目。
+func (r *LibraryRepository) AddPlaylistItem(ctx context.Context, playlistID, mediaID int64) error {
+	// 计算下一个 position
+	var maxPos int64
+	err := r.db.QueryRowContext(ctx,
+		`SELECT COALESCE(MAX(position), -1) FROM playlist_items WHERE playlist_id = ?`, playlistID).
+		Scan(&maxPos)
+	if err != nil {
+		return fmt.Errorf("get max position: %w", err)
+	}
+	_, err = r.db.ExecContext(ctx,
+		`INSERT OR REPLACE INTO playlist_items (playlist_id, media_id, position) VALUES (?, ?, ?)`,
+		playlistID, mediaID, maxPos+1)
+	if err != nil {
+		return fmt.Errorf("add playlist item: %w", err)
+	}
+	return nil
+}
+
+// RemovePlaylistItem 移除播放列表条目。
+func (r *LibraryRepository) RemovePlaylistItem(ctx context.Context, playlistID, mediaID int64) error {
+	_, err := r.db.ExecContext(ctx,
+		`DELETE FROM playlist_items WHERE playlist_id = ? AND media_id = ?`,
+		playlistID, mediaID)
+	if err != nil {
+		return fmt.Errorf("remove playlist item: %w", err)
+	}
+	return nil
+}
+
+// ReorderPlaylist 重排播放列表条目（orderedMediaIDs 为新顺序）。
+func (r *LibraryRepository) ReorderPlaylist(ctx context.Context, playlistID int64, orderedMediaIDs []int64) error {
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("begin tx: %w", err)
+	}
+	for i, mediaID := range orderedMediaIDs {
+		if _, err := tx.ExecContext(ctx,
+			`UPDATE playlist_items SET position = ? WHERE playlist_id = ? AND media_id = ?`,
+			i, playlistID, mediaID); err != nil {
+			_ = tx.Rollback()
+			return fmt.Errorf("reorder item %d: %w", mediaID, err)
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		return fmt.Errorf("commit reorder: %w", err)
 	}
 	return nil
 }

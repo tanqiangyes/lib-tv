@@ -1,6 +1,10 @@
 package media
 
-import "context"
+import (
+	"context"
+
+	"github.com/tanqiangyes/lib-tv/internal/domain/playlist"
+)
 
 // LibraryRepository 是媒体库仓储端口（infrastructure/storage/sqlite 实现）。
 type LibraryRepository interface {
@@ -34,6 +38,15 @@ type LibraryRepository interface {
 	SearchChannels(ctx context.Context, keyword string) ([]Channel, error)
 	ToggleFavorite(ctx context.Context, chID int64) (bool, error)
 	FavoriteChannels(ctx context.Context) ([]Channel, error)
+
+	// 播放列表
+	CreatePlaylist(ctx context.Context, name string) (playlist.Playlist, error)
+	RenamePlaylist(ctx context.Context, id int64, name string) error
+	DeletePlaylist(ctx context.Context, id int64) error
+	PlaylistItems(ctx context.Context, playlistID int64) ([]playlist.Item, error)
+	AddPlaylistItem(ctx context.Context, playlistID, mediaID int64) error
+	RemovePlaylistItem(ctx context.Context, playlistID, mediaID int64) error
+	ReorderPlaylist(ctx context.Context, playlistID int64, orderedMediaIDs []int64) error
 }
 
 // SearchQuery 搜索查询参数。
