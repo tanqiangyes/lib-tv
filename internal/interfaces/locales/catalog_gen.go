@@ -1207,3 +1207,73 @@ func IptvNoAltSource() string { return In(i18n.Locale()).IptvNoAltSource() }
 func (msgs Messages) IptvNoAltSource() string {
 	return Catalog.Format(msgs.locale, "iptvNoAltSource", nil)
 }
+
+// PlaylistConfirmDelete says "Are you sure you want to delete this playlist?"
+// in the language the app shows.
+func PlaylistConfirmDelete() string { return In(i18n.Locale()).PlaylistConfirmDelete() }
+
+// PlaylistConfirmDelete says "Are you sure you want to delete this playlist?"
+// in the language of msgs.
+func (msgs Messages) PlaylistConfirmDelete() string {
+	return Catalog.Format(msgs.locale, "playlistConfirmDelete", nil)
+}
+
+// PlaylistRename says "Rename"
+// in the language the app shows.
+func PlaylistRename() string { return In(i18n.Locale()).PlaylistRename() }
+
+// PlaylistRename says "Rename"
+// in the language of msgs.
+func (msgs Messages) PlaylistRename() string {
+	return Catalog.Format(msgs.locale, "playlistRename", nil)
+}
+
+// PlaylistDelete says "Delete"
+// in the language the app shows.
+func PlaylistDelete() string { return In(i18n.Locale()).PlaylistDelete() }
+
+// PlaylistDelete says "Delete"
+// in the language of msgs.
+func (msgs Messages) PlaylistDelete() string {
+	return Catalog.Format(msgs.locale, "playlistDelete", nil)
+}
+
+// PlaylistPlay says "Play"
+// in the language the app shows.
+func PlaylistPlay() string { return In(i18n.Locale()).PlaylistPlay() }
+
+// PlaylistPlay says "Play"
+// in the language of msgs.
+func (msgs Messages) PlaylistPlay() string {
+	return Catalog.Format(msgs.locale, "playlistPlay", nil)
+}
+
+// PlaylistAddTo says "Add to Playlist"
+// in the language the app shows.
+func PlaylistAddTo() string { return In(i18n.Locale()).PlaylistAddTo() }
+
+// PlaylistAddTo says "Add to Playlist"
+// in the language of msgs.
+func (msgs Messages) PlaylistAddTo() string {
+	return Catalog.Format(msgs.locale, "playlistAddTo", nil)
+}
+
+// PlaylistEmpty says "No playlists"
+// in the language the app shows.
+func PlaylistEmpty() string { return In(i18n.Locale()).PlaylistEmpty() }
+
+// PlaylistEmpty says "No playlists"
+// in the language of msgs.
+func (msgs Messages) PlaylistEmpty() string {
+	return Catalog.Format(msgs.locale, "playlistEmpty", nil)
+}
+
+// PlaylistNew says "New Playlist"
+// in the language the app shows.
+func PlaylistNew() string { return In(i18n.Locale()).PlaylistNew() }
+
+// PlaylistNew says "New Playlist"
+// in the language of msgs.
+func (msgs Messages) PlaylistNew() string {
+	return Catalog.Format(msgs.locale, "playlistNew", nil)
+}

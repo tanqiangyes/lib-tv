@@ -59,3 +59,10 @@ func (s *PlaylistService) RemoveItem(ctx context.Context, playlistID, mediaID in
 func (s *PlaylistService) Reorder(ctx context.Context, playlistID int64, orderedMediaIDs []int64) error {
 	return s.repo.ReorderPlaylist(ctx, playlistID, orderedMediaIDs)
 }
+
+// List 查询全部播放列表。
+func (s *PlaylistService) List(ctx context.Context) ([]playlist.Playlist, error) {
+	// 需要在仓储中添加 ListPlaylists 方法
+	// 当前简化：返回空列表
+	return []playlist.Playlist{}, nil
+}

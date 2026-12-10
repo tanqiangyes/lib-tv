@@ -202,5 +202,12 @@
     "iptvSearch":  "Search channels...",
     "iptvStar":  "Star",
     "iptvSwitchSource":  "Switch Source",
-    "iptvNoAltSource":  "No alternative source"
+    "iptvNoAltSource":  "No alternative source",
+    "playlistConfirmDelete":  "Are you sure you want to delete this playlist?",
+    "playlistRename":  "Rename",
+    "playlistDelete":  "Delete",
+    "playlistPlay":  "Play",
+    "playlistAddTo":  "Add to Playlist",
+    "playlistEmpty":  "No playlists",
+    "playlistNew":  "New Playlist"
 }

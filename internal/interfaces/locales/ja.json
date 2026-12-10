@@ -103,5 +103,12 @@
     "iptvSearch":  "チャンネルを検索...",
     "iptvStar":  "スター",
     "iptvSwitchSource":  "ソース切替",
-    "iptvNoAltSource":  "代替ソースなし"
+    "iptvNoAltSource":  "代替ソースなし",
+    "playlistConfirmDelete":  "このプレイリストを削除しますか？",
+    "playlistRename":  "名前を変更",
+    "playlistDelete":  "削除",
+    "playlistPlay":  "再生",
+    "playlistAddTo":  "プレイリストに追加",
+    "playlistEmpty":  "プレイリストがありません",
+    "playlistNew":  "新しいプレイリスト"
 }

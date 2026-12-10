@@ -103,5 +103,12 @@
     "iptvSearch":  "搜索频道...",
     "iptvStar":  "星标",
     "iptvSwitchSource":  "换源",
-    "iptvNoAltSource":  "无备用源"
+    "iptvNoAltSource":  "无备用源",
+    "playlistConfirmDelete":  "确定要删除这个播放列表吗？",
+    "playlistRename":  "重命名",
+    "playlistDelete":  "删除",
+    "playlistPlay":  "播放",
+    "playlistAddTo":  "加入播放列表",
+    "playlistEmpty":  "暂无播放列表",
+    "playlistNew":  "新建播放列表"
 }

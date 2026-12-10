@@ -9,6 +9,7 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/library"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playeraudio"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playervideo"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/playlist"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/view/settings"
 )
 
@@ -28,6 +29,7 @@ var (
 	audioPage    *playeraudio.Page
 	iptvPage     *iptv.Page
 	browsePage   *iptv.BrowsePage
+	playlistPage *playlist.Page
 )
 
 // Init 由组合根在窗口创建前调用：保存依赖并构造依赖型页面。
@@ -44,6 +46,8 @@ func Init(d Deps) {
 	iptvSvc := service.NewIPTVService(d.Library.Repo(), &m3u.Parser{}, d.Playback)
 	iptvPage = iptv.NewPage(netSvc)
 	browsePage = iptv.NewBrowsePage(iptvSvc)
+	playlistSvc := service.NewPlaylistService(d.Library.Repo())
+	playlistPage = playlist.NewPage(d.Playback, playlistSvc)
 }
 
 // SetWindow 注入主窗口（WhenReady 创建窗口后由组合根调用）。

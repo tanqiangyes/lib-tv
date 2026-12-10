@@ -103,5 +103,12 @@
     "iptvSearch":  "채널 검색...",
     "iptvStar":  "별표",
     "iptvSwitchSource":  "소스 전환",
-    "iptvNoAltSource":  "대체 소스 없음"
+    "iptvNoAltSource":  "대체 소스 없음",
+    "playlistConfirmDelete":  "이 재생목록을 삭제하시겠습니까?",
+    "playlistRename":  "이름 변경",
+    "playlistDelete":  "삭제",
+    "playlistPlay":  "재생",
+    "playlistAddTo":  "재생목록에 추가",
+    "playlistEmpty":  "재생목록이 없습니다",
+    "playlistNew":  "새 재생목록"
 }
