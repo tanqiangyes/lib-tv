@@ -76,13 +76,17 @@ func (e *Engine) ensureInit() error {
 		return nil
 	}
 	c := mpv.New()
+	// wid 仅在绑定了真实视频表面时设置（音频播放绝不创建视频窗口——
+	// mpv 对带内嵌封面的音频会默认创建视频窗口盖住 MyGo UI，"卡死"假象的根因）
 	if h := e.surface.Handle(); h != 0 {
 		if err := c.SetPropertyString("wid", strconv.FormatUint(uint64(h), 10)); err != nil {
 			return fmt.Errorf("set wid: %w", err)
 		}
+		_ = c.SetPropertyString("force-window", "yes")
 	}
-	_ = c.SetPropertyString("hwdec", "auto-safe") // 硬解（FR-1 硬解能力）
-	_ = c.SetPropertyString("keep-open", "no")    // 播完自然产生 end-file(eof)
+	_ = c.SetPropertyString("audio-display", "no") // 音频文件不创建视频窗口（关键修复）
+	_ = c.SetPropertyString("hwdec", "auto-safe")  // 硬解（FR-1 硬解能力）
+	_ = c.SetPropertyString("keep-open", "no")     // 播完自然产生 end-file(eof)
 	_ = c.SetPropertyString("input-default-bindings", "no")
 	_ = c.SetPropertyString("osc", "no")
 	if err := c.Initialize(); err != nil {

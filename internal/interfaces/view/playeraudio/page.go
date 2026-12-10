@@ -171,33 +171,36 @@ func (p *Page) View(c *ui.Context) {
 	tk := theme.TokensOf(c)
 	m := locales.In(c.Locale())
 
-	// 大封面（简化：占位）
-	ui.Box(c).Size(300, 300).Radius(8).Background(tk.FillTertiary)
+	// 统一容器（所有元素必须在同一布局树内）
+	ui.Column(c).Fill().Gap(16).Padding(24).Children(func() {
+		// 大封面（简化：占位）
+		ui.Box(c).Size(300, 300).Radius(8).Background(tk.FillTertiary)
 
-	// 标题
-	title := p.title
-	if title == "" {
-		title = m.PlayerAudioTitle()
-	}
-	ui.Text(c, title).FontSize(18).FontWeight(600)
+		// 标题
+		title := p.title
+		if title == "" {
+			title = m.PlayerAudioTitle()
+		}
+		ui.Text(c, title).FontSize(18).FontWeight(600)
 
-	// 控制条
-	p.renderControls(c, m, tk)
+		// 打开音乐入口（首次使用引导）
+		if !p.hasOpened() {
+			ui.Row(c).Gap(8).Children(func() {
+				if action.Button(c, "打开音乐文件夹", action.ButtonProps{Variant: action.Primary}).Clicked() {
+					p.OpenFolder()
+				}
+				if action.Button(c, "打开音乐文件", action.ButtonProps{}).Clicked() {
+					p.OpenFile()
+				}
+			})
+		}
 
-	// 歌词区
-	p.lyricsView.View(c)
+		// 控制条
+		p.renderControls(c, m, tk)
 
-	// 打开音乐入口（首次使用引导）
-	if !p.hasOpened() {
-		ui.Row(c).Gap(8).Children(func() {
-			if action.Button(c, "打开音乐文件夹", action.ButtonProps{Variant: action.Primary}).Clicked() {
-				p.OpenFolder()
-			}
-			if action.Button(c, "打开音乐文件", action.ButtonProps{}).Clicked() {
-				p.OpenFile()
-			}
-		})
-	}
+		// 歌词区
+		p.lyricsView.View(c)
+	})
 }
 
 // renderControls 渲染控制条。
