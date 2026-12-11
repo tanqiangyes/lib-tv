@@ -211,6 +211,15 @@ func (s *PlaybackService) Attach(ctx context.Context, surface playback.VideoSurf
 	return s.eng.Attach(ctx, surface)
 }
 
+// Position 返回当前播放位置（透传引擎直查）。
+func (s *PlaybackService) Position() time.Duration {
+	pos, err := s.eng.Position()
+	if err != nil {
+		return 0
+	}
+	return pos
+}
+
 // State 返回当前归一状态（控制栏初始渲染用）。
 func (s *PlaybackService) State() playback.State {
 	s.mu.Lock()

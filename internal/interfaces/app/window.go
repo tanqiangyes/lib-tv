@@ -1,6 +1,8 @@
 package app
 
 import (
+	"time"
+
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 	"github.com/lobehub/lobe-mygo/pkg/feedback"
@@ -9,15 +11,39 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/viewmodel"
 )
 
+var (
+	frameCount int
+	uiCtx      *ui.Context // 保存渲染上下文，后台 ticker 触发重渲染
+)
+
+// startRenderLoop 启动后台渲染循环：定期 Invalidate 触发帧，
+// 使 FrameTick（事件消费/进度同步/表面布局）得以执行。
+// MyGo 原生 UI 视图默认只在交互时重渲染；播放状态需要主动请求帧。
+func startRenderLoop(ctx *ui.Context) {
+	go func() {
+		ticker := time.NewTicker(100 * time.Millisecond) // ~10fps 足够进度条/状态更新
+		defer ticker.Stop()
+		for range ticker.C {
+			ctx.Invalidate() // "requests a frame from any goroutine"
+		}
+	}()
+}
+
 // Root 是应用根视图：自定义标题栏 + 侧栏 + 内容卡片 + Toast 宿主。
 func Root(c *ui.Context) {
 	applyTheme(c)
 	tk := theme.TokensOf(c)
 
+	// 首帧保存渲染上下文并启动渲染循环
+	if uiCtx == nil {
+		uiCtx = c
+		startRenderLoop(c)
+	}
+
 	// 当前路由（供页面 FrameTick 判断激活状态）
 	current := state.current()
 
-	// 页面每帧钩子：事件消费、进度同步、表面布局（IM GUI 每帧调用）
+	// 页面每帧钩子：事件消费、进度同步、表面布局
 	if audioPage != nil {
 		audioPage.FrameTick(current == routePlayerAudio)
 	}

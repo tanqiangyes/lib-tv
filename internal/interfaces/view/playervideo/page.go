@@ -289,6 +289,9 @@ func muteTip(muted bool, m locales.Messages) string {
 	return m.PlayerMute()
 }
 
+// IsPlaying 返回播放状态（诊断用）。
+func (p *Page) IsPlaying() bool { return p.playing }
+
 // FrameTick 每帧调用：消费事件、控制栏自动隐藏、表面布局、滑杆拖拽检测。
 func (p *Page) FrameTick(active bool) {
 	// 1. 事件消费（非阻塞）
