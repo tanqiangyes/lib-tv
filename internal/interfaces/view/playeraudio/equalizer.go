@@ -12,6 +12,7 @@ import (
 	"github.com/tanqiangyes/lib-tv/internal/application/service"
 	"github.com/tanqiangyes/lib-tv/internal/domain/playback"
 	"github.com/tanqiangyes/lib-tv/internal/interfaces/locales"
+	"github.com/tanqiangyes/lib-tv/internal/interfaces/viewmodel"
 )
 
 // EqualizerPanel 均衡器面板（FR-17）：Modal 弹窗内 10 段滑杆 + 预设。
@@ -81,9 +82,13 @@ func (p *EqualizerPanel) View(c *ui.Context) {
 					})
 				}
 
-				// 应用按钮
+				// 应用按钮（apply 后关闭弹窗 + Toast 反馈）
 				if action.Button(c, loc.EqualizerApply(), action.ButtonProps{Variant: action.Primary}).Clicked() {
 					p.apply()
+					p.modal = false
+					if bus := viewmodel.Bus(); bus != nil {
+						bus.PublishSuccess("均衡器已应用")
+					}
 				}
 			})
 		})
